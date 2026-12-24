@@ -29,6 +29,8 @@ class ResourceBooking(models.Model):
         "pet.appointment.service", "appointment_id", string="Services Performed"
     )
     has_started = fields.Boolean(compute="_compute_has_started")
+    # The OCA module deletes the booking together with its order.
+    sale_order_line_id = fields.Many2one(ondelete="set null")
 
     # The rest only replaces the OCA module's words with ours.
     name = fields.Char(help="Leave empty to name it after the pet, owner and type.")
@@ -50,8 +52,6 @@ class ResourceBooking(models.Model):
         "Canceled: removed from the calendar and archived."
     )
     booking_activity_ids = fields.One2many(string="Appointment Activities")
-    # The OCA module deletes the booking together with its order.
-    sale_order_line_id = fields.Many2one(ondelete="set null")
     sale_order_id = fields.Many2one(help="Sales order of this appointment.")
     sale_order_state = fields.Selection(help="Status of the sales order.")
 
@@ -233,10 +233,13 @@ class ResourceBooking(models.Model):
                     ],
                 }
             )
-            for appointment in appointments:
-                appointment.sale_order_line_id = order.order_line._get_line_billing(
-                    appointment
-                )
+            appointments._link_to_order(order)
+
+    def _link_to_order(self, order):
+        for appointment in self:
+            appointment.sale_order_line_id = order.order_line._get_line_billing(
+                appointment
+            )
 
     def action_archive(self):
         # An archived appointment would keep its place in the calendar and its

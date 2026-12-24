@@ -152,7 +152,7 @@ Receptionists and managers print a pet's appointments for its owner from the pet
 
 ## 11. Set up services and payments
 
-Doctors and groomers record the **Services Performed** on their appointments, without prices. A receptionist or manager then uses **Create Sales Order** on the appointment. To bill several appointments together, select them in the list of **Appointments**, where the filter **To Bill** finds those still without an order: each owner gets one order. Once an order exists, the same button opens it, and services are changed on the order. If the order is canceled, its appointments can be billed again. If it was already invoiced, cancel its invoice first, or credit it and use **Set to Quotation** on the order.
+Doctors and groomers record the **Services Performed** on their appointments, without prices. A receptionist or manager then uses **Create Sales Order** on the appointment. To bill several appointments together, select them in the list of **Appointments**, where the filter **To Bill** finds those still without an order: each owner gets one order. Once an order exists, **Open Sales Order** takes its place, and services are changed on the order. If the order is canceled, its appointments can be billed again. If it was already invoiced, cancel its invoice first, or credit it and use **Set to Quotation** on the order.
 
 From the order, use **Confirm**, then **Create Invoice**. Confirm the invoice and use **Pay** on it.
 

@@ -256,6 +256,18 @@ class TestAppointments(AppointmentCase, MailCase):
                 )
         self.assertEqual(str(appointment.meeting_id.start), "2030-01-08 09:00:00")
 
+    def test_rounded_times_do_not_announce_a_new_date(self):
+        # Moving 20 minutes in the month view: Odoo rounds them to 0.33 hours.
+        appointment = self._book(self.receptionist, duration=1 / 3)
+        appointment.meeting_id.write(
+            {"start": "2030-01-09 09:00:00", "stop": "2030-01-09 09:20:00"}
+        )
+        self.env.flush_all()
+        self.assertFalse(
+            self._date_updates_sent_by(lambda: appointment.write({"description": "x"}))
+        )
+        self.assertEqual(str(appointment.meeting_id.stop), "2030-01-09 09:20:00")
+
     def test_owner_is_told_when_the_time_changes(self):
         appointment = self._book(self.receptionist)
         for values in ({"start": "2030-01-08 10:00:00"}, {"duration": 1}):

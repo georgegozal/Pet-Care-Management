@@ -167,6 +167,67 @@ class TestBilling(AppointmentCase):
         order._action_cancel()
         self.assertEqual(self._bill(self.with_doctor), order)
 
+    def test_invoiced_services_cannot_be_deleted(self):
+        for delete in (
+            lambda order: order.order_line[0].with_user(self.receptionist).unlink(),
+            lambda order: order.with_user(self.manager).unlink(),
+        ):
+            self._record(self.receptionist, self.with_doctor)
+            self._record(self.receptionist, self.with_doctor, self.bath)
+            order = self._bill(self.with_doctor)
+            order.action_confirm()
+            invoice = order._create_invoices()
+            invoice.action_post()
+            order._action_cancel()
+            order.action_draft()
+            with self.assertRaises(UserError):
+                delete(order)
+            self.assertEqual(self._bill(self.with_doctor), order)
+            # Without the invoice, nothing stands in the way.
+            invoice.button_draft()
+            invoice.button_cancel()
+            order.order_line.unlink()
+            self.assertFalse(self.with_doctor.sale_order_id)
+            self.with_doctor.service_ids.unlink()
+
+    def test_order_is_not_reopened_after_the_services_changed(self):
+        service = self._record(self.doctor, self.with_doctor)
+        order = self._bill(self.with_doctor)
+        for change in (
+            lambda: self._record(self.doctor, self.with_doctor, self.bath),
+            lambda: service.write({"quantity": 2}),
+        ):
+            order._action_cancel()
+            change()
+            with self.assertRaises(UserError):
+                order.action_draft()
+            order = self._bill(self.with_doctor)
+        self.assertEqual(order.amount_total, 105)
+
+    def test_two_orders_of_one_visit_are_not_both_reopened(self):
+        self._record(self.doctor, self.with_doctor)
+        first = self._bill(self.with_doctor)
+        first._action_cancel()
+        second = self._bill(self.with_doctor)
+        second._action_cancel()
+        with self.assertRaises(UserError):
+            (first | second).action_draft()
+
+    def test_discount_does_not_hold_an_appointment(self):
+        self._record(self.doctor, self.with_doctor)
+        self._record(self.groomer, self.with_groomer, self.bath)
+        order = self._bill(self.with_doctor | self.with_groomer)
+        self.env["sale.order.discount"].create(
+            {
+                "sale_order_id": order.id,
+                "discount_type": "so_discount",
+                "discount_percentage": 0.1,
+            }
+        ).action_apply_discount()
+        self.assertEqual(len(order.order_line), 3)
+        order.order_line.filtered(lambda one: one.product_id == self.bath).unlink()
+        self.assertFalse(self.with_groomer.sale_order_id)
+
     def test_replacing_the_lines_does_not_bill_twice(self):
         self._record(self.doctor, self.with_doctor)
         order = self._bill(self.with_doctor)

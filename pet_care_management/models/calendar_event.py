@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from odoo import api, fields, models
 
 
@@ -24,14 +26,23 @@ class CalendarEvent(models.Model):
         return events
 
     def _changes_time(self, values):
-        """Whether these values move or resize any of the events."""
+        """Whether these values move or resize any of the events.
+
+        Less than a minute does not count: Odoo rounds durations to hundredths
+        of an hour, so 20 minutes come back as 19 minutes and 48 seconds.
+        """
         for name in TIME_FIELDS & values.keys():
-            field = self._fields[name]
-            if any(
-                event[name] != field.convert_to_cache(values[name], event)
-                for event in self
-            ):
-                return True
+            new = self._fields[name].convert_to_cache(values[name], self)
+            for event in self:
+                old = event[name]
+                if not old or not new:
+                    if old != new:
+                        return True
+                elif name == "duration":
+                    if abs(old - new) * 60 >= 1:
+                        return True
+                elif abs(old - new) >= timedelta(minutes=1):
+                    return True
         return False
 
     def write(self, values):

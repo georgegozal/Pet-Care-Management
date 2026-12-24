@@ -21,28 +21,50 @@ class SaleOrder(models.Model):
         return res
 
     def action_draft(self):
-        # Canceling took the appointments off. The order bills them again,
-        # unless another one already does.
-        reopened = self.filtered(lambda order: order.state == "cancel")
-        for order in reopened.sudo():
-            for appointment in order.order_line.appointment_id:
-                if appointment.sale_order_id - order:
-                    raise UserError(
-                        _(
-                            "%(appointment)s is already on sales order %(order)s.",
-                            appointment=appointment.display_name,
-                            order=appointment.sale_order_id.name,
-                        )
+        # One by one: two of them can have billed the same appointment.
+        for order in self:
+            canceled = order.state == "cancel"
+            if canceled:
+                order._check_can_bill_again()
+            super(SaleOrder, order).action_draft()
+            if canceled:
+                order.order_line.sudo().appointment_id._link_to_order(order)
+        return True
+
+    def _check_can_bill_again(self):
+        """Canceling took the appointments off: see if they can come back."""
+        self.ensure_one()
+        lines = self.sudo().order_line
+        for appointment in lines.appointment_id:
+            if appointment.sale_order_id == self:
+                continue  # Invoiced, so it never came off.
+            if appointment.sale_order_id:
+                raise UserError(
+                    _(
+                        "%(appointment)s is already on sales order %(order)s.",
+                        appointment=appointment.display_name,
+                        order=appointment.sale_order_id.name,
                     )
-        res = super().action_draft()
-        for order in reopened.sudo():
-            for appointment in order.order_line.appointment_id:
-                appointment.sale_order_line_id = order.order_line._get_line_billing(
-                    appointment
                 )
-        return res
+            billed = lines.filtered(
+                lambda line, appointment=appointment: line.appointment_id == appointment
+            )
+            if sorted(
+                (line.product_id.id, line.product_uom_qty) for line in billed
+            ) != sorted(
+                (service.product_id.id, service.quantity)
+                for service in appointment.service_ids
+            ):
+                raise UserError(
+                    _(
+                        "The services performed at %s are no longer those on this "
+                        "order. Create a new sales order from the appointment.",
+                        appointment.display_name,
+                    )
+                )
 
     def unlink(self):
+        self.order_line._check_no_invoiced_appointment()
         self.order_line._release_appointments()
         return super().unlink()
 
@@ -63,20 +85,41 @@ class SaleOrderLine(models.Model):
     )
 
     def unlink(self):
+        self._check_no_invoiced_appointment()
         self._release_appointments()
         return super().unlink()
+
+    def _check_no_invoiced_appointment(self):
+        for line in self.sudo().with_context(active_test=False):
+            if line.qty_invoiced > 0 and (
+                line.appointment_id or line.resource_booking_ids
+            ):
+                raise UserError(
+                    _(
+                        "%s is already invoiced for an appointment. Cancel or credit "
+                        "the invoice first.",
+                        line.product_id.display_name,
+                    )
+                )
 
     def _get_line_billing(self, appointment):
         """The line to link to this appointment, if any still bills it.
 
         Lines added by hand do not say which appointment they are for. They
         count, because billing a visit twice is worse than not offering to.
+        Discounts and down payments never bill a visit.
         """
         lines = self.filtered(
-            lambda one: one.state != "cancel" and not one.display_type
+            lambda one: not one.display_type
+            and (one.state != "cancel" or one.qty_invoiced > 0)
         )
         own = lines.filtered(lambda one: one.appointment_id == appointment)
-        return (own or lines.filtered(lambda one: not one.appointment_id))[:1]
+        by_hand = lines.filtered(
+            lambda one: not one.appointment_id
+            and not one.is_downpayment
+            and one.price_unit >= 0
+        )
+        return (own or by_hand)[:1]
 
     def _release_appointments(self):
         """Take these lines off their appointments.
@@ -90,14 +133,13 @@ class SaleOrderLine(models.Model):
             others = appointment.sale_order_id.order_line - lines
             appointment.sale_order_line_id = others._get_line_billing(appointment)
 
-    def _add_or_cancel_bookings(self, bookings, qty, values):
+    def _sync_resource_bookings(self):
         # In the OCA module the order makes the bookings, sets their type and
         # cancels those it no longer needs. Here staff book first and bill
-        # afterwards, so an order never changes an appointment.
-        # Canceling an order does not cancel its confirmed invoices: what they
-        # bill stays on it.
-        if self.state == "cancel" and not any(
-            self.order_id.order_line.mapped("qty_invoiced")
-        ):
-            self._release_appointments()
-        return bookings
+        # afterwards, so an order never changes an appointment's time, type or
+        # state. Canceling it only lets go of its appointments, unless there is
+        # an invoice: that is not canceled with the order.
+        self.filtered(
+            lambda line: line.state == "cancel"
+            and not any(line.order_id.order_line.mapped("qty_invoiced"))
+        )._release_appointments()
