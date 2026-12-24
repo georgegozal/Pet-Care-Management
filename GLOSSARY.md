@@ -53,3 +53,7 @@ _Avoid_: Treatment, appointment type
 **Veterinary Service**:
 A service that only a doctor can perform, billed separately from everything else.
 _Avoid_: Medical service
+
+**ENPAV**:
+The contribution to the Italian veterinarians' pension fund that is charged on every veterinary service, before VAT.
+_Avoid_: Pension tax

@@ -57,8 +57,10 @@ addons_path =
 Create a new database with the module:
 
 ```sh
-odoo-bin -c /path/to/odoo.conf -d pet_care -i pet_care_management --without-demo=all
+odoo-bin -c /path/to/odoo.conf -d pet_care -i pet_care_l10n_it --without-demo=all
 ```
+
+`pet_care_l10n_it` adds the Italian taxes and installs `pet_care_management` with it. Outside Italy, use `-i pet_care_management` instead.
 
 The modules it depends on are installed with it. Leave out `--without-demo=all` if you want Odoo's sample data to try things out. There is no upgrade path from the Odoo 17.0 version: use a new database.
 
@@ -158,16 +160,45 @@ From the order, use **Confirm**, then **Create Invoice**. Confirm the invoice an
 
 Do these steps in order:
 
-1. As the administrator, go to **Invoicing > Configuration > Settings**. If the company has no accounting data yet, choose the package of your country under **Fiscal Localization** and save. Do this before the first invoice: it cannot be changed afterwards.
+1. As the administrator, go to **Invoicing > Configuration > Settings**. Under **Fiscal Localization**, choose the package of your country, for Italy **Italy**, and save. Do this before the first invoice: it cannot be changed afterwards.
 2. As a manager, go to **Sales > Products > Products**. The module comes with sample services in the category **Pet Services**. **Their prices are placeholders**: set your own **Sales Price** and **Sales Taxes** on each one, and add the services that are missing with **Product Type** set to **Service**. Archive the samples you do not offer: deleted ones come back when the module is updated.
 3. Go to **Invoicing > Configuration > Journals**. **Cash** and **Bank** come with the accounting data. For card payments, add one called "Card" with the type **Bank**. Receptionists choose the journal when they register a payment, so that is how you see later how an owner paid.
 
 A new price only applies to new orders. Existing ones keep theirs, unless someone changes the quantity on a line that is not invoiced yet.
 
+## 12. Set up Italian taxes
+
+This needs the module `pet_care_l10n_it` and the Italian accounting data from step 11.
+
+The **Sales Price** of a service is what the owner pays, with VAT and ENPAV included. A veterinary service of €40 costs €40: €32.15, plus €0.64 ENPAV and €7.21 VAT. The module makes Odoo's 22%, 10%, 5% and 4% sales VAT included in the price for this. This holds for everything you sell with those taxes, so check the prices of other products too. Quotations, order screens and invoices show the full unit price and total, but the amount of each line is without taxes.
+
+Install the module before you start invoicing. If the database already has orders or invoices with Italian VAT, open orders and credit notes for old invoices would treat their old prices as VAT included.
+
+1. As a manager, go to **Sales > Products > Products** and open each service. Tick **Veterinary Service** if only a doctor can perform it. ENPAV is then added to its **Sales Taxes** when you save, and removed when you untick it. The samples "Examination" and "Vaccination" are already ticked. The filter **Veterinary Services** shows them all.
+2. Check that each service has the right VAT in **Sales Taxes**. The samples have 22%. Services you added before choosing the Italian accounting data may have none.
+3. As the administrator, go to **Settings > Pets > Italian Taxes** and check **VAT on Services** and **ENPAV** against the rates your accountant confirms:
+
+| Rate | Set by default | To confirm |
+| --- | --- | --- |
+| VAT on veterinary services | 22% | That it applies to every veterinary service you offer |
+| VAT on grooming and other services | 22% | That it applies to grooming |
+| ENPAV on veterinary services | 2% | One source reports 3% from 1 January 2027. Confirm the rate, the date, and which one applies to a visit before that date that is invoiced after it |
+
+To change a rate later, change it in the same place on the day it takes effect. The prices stay the same, so change those too if the owner should pay the difference.
+
+- A new **ENPAV** rate applies to all veterinary services.
+- A new **VAT on Services** replaces the previous one on every service that had it, and leaves services with another VAT alone. It is the same setting as the default **Sales Tax** in the Invoicing settings. If the rate you need is not in the list, a manager adds it in **Invoicing > Configuration > Taxes**: duplicate the current one, and set its name and amount.
+
+Existing quotations, orders and invoices keep the old rates, and so do credit notes for them. On a quotation that should have the new ones, delete the lines and add them again, or cancel it and create a new sales order from the appointment.
+
+Record an owner's **Codice Fiscale** on their contact, near the **Tags**. Odoo refuses one that is not valid.
+
 ## Running the tests
 
 ```sh
-odoo-bin -c /path/to/odoo.conf -d pet_care_test -i pet_care_management --test-tags /pet_care_management --stop-after-init
+odoo-bin -c /path/to/odoo.conf -d pet_care_test -i pet_care_l10n_it --test-tags /pet_care_management,/pet_care_l10n_it --stop-after-init
 ```
+
+Use a new database: the tests of `pet_care_l10n_it` load the Italian accounting data. To check that `pet_care_management` works on its own, install and test only that one.
 
 GitHub runs the same tests on every push.

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_res_config_settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.pets.italy</field>
+        <field name="model">res.config.settings</field>
+        <field
+            name="inherit_id"
+            ref="pet_care_management.view_res_config_settings_form"
+        />
+        <field name="arch" type="xml">
+            <block name="reminders" position="after">
+                <block
+                    title="Italian Taxes"
+                    name="italian_taxes"
+                    invisible="not l10n_it_enpav_tax_id"
+                >
+                    <field name="l10n_it_enpav_tax_id" invisible="1" />
+                    <setting
+                        id="services_vat"
+                        string="VAT on Services"
+                        help="Replaces the VAT on every service that has the current one. Also the default for new products."
+                        company_dependent="1"
+                    >
+                        <field
+                            name="sale_tax_id"
+                            domain="[
+                                ('type_tax_use', '=', 'sale'),
+                                ('amount_type', '=', 'percent'),
+                                ('l10n_it_pension_fund_type', '=', False),
+                                ('l10n_it_withholding_type', '=', False),
+                                '|',
+                                ('price_include', '=', True),
+                                ('amount', '=', 0),
+                            ]"
+                            options="{'no_create': True}"
+                        />
+                    </setting>
+                    <setting
+                        id="enpav_rate"
+                        string="ENPAV"
+                        help="Contribution on every veterinary service, included in its price"
+                        company_dependent="1"
+                    >
+                        <field name="l10n_it_enpav_rate" class="oe_inline" /> %
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>
