@@ -16,6 +16,17 @@ class ResourceBooking(models.Model):
         help="Who is responsible for the pet and is reminded of the appointment.",
     )
 
+    # What happened, whatever the state: that one follows the calendar.
+    outcome = fields.Selection(
+        [("done", "Done"), ("no_show", "No-show")],
+        string="Visit Outcome",
+        copy=False,
+        index=True,
+        tracking=True,
+        help="What happened at the appointment. Empty until staff record it.",
+    )
+    has_started = fields.Boolean(compute="_compute_has_started")
+
     # The rest only replaces the OCA module's words with ours.
     name = fields.Char(help="Leave empty to name it after the pet, owner and type.")
     type_id = fields.Many2one(string="Appointment Type")
@@ -45,6 +56,23 @@ class ResourceBooking(models.Model):
     def _compute_partner_ids(self):
         for appointment in self:
             appointment.partner_ids = appointment.pet_id.owner_id
+
+    def _compute_combination_id(self):
+        # Any change to an appointment comes here, also recording its outcome.
+        # Once it has started, whoever had it keeps it, free or not.
+        now = fields.Datetime.now()
+        return super(
+            ResourceBooking,
+            self.filtered(
+                lambda one: not (one.combination_id and one.start and one.start <= now)
+            ),
+        )._compute_combination_id()
+
+    @api.depends("start")
+    def _compute_has_started(self):
+        now = fields.Datetime.now()
+        for appointment in self:
+            appointment.has_started = appointment.start and appointment.start <= now
 
     @api.depends("pet_id.name")
     def _compute_display_name(self):
@@ -97,6 +125,20 @@ class ResourceBooking(models.Model):
                 )
             )
 
+    @api.constrains("outcome", "start")
+    def _check_outcome(self):
+        # Also keeps a recorded visit from being moved to the future or
+        # canceled, which would lose when it was.
+        wrong = self.filtered(lambda one: one.outcome and not one.has_started)
+        if wrong:
+            raise ValidationError(
+                _(
+                    "Only appointments that have started can have a visit outcome. "
+                    "To move or cancel one, clear its outcome first:\n\n- %s",
+                    "\n- ".join(wrong.mapped("display_name")),
+                )
+            )
+
     def _get_attendees(self):
         return self.partner_ids | self.combination_id.resource_ids.user_id.partner_id
 
@@ -120,6 +162,12 @@ class ResourceBooking(models.Model):
             if appointment.partner_ids != owner:
                 appointment.action_confirm()
         return res
+
+    def action_mark_done(self):
+        self.write({"outcome": "done"})
+
+    def action_mark_no_show(self):
+        self.write({"outcome": "no_show"})
 
     def action_archive(self):
         # An archived appointment would keep its place in the calendar and its

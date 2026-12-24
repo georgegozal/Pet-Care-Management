@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Only offered to receptionists and managers: anyone else would give the
+         owner a list without the appointments of their colleagues. -->
+    <record id="action_report_pet_appointments" model="ir.actions.report">
+        <field name="name">Appointments</field>
+        <field name="model">animal</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pet_care_management.report_pet_appointments</field>
+        <field name="report_file">pet_care_management.report_pet_appointments</field>
+        <field name="print_report_name">'Appointments - %s' % object.name</field>
+        <field name="binding_model_id" ref="animal.model_animal" />
+        <field name="groups_id" eval="[Command.link(ref('group_receptionist'))]" />
+    </record>
+
+    <template id="report_pet_appointments">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="pet">
+                <!-- The owner reads it, so it is in their language -->
+                <t
+                    t-call="pet_care_management.report_pet_appointments_document"
+                    t-lang="pet.owner_id.lang"
+                />
+            </t>
+        </t>
+    </template>
+
+    <template id="report_pet_appointments_document">
+        <t t-call="web.external_layout">
+            <t t-set="pet" t-value="pet.with_context(lang=pet.owner_id.lang)" />
+            <t t-set="o" t-value="pet" />
+            <t t-set="address">
+                <address
+                    t-field="pet.owner_id"
+                    t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'
+                />
+            </t>
+            <!-- Newest first. Those without a time yet have nothing to tell. -->
+            <t
+                t-set="appointments"
+                t-value="pet.appointment_ids.filtered('start').sorted('start', reverse=True)"
+            />
+            <div class="page">
+                <h2>Appointments of <span t-field="pet.name" /></h2>
+                <p>
+                    <span t-field="pet.species_id" />, <span t-field="pet.breed_id" />
+                </p>
+                <p t-if="not appointments">No appointments.</p>
+                <table t-else="" class="table table-borderless o_main_table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Appointment Type</th>
+                            <th>Doctor or Groomer</th>
+                            <th>Visit Outcome</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="appointments" t-as="appointment">
+                            <td>
+                                <span
+                                    t-field="appointment.start"
+                                    t-options='{"hide_seconds": True}'
+                                />
+                            </td>
+                            <td><span t-field="appointment.type_id" /></td>
+                            <td><span t-field="appointment.combination_id" /></td>
+                            <td><span t-field="appointment.outcome" /></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

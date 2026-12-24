@@ -26,6 +26,7 @@
         "views/res_config_settings_views.xml",
         "views/res_partner_views.xml",
         "views/resource_booking_views.xml",
+        "report/pet_appointments_report.xml",
     ],
     "application": True,
 }

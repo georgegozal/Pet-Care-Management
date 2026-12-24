@@ -22,6 +22,13 @@ class Animal(models.Model):
     )
     neutered = fields.Boolean()
     age = fields.Char(compute="_compute_age")
+    # Users without a role can read pets, but have no access to appointments.
+    appointment_ids = fields.One2many(
+        "resource.booking",
+        "pet_id",
+        string="Appointments",
+        groups="resource_booking.group_user",
+    )
 
     # Health details. The groups here limit who reads: managers are also
     # receptionists. Only doctors write, see _can_write_health_details.

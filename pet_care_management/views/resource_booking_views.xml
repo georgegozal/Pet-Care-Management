@@ -16,6 +16,29 @@
                 <attribute name="required">active</attribute>
             </field>
 
+            <!-- What happened. Corrected or cleared in the field below. -->
+            <button name="action_schedule" position="before">
+                <button
+                    name="action_mark_done"
+                    class="oe_highlight"
+                    string="Done"
+                    type="object"
+                    help="The visit took place."
+                    invisible="not active or not has_started or outcome"
+                />
+                <button
+                    name="action_mark_no_show"
+                    string="No-show"
+                    type="object"
+                    help="The owner did not come with the pet."
+                    invisible="not active or not has_started or outcome"
+                />
+            </button>
+            <field name="stop" position="after">
+                <field name="has_started" invisible="1" />
+                <field name="outcome" invisible="not has_started and not outcome" />
+            </field>
+
             <!-- Our words -->
             <button name="action_schedule" position="attributes">
                 <attribute name="help">Choose a time in the calendar.</attribute>
@@ -73,6 +96,9 @@
             <field name="partner_ids" position="attributes">
                 <attribute name="optional">show</attribute>
             </field>
+            <field name="state" position="after">
+                <field name="outcome" optional="show" />
+            </field>
         </field>
     </record>
 
@@ -98,6 +124,35 @@
             <field name="name" position="before">
                 <field name="pet_id" />
             </field>
+            <filter name="filter_date" position="before">
+                <separator />
+                <filter
+                    name="outcome_done"
+                    string="Done"
+                    domain="[('outcome', '=', 'done')]"
+                />
+                <filter
+                    name="outcome_no_show"
+                    string="No-show"
+                    domain="[('outcome', '=', 'no_show')]"
+                />
+                <filter
+                    name="outcome_missing"
+                    string="Outcome Not Recorded"
+                    domain="[('outcome', '=', False), ('start', '&lt;=', datetime.datetime.now().to_utc().strftime('%Y-%m-%d %H:%M:%S'))]"
+                />
+                <separator />
+            </filter>
+            <filter name="groupby_state" position="after">
+                <filter
+                    name="groupby_outcome"
+                    string="Visit Outcome"
+                    context="{'group_by': 'outcome'}"
+                />
+            </filter>
+            <filter name="groupby_combination_id" position="attributes">
+                <attribute name="string">Doctor or Groomer</attribute>
+            </filter>
         </field>
     </record>
 
@@ -116,4 +171,45 @@
             </p>
         </field>
     </record>
+
+    <!-- Analysis. The access rules limit doctors and groomers to their own. -->
+    <record id="resource_booking_view_pivot" model="ir.ui.view">
+        <field name="name">resource.booking.pivot.appointment</field>
+        <field name="model">resource.booking</field>
+        <field name="arch" type="xml">
+            <pivot string="Appointments Analysis" sample="1">
+                <field name="combination_id" type="row" />
+                <field name="outcome" type="col" />
+            </pivot>
+        </field>
+    </record>
+    <record id="resource_booking_view_graph" model="ir.ui.view">
+        <field name="name">resource.booking.graph.appointment</field>
+        <field name="model">resource.booking</field>
+        <field name="arch" type="xml">
+            <graph string="Appointments Analysis" sample="1">
+                <field name="start" interval="month" />
+                <field name="outcome" />
+            </graph>
+        </field>
+    </record>
+    <record id="appointment_analysis_action" model="ir.actions.act_window">
+        <field name="name">Appointments Analysis</field>
+        <field name="res_model">resource.booking</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field
+            name="search_view_id"
+            ref="resource_booking.resource_booking_view_search"
+        />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No appointments to analyse yet</p>
+        </field>
+    </record>
+    <menuitem
+        id="appointment_analysis_menu"
+        name="Reporting"
+        action="appointment_analysis_action"
+        parent="resource_booking.resource_booking_main_menu"
+        sequence="50"
+    />
 </odoo>

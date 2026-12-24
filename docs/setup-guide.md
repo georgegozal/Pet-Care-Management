@@ -6,6 +6,7 @@ How to install Pet Care Management on Odoo 18.0 Community. Later features add th
 
 - A working Odoo 18.0 Community installation with PostgreSQL. See the [Odoo documentation](https://www.odoo.com/documentation/18.0/administration/on_premise.html).
 - Git.
+- [wkhtmltopdf](https://github.com/wkhtmltopdf/packaging/releases) 0.12.6 "with patched qt", to print PDFs. The version from many Linux distributions is not patched, and prints without the header and footer. `wkhtmltopdf --version` shows which one you have.
 
 ## 2. Get the code
 
@@ -131,12 +132,23 @@ An appointment is only accepted when the doctor or groomer is working and free. 
 
 1. As the administrator, go to **Appointments > Configuration > Working Schedules** and create one schedule with the opening hours and one for each doctor or groomer with different hours. Check the **Timezone** of each one: a wrong one shifts every appointment.
 2. As a manager, go to **Appointments > Configuration > Resources** and create one for each doctor and groomer. Set **Type** to **Human**, choose their **User**, which decides whose appointments they see, and their **Working Time**.
-3. Go to **Appointments > Combinations** and create one for each doctor and groomer, with their resource in it. Add a second resource only if something else, such as a room, must be free at the same time.
+3. Go to **Appointments > Combinations** and create one for each doctor and groomer, with their resource in it. Add a second resource only if something else, such as a room, must be free at the same time. Keep to one combination per person: the reporting groups appointments by combination.
 4. Go to **Appointments > Types** and create one for each kind of visit, such as "Check-up". Set its **Duration**, choose the opening hours as its **Availability Calendar**, and add the combinations of everyone who does it.
 
 Appointments made by staff are confirmed straight away. The **Modifications Deadline** of a type only limits owners: staff can always reschedule or cancel.
 
 Owners get an email reminder one day before the appointment. New types have it under **Default reminders** as **Email - 1 Days**. Add it yourself to types that existed before, and change or remove it there. The doctor or groomer gets the same email. Nothing is sent to owners without an email address, or for appointments booked less than a day ahead. The emails need the outgoing mail server from step 8.
+
+## 10. Set up visit outcomes and printed appointments
+
+Once an appointment has started, **Done** and **No-show** appear on it. Doctors and groomers use them on their own appointments, receptionists and managers on everyone's. Correct or clear a wrong one in the **Visit Outcome** field. An appointment with an outcome cannot be moved to the future or canceled until the outcome is cleared. The filter **Outcome Not Recorded** in **Appointments** finds those that were forgotten.
+
+**Appointments > Reporting** shows the results as a graph, pivot or list. Doctors and groomers see only their own appointments there.
+
+Receptionists and managers print a pet's appointments for its owner from the pet: **Print > Appointments**. Canceled and archived appointments are left out, there and in the reporting. Do these steps before printing the first one:
+
+1. As the administrator, go to **Settings > General Settings > Companies**, choose **Configure Document Layout** and set your logo, address and contact details. They are printed on every page.
+2. Every user who prints sets their own **Timezone** under **My Profile > Preferences**. The times are printed in it.
 
 ## Running the tests
 
