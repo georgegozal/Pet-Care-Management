@@ -11,10 +11,7 @@ class TestRoles(PetCareCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        if not cls.env.company.chart_template:
-            cls.env["account.chart.template"].try_loading(
-                "generic_coa", company=cls.env.company, install_demo=False
-            )
+        cls._set_up_accounting()
         cls.service = cls.env["product.product"].create(
             {"name": "Check-up", "type": "service", "list_price": 40.0}
         )

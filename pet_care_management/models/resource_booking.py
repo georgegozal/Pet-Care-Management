@@ -1,5 +1,5 @@
-from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo import Command, _, api, fields, models
+from odoo.exceptions import UserError, ValidationError
 
 
 class ResourceBooking(models.Model):
@@ -24,6 +24,9 @@ class ResourceBooking(models.Model):
         index=True,
         tracking=True,
         help="What happened at the appointment. Empty until staff record it.",
+    )
+    service_ids = fields.One2many(
+        "pet.appointment.service", "appointment_id", string="Services Performed"
     )
     has_started = fields.Boolean(compute="_compute_has_started")
 
@@ -50,9 +53,23 @@ class ResourceBooking(models.Model):
     # The OCA module deletes the booking together with its order.
     sale_order_line_id = fields.Many2one(ondelete="set null")
     sale_order_id = fields.Many2one(help="Sales order of this appointment.")
-    sale_order_state = fields.Selection(
-        help="An appointment on a quotation is only confirmed with the quotation."
-    )
+    sale_order_state = fields.Selection(help="Status of the sales order.")
+
+    def _compute_state(self):
+        # The OCA module takes back the confirmation while the order is a
+        # quotation. Here the time was agreed before there was any order.
+        res = super()._compute_state()
+        for appointment in self:
+            if (
+                appointment.state == "scheduled"
+                and appointment.sale_order_line_id
+                and "accepted"
+                in appointment.meeting_id.attendee_ids.filtered(
+                    lambda one, owner=appointment.partner_ids: one.partner_id in owner
+                ).mapped("state")
+            ):
+                appointment.state = "confirmed"
+        return res
 
     @api.depends("pet_id")
     def _compute_partner_ids(self):
@@ -170,6 +187,56 @@ class ResourceBooking(models.Model):
 
     def action_mark_no_show(self):
         self.write({"outcome": "no_show"})
+
+    def action_bill(self):
+        """Open the orders of these appointments. Those without one get it first."""
+        self.filtered(lambda one: not one.sale_order_id)._create_sales_orders()
+        orders = self.sale_order_id
+        action = {
+            "type": "ir.actions.act_window",
+            "name": _("Sales Orders"),
+            "res_model": "sale.order",
+        }
+        if len(orders) == 1:
+            return {**action, "view_mode": "form", "res_id": orders.id}
+        return {
+            **action,
+            "view_mode": "list,form",
+            "domain": [("id", "in", orders.ids)],
+        }
+
+    def _create_sales_orders(self):
+        """Bill the services performed, on one order per owner."""
+        missing = self.filtered(lambda one: not one.service_ids)
+        if missing:
+            raise UserError(
+                _(
+                    "Record the services performed at these appointments first:"
+                    "\n\n- %s",
+                    "\n- ".join(missing.mapped("display_name")),
+                )
+            )
+        for owner, appointments in self.grouped("partner_id").items():
+            order = self.env["sale.order"].create(
+                {
+                    "partner_id": owner.id,
+                    "order_line": [
+                        Command.create(
+                            {
+                                "product_id": service.product_id.id,
+                                "product_uom_qty": service.quantity,
+                                "appointment_id": appointment.id,
+                            }
+                        )
+                        for appointment in appointments.sorted("start")
+                        for service in appointment.service_ids
+                    ],
+                }
+            )
+            for appointment in appointments:
+                appointment.sale_order_line_id = order.order_line._get_line_billing(
+                    appointment
+                )
 
     def action_archive(self):
         # An archived appointment would keep its place in the calendar and its

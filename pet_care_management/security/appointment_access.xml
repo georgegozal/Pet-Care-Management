@@ -38,6 +38,15 @@
             ]
         )</field>
     </record>
+    <record id="rule_appointment_service_own" model="ir.rule">
+        <field name="name">Services performed: own appointments only, except receptionists</field>
+        <field name="model_id" ref="model_pet_appointment_service" />
+        <field name="domain_force">(
+            [(1, '=', 1)]
+            if user.has_group('pet_care_management.group_receptionist')
+            else [('appointment_id.combination_id.resource_ids.user_id', 'in', user.ids)]
+        )</field>
+    </record>
 
     <!-- The OCA module gives this only to its managers. -->
     <record id="rule_appointment_receptionist" model="ir.rule">

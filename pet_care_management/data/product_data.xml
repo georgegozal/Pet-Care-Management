@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Samples to start from. The prices are placeholders: an update of the module
+     does not reset them. -->
+<odoo noupdate="1">
+    <record id="product_category_services" model="product.category">
+        <field name="name">Pet Services</field>
+    </record>
+    <record id="service_examination" model="product.product">
+        <field name="name">Examination</field>
+        <field name="type">service</field>
+        <field name="invoice_policy">order</field>
+        <field name="purchase_ok" eval="False" />
+        <field name="categ_id" ref="product_category_services" />
+        <field name="list_price">40</field>
+    </record>
+    <record id="service_vaccination" model="product.product">
+        <field name="name">Vaccination</field>
+        <field name="type">service</field>
+        <field name="invoice_policy">order</field>
+        <field name="purchase_ok" eval="False" />
+        <field name="categ_id" ref="product_category_services" />
+        <field name="list_price">35</field>
+    </record>
+    <record id="service_bath" model="product.product">
+        <field name="name">Bath and Brush</field>
+        <field name="type">service</field>
+        <field name="invoice_policy">order</field>
+        <field name="purchase_ok" eval="False" />
+        <field name="categ_id" ref="product_category_services" />
+        <field name="list_price">30</field>
+    </record>
+    <record id="service_full_grooming" model="product.product">
+        <field name="name">Full Grooming</field>
+        <field name="type">service</field>
+        <field name="invoice_policy">order</field>
+        <field name="purchase_ok" eval="False" />
+        <field name="categ_id" ref="product_category_services" />
+        <field name="list_price">50</field>
+    </record>
+    <record id="service_nail_trim" model="product.product">
+        <field name="name">Nail Trim</field>
+        <field name="type">service</field>
+        <field name="invoice_policy">order</field>
+        <field name="purchase_ok" eval="False" />
+        <field name="categ_id" ref="product_category_services" />
+        <field name="list_price">15</field>
+    </record>
+</odoo>

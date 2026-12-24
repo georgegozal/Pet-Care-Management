@@ -68,8 +68,8 @@ Each role brings the standard Odoo and OCA access it needs. A user can have more
 
 | Role | Access it brings |
 | --- | --- |
-| Doctor | Registering, editing and archiving pets, their health details, and appointments |
-| Groomer | Viewing pets, and appointments |
+| Doctor | Registering, editing and archiving pets, their health details, and appointments with the services performed |
+| Groomer | Viewing pets, and appointments with the services performed |
 | Receptionist | Registering, editing and archiving pets, appointments, contacts, sales orders, invoices and payments |
 | Manager | Everything a receptionist has, deleting pets, reading medical notes, and the configuration of species, breeds and vaccination types, appointment types, sales and invoicing |
 
@@ -149,6 +149,20 @@ Receptionists and managers print a pet's appointments for its owner from the pet
 
 1. As the administrator, go to **Settings > General Settings > Companies**, choose **Configure Document Layout** and set your logo, address and contact details. They are printed on every page.
 2. Every user who prints sets their own **Timezone** under **My Profile > Preferences**. The times are printed in it.
+
+## 11. Set up services and payments
+
+Doctors and groomers record the **Services Performed** on their appointments, without prices. A receptionist or manager then uses **Create Sales Order** on the appointment. To bill several appointments together, select them in the list of **Appointments**, where the filter **To Bill** finds those still without an order: each owner gets one order. Once an order exists, the same button opens it, and services are changed on the order. If the order is canceled, its appointments can be billed again. If it was already invoiced, cancel its invoice first, or credit it and use **Set to Quotation** on the order.
+
+From the order, use **Confirm**, then **Create Invoice**. Confirm the invoice and use **Pay** on it.
+
+Do these steps in order:
+
+1. As the administrator, go to **Invoicing > Configuration > Settings**. If the company has no accounting data yet, choose the package of your country under **Fiscal Localization** and save. Do this before the first invoice: it cannot be changed afterwards.
+2. As a manager, go to **Sales > Products > Products**. The module comes with sample services in the category **Pet Services**. **Their prices are placeholders**: set your own **Sales Price** and **Sales Taxes** on each one, and add the services that are missing with **Product Type** set to **Service**. Archive the samples you do not offer: deleted ones come back when the module is updated.
+3. Go to **Invoicing > Configuration > Journals**. **Cash** and **Bank** come with the accounting data. For card payments, add one called "Card" with the type **Bank**. Receptionists choose the journal when they register a payment, so that is how you see later how an owner paid.
+
+A new price only applies to new orders. Existing ones keep theirs, unless someone changes the quantity on a line that is not invoiced yet.
 
 ## Running the tests
 

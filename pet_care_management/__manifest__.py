@@ -9,6 +9,7 @@
     "depends": [
         "animal",
         "resource_booking",
+        "sale_management",
         "sale_resource_booking",
     ],
     "data": [
@@ -17,6 +18,7 @@
         "security/appointment_access.xml",
         "security/ir.model.access.csv",
         "data/calendar_alarm_data.xml",
+        "data/product_data.xml",
         "data/mail_template_data.xml",
         "data/ir_cron_data.xml",
         "views/animal_views.xml",

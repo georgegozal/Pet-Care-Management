@@ -3,6 +3,7 @@ from . import (
     test_appointment_orders,
     test_appointment_reports,
     test_appointments,
+    test_billing,
     test_health,
     test_pets,
     test_roles,

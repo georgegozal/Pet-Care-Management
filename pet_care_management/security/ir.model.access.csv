@@ -4,3 +4,6 @@ access_pet_vaccination_receptionist,pet.vaccination.receptionist,model_pet_vacci
 access_pet_vaccination_type_doctor,pet.vaccination.type.doctor,model_pet_vaccination_type,group_doctor,1,0,0,0
 access_pet_vaccination_type_receptionist,pet.vaccination.type.receptionist,model_pet_vaccination_type,group_receptionist,1,0,0,0
 access_pet_vaccination_type_manager,pet.vaccination.type.manager,model_pet_vaccination_type,group_manager,1,1,1,1
+access_pet_appointment_service_doctor,pet.appointment.service.doctor,model_pet_appointment_service,group_doctor,1,1,1,1
+access_pet_appointment_service_groomer,pet.appointment.service.groomer,model_pet_appointment_service,group_groomer,1,1,1,1
+access_pet_appointment_service_receptionist,pet.appointment.service.receptionist,model_pet_appointment_service,group_receptionist,1,1,1,1

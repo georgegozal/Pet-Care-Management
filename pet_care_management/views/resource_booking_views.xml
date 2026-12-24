@@ -34,6 +34,34 @@
                     invisible="not active or not has_started or outcome"
                 />
             </button>
+            <button name="action_schedule" position="before">
+                <button
+                    name="action_bill"
+                    string="Create Sales Order"
+                    type="object"
+                    help="Bill the services performed to the owner."
+                    invisible="not active or sale_order_state or not service_ids"
+                    groups="pet_care_management.group_receptionist"
+                />
+                <button
+                    name="action_bill"
+                    string="Open Sales Order"
+                    type="object"
+                    invisible="not sale_order_state"
+                    groups="pet_care_management.group_receptionist"
+                />
+            </button>
+            <group name="main" position="after">
+                <!-- Without groups, unlike the one of the OCA module -->
+                <field name="sale_order_state" invisible="1" />
+                <separator string="Services Performed" />
+                <field name="service_ids" readonly="sale_order_state">
+                    <list editable="bottom">
+                        <field name="product_id" options="{'no_create': True}" />
+                        <field name="quantity" />
+                    </list>
+                </field>
+            </group>
             <field name="stop" position="after">
                 <field name="has_started" invisible="1" />
                 <field name="outcome" invisible="not has_started and not outcome" />
@@ -87,6 +115,16 @@
         <field name="model">resource.booking</field>
         <field name="inherit_id" ref="resource_booking.resource_booking_view_tree" />
         <field name="arch" type="xml">
+            <list position="inside">
+                <header>
+                    <button
+                        name="action_bill"
+                        string="Create Sales Order"
+                        type="object"
+                        groups="pet_care_management.group_receptionist"
+                    />
+                </header>
+            </list>
             <field name="name" position="attributes">
                 <attribute name="optional">hide</attribute>
             </field>
@@ -140,6 +178,13 @@
                     name="outcome_missing"
                     string="Outcome Not Recorded"
                     domain="[('outcome', '=', False), ('start', '&lt;=', datetime.datetime.now().to_utc().strftime('%Y-%m-%d %H:%M:%S'))]"
+                />
+                <separator />
+                <filter
+                    name="to_bill"
+                    string="To Bill"
+                    domain="[('service_ids', '!=', False), ('sale_order_line_id', '=', False)]"
+                    groups="pet_care_management.group_receptionist"
                 />
                 <separator />
             </filter>

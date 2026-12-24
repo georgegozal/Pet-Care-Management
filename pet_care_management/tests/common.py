@@ -26,6 +26,13 @@ class PetCareCase(TransactionCase):
         )
 
     @classmethod
+    def _set_up_accounting(cls):
+        if not cls.env.company.chart_template:
+            cls.env["account.chart.template"].try_loading(
+                "generic_coa", company=cls.env.company, install_demo=False
+            )
+
+    @classmethod
     def _pet_values(cls, **values):
         return {
             "name": "Rex",

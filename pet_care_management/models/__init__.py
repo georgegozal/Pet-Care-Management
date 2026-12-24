@@ -2,6 +2,7 @@ from . import (
     animal,
     calendar_event,
     mail_activity,
+    pet_appointment_service,
     pet_vaccination,
     product_template,
     res_company,

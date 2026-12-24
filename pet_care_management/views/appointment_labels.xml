@@ -69,6 +69,12 @@
         <field name="arch" type="xml">
             <!-- Orders do not create appointments, see sale.order.line -->
             <button name="action_bookings_resync" position="replace" />
+            <xpath
+                expr="//field[@name='order_line']/list/field[@name='name']"
+                position="after"
+            >
+                <field name="appointment_id" optional="hide" />
+            </xpath>
             <field name="resource_booking_count" position="attributes">
                 <attribute name="string">Appointments</attribute>
             </field>
