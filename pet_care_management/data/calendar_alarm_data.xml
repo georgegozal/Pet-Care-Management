@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="alarm_day_before" model="calendar.alarm">
+        <field name="name">Email - 1 Days</field>
+        <field name="alarm_type">email</field>
+        <field name="duration">1</field>
+        <field name="interval">days</field>
+        <field
+            name="mail_template_id"
+            ref="calendar.calendar_template_meeting_reminder"
+        />
+    </record>
+</odoo>

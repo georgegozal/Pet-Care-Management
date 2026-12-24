@@ -14,14 +14,18 @@
     "data": [
         "security/res_groups.xml",
         "security/animal_access.xml",
+        "security/appointment_access.xml",
         "security/ir.model.access.csv",
+        "data/calendar_alarm_data.xml",
         "data/mail_template_data.xml",
         "data/ir_cron_data.xml",
         "views/animal_views.xml",
         "views/animal_menus.xml",
+        "views/appointment_labels.xml",
         "views/pet_vaccination_views.xml",
         "views/res_config_settings_views.xml",
         "views/res_partner_views.xml",
+        "views/resource_booking_views.xml",
     ],
     "application": True,
 }

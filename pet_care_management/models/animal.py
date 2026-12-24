@@ -126,3 +126,25 @@ class Animal(models.Model):
         ):
             self._raise_only_doctors_write()
         return pets
+
+    def write(self, vals):
+        res = super().write(vals)
+        if "owner_id" in vals:
+            # Remind the new owner. Past appointments keep the owner they had.
+            # Sudo: they can be with a colleague of this user.
+            upcoming = (
+                self.env["resource.booking"]
+                .sudo()
+                .search(
+                    [
+                        ("pet_id", "in", self.ids),
+                        "|",
+                        ("start", "=", False),
+                        ("start", ">", fields.Datetime.now()),
+                    ]
+                )
+            )
+            for appointment in upcoming:
+                if appointment.partner_ids != appointment.pet_id.owner_id:
+                    appointment.partner_ids = appointment.pet_id.owner_id
+        return res

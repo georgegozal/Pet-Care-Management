@@ -94,10 +94,9 @@ Only doctors can change health details. Who can read them depends on the role:
 
 A manager who also treats pets, including the administrator, needs the Doctor role as well.
 
-Two limits for now:
+Doctors and groomers see and edit only their own appointments, also in the Calendar app. Receptionists and managers see and edit everyone's.
 
-- Only managers can book an appointment for an owner. Booking by receptionists comes with [#6](https://github.com/georgegozal/Pet-Care-Management/issues/6).
-- Only the administrator can change staff working schedules, because Odoo keeps those to users with **Administration: Settings**.
+Only the administrator can change staff working schedules, because Odoo keeps those to users with **Administration: Settings**.
 
 ## 6. Check species and breeds
 
@@ -125,6 +124,19 @@ Only the administrator can do these steps.
 3. In **Settings**, open the **Pets** section and set how many days before the due date the email is sent. The default is 14. Save.
 
 The reminders are prepared once a day, at 07:00 UTC. To change the time or stop them, turn on [developer mode](https://www.odoo.com/documentation/18.0/applications/general/developer_mode.html) and open **Pets: Send Vaccination Reminders** in **Settings > Technical > Automation > Scheduled Actions**. To change the text, open **Pets: Vaccination Reminder** in **Settings > Technical > Email > Email Templates**.
+
+## 9. Set up appointments
+
+An appointment is only accepted when the doctor or groomer is working and free. Do these steps in order.
+
+1. As the administrator, go to **Appointments > Configuration > Working Schedules** and create one schedule with the opening hours and one for each doctor or groomer with different hours. Check the **Timezone** of each one: a wrong one shifts every appointment.
+2. As a manager, go to **Appointments > Configuration > Resources** and create one for each doctor and groomer. Set **Type** to **Human**, choose their **User**, which decides whose appointments they see, and their **Working Time**.
+3. Go to **Appointments > Combinations** and create one for each doctor and groomer, with their resource in it. Add a second resource only if something else, such as a room, must be free at the same time.
+4. Go to **Appointments > Types** and create one for each kind of visit, such as "Check-up". Set its **Duration**, choose the opening hours as its **Availability Calendar**, and add the combinations of everyone who does it.
+
+Appointments made by staff are confirmed straight away. The **Modifications Deadline** of a type only limits owners: staff can always reschedule or cancel.
+
+Owners get an email reminder one day before the appointment. New types have it under **Default reminders** as **Email - 1 Days**. Add it yourself to types that existed before, and change or remove it there. The doctor or groomer gets the same email. Nothing is sent to owners without an email address, or for appointments booked less than a day ahead. The emails need the outgoing mail server from step 8.
 
 ## Running the tests
 

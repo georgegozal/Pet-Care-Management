@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- The OCA modules say "Booking" where we say "Appointment". The screens
+         of the appointment itself are in resource_booking_views.xml. -->
+    <record id="resource_booking.resource_booking_main_menu" model="ir.ui.menu">
+        <field name="name">Appointments</field>
+    </record>
+    <record id="resource_booking.resource_booking_menu" model="ir.ui.menu">
+        <field name="name">Appointments</field>
+    </record>
+    <record
+        id="resource_booking.resource_booking_type_action"
+        model="ir.actions.act_window"
+    >
+        <field name="name">Appointment Types</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add an appointment type</p>
+            <p>
+                The type sets how long an appointment takes, when it is possible and who it can be with.
+            </p>
+        </field>
+    </record>
+    <record
+        id="sale_resource_booking.sale_order_booking_confirm_action"
+        model="ir.actions.act_window"
+    >
+        <field name="name">Complete Appointments</field>
+    </record>
+    <!-- Heading of the OCA groups on the user form -->
+    <record
+        id="resource_booking.category_resource_booking"
+        model="ir.module.category"
+    >
+        <field name="name">Appointments</field>
+    </record>
+    <!-- A function, because the OCA module protects this record from updates -->
+    <function model="mail.activity.type" name="write">
+        <value eval="[ref('resource_booking.mail_activity_data_resource_booking')]" />
+        <value eval="{'name': 'Appointment'}" />
+    </function>
+
+    <record id="view_partner_form_appointments" model="ir.ui.view">
+        <field name="name">res.partner.form.appointments</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="resource_booking.view_partner_form" />
+        <field name="arch" type="xml">
+            <field name="resource_booking_count" position="attributes">
+                <attribute name="string">Appointments</attribute>
+            </field>
+        </field>
+    </record>
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.form.appointments</field>
+        <field name="model">product.template</field>
+        <field
+            name="inherit_id"
+            ref="sale_resource_booking.product_template_form_view"
+        />
+        <field name="arch" type="xml">
+            <group name="booking" position="attributes">
+                <attribute name="string">Appointments</attribute>
+            </group>
+        </field>
+    </record>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.appointments</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_resource_booking.view_order_form" />
+        <field name="arch" type="xml">
+            <!-- Orders do not create appointments, see sale.order.line -->
+            <button name="action_bookings_resync" position="replace" />
+            <field name="resource_booking_count" position="attributes">
+                <attribute name="string">Appointments</attribute>
+            </field>
+        </field>
+    </record>
+    <record id="sale_order_booking_confirm_view_form" model="ir.ui.view">
+        <field name="name">sale.order.booking.confirm.form.appointments</field>
+        <field name="model">sale.order.booking.confirm</field>
+        <field
+            name="inherit_id"
+            ref="sale_resource_booking.sale_order_booking_confirm_view_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='resource_booking_ids']/list" position="attributes">
+                <attribute name="string">Appointments</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='resource_booking_ids']/list/field[@name='state']"
+                position="after"
+            >
+                <field name="pet_id" />
+            </xpath>
+        </field>
+    </record>
+    <record id="mail_activity_view_form_popup" model="ir.ui.view">
+        <field name="name">mail.activity.form.appointments</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="resource_booking.mail_activity_view_form_popup" />
+        <field name="arch" type="xml">
+            <button name="action_open_resource_booking" position="attributes">
+                <attribute name="string">Open Appointment</attribute>
+            </button>
+        </field>
+    </record>
+    <record id="mail_activity_schedule_view_form" model="ir.ui.view">
+        <field name="name">mail.activity.schedule.form.appointments</field>
+        <field name="model">mail.activity.schedule</field>
+        <field
+            name="inherit_id"
+            ref="resource_booking.mail_activity_schedule_view_form"
+        />
+        <field name="priority" eval="1000" />
+        <field name="arch" type="xml">
+            <button name="action_open_resource_booking" position="attributes">
+                <attribute name="string">Open Appointment</attribute>
+            </button>
+        </field>
+    </record>
+</odoo>

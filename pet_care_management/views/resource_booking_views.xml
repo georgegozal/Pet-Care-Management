@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="resource_booking_view_form" model="ir.ui.view">
+        <field name="name">resource.booking.form.appointment</field>
+        <field name="model">resource.booking</field>
+        <field name="inherit_id" ref="resource_booking.resource_booking_view_form" />
+        <field name="arch" type="xml">
+            <field name="partner_ids" position="before">
+                <field name="pet_id" options="{'no_quick_create': True}" />
+            </field>
+            <!-- Follows from the pet -->
+            <field name="partner_ids" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </field>
+            <field name="start" position="attributes">
+                <attribute name="required">active</attribute>
+            </field>
+
+            <!-- Our words -->
+            <button name="action_schedule" position="attributes">
+                <attribute name="help">Choose a time in the calendar.</attribute>
+            </button>
+            <button name="action_confirm" position="attributes">
+                <attribute
+                    name="help"
+                >Confirm that the owner agreed to the time.</attribute>
+            </button>
+            <button name="action_unschedule" position="attributes">
+                <attribute name="help">Take this appointment out of the calendar.</attribute>
+                <attribute
+                    name="confirm"
+                >This takes the appointment out of the calendar. Are you sure?</attribute>
+            </button>
+            <xpath expr="//button[@name='action_cancel'][1]" position="attributes">
+                <attribute name="help">Cancel and archive this appointment.</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_cancel'][2]" position="attributes">
+                <attribute name="help">Cancel and archive this appointment.</attribute>
+                <attribute
+                    name="confirm"
+                >This takes the appointment out of the calendar. Are you sure?</attribute>
+            </xpath>
+            <field name="name" position="attributes">
+                <attribute name="placeholder">Appointment Name</attribute>
+            </field>
+            <group name="meeting" position="attributes">
+                <attribute name="string">Time and Place</attribute>
+            </group>
+            <xpath expr="//group[@name='meeting']/div[@role='alert']" position="replace">
+                <div
+                    colspan="2"
+                    role="alert"
+                    class="alert alert-warning"
+                    invisible="not is_overdue"
+                >
+                    The owner can no longer change this appointment.
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="resource_booking_view_tree" model="ir.ui.view">
+        <field name="name">resource.booking.list.appointment</field>
+        <field name="model">resource.booking</field>
+        <field name="inherit_id" ref="resource_booking.resource_booking_view_tree" />
+        <field name="arch" type="xml">
+            <field name="name" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="name" position="before">
+                <field name="pet_id" />
+            </field>
+            <field name="partner_ids" position="attributes">
+                <attribute name="optional">show</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="resource_booking_view_calendar" model="ir.ui.view">
+        <field name="name">resource.booking.calendar.appointment</field>
+        <field name="model">resource.booking</field>
+        <field name="inherit_id" ref="resource_booking.resource_booking_view_calendar" />
+        <field name="arch" type="xml">
+            <calendar position="attributes">
+                <attribute name="string">Appointments</attribute>
+            </calendar>
+            <field name="partner_ids" position="before">
+                <field name="pet_id" />
+            </field>
+        </field>
+    </record>
+
+    <record id="resource_booking_view_search" model="ir.ui.view">
+        <field name="name">resource.booking.search.appointment</field>
+        <field name="model">resource.booking</field>
+        <field name="inherit_id" ref="resource_booking.resource_booking_view_search" />
+        <field name="arch" type="xml">
+            <field name="name" position="before">
+                <field name="pet_id" />
+            </field>
+        </field>
+    </record>
+
+    <!-- No "Involving me" filter: the access rules already show doctors and
+         groomers only their own, and receptionists need everyone's. -->
+    <record
+        id="resource_booking.resource_booking_action"
+        model="ir.actions.act_window"
+    >
+        <field name="name">Appointments</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Book an appointment</p>
+            <p>
+                Choose the pet, the type of appointment and a time when the doctor or groomer is free.
+            </p>
+        </field>
+    </record>
+</odoo>

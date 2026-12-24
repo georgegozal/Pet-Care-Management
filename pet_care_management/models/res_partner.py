@@ -10,6 +10,9 @@ class ResPartner(models.Model):
     )
     pet_count = fields.Integer(compute="_compute_pet_count", groups="base.group_user")
 
+    resource_booking_ids = fields.Many2many(string="Appointments")
+    resource_booking_count = fields.Integer(string="Appointment Count")
+
     @api.depends("pet_ids")
     def _compute_pet_count(self):
         counts = dict(
@@ -30,3 +33,9 @@ class ResPartner(models.Model):
             "domain": [("owner_id", "=", self.id)],
             "context": {"default_owner_id": self.id},
         }
+
+    def action_view_resource_booking(self):
+        action = super().action_view_resource_booking()
+        # The owner of a new appointment follows from its pet.
+        action["context"].pop("default_partner_ids", None)
+        return action
