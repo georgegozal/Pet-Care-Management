@@ -16,6 +16,7 @@ class PetCareCase(TransactionCase):
         cls.owner = cls.env["res.partner"].create({"name": "Pet Owner"})
         cls.dog = cls.env.ref("animal.dog")
         cls.beagle = cls.env.ref("animal.beagle")
+        cls.rabies = cls.env["pet.vaccination.type"].create({"name": "Rabies"})
 
     @classmethod
     def _new_staff(cls, role):
@@ -31,5 +32,15 @@ class PetCareCase(TransactionCase):
             "owner_id": cls.owner.id,
             "species_id": cls.dog.id,
             "breed_id": cls.beagle.id,
+            **values,
+        }
+
+    @classmethod
+    def _vaccination_values(cls, pet, **values):
+        return {
+            "pet_id": pet.id,
+            "type_id": cls.rabies.id,
+            "date": "2025-01-15",
+            "doctor_id": cls.doctor.id,
             **values,
         }

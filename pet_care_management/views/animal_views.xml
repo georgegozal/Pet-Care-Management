@@ -61,6 +61,7 @@
                                     options="{'no_create': True}"
                                 />
                                 <field name="next_due_date" />
+                                <field name="reminder_sent_date" optional="show" />
                             </list>
                         </field>
                     </page>

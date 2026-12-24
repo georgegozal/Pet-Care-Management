@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_res_config_settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.pets</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app
+                    data-string="Pets"
+                    string="Pets"
+                    name="pet_care_management"
+                    groups="base.group_system"
+                >
+                    <block title="Reminders" name="reminders">
+                        <setting
+                            id="vaccination_reminder"
+                            string="Vaccination Reminders"
+                            help="Email pet owners before a vaccination is due"
+                        >
+                            <field
+                                name="vaccination_reminder_days"
+                                class="oe_inline"
+                            />
+                            days before the due date
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

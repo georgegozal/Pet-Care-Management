@@ -43,6 +43,12 @@ class PetVaccination(models.Model):
     next_due_date = fields.Date(
         compute="_compute_next_due_date", store=True, readonly=False
     )
+    reminder_sent_date = fields.Date(
+        string="Reminder Sent On",
+        readonly=True,
+        copy=False,
+        help="When the owner was emailed that the next vaccination is due.",
+    )
 
     @api.model
     def _default_doctor_id(self):
@@ -55,3 +61,33 @@ class PetVaccination(models.Model):
             vaccination.next_due_date = (
                 vaccination.date and vaccination.date + relativedelta(years=1)
             )
+
+    def _is_latest_of_type(self):
+        self.ensure_one()
+        latest = self.search(
+            [("pet_id", "=", self.pet_id.id), ("type_id", "=", self.type_id.id)],
+            order="date desc, id desc",
+            limit=1,
+        )
+        return self == latest
+
+    @api.model
+    def _send_due_reminders(self):
+        """Email the owners of pets whose vaccination is due soon."""
+        today = fields.Date.context_today(self)
+        last_due_date = today + relativedelta(
+            days=self.env.company.vaccination_reminder_days
+        )
+        due = self.search(
+            [
+                ("reminder_sent_date", "=", False),
+                ("next_due_date", ">=", today),
+                ("next_due_date", "<=", last_due_date),
+                ("pet_id.active", "=", True),
+                ("pet_id.owner_id.email_normalized", "!=", False),
+            ]
+        ).filtered(lambda vaccination: vaccination._is_latest_of_type())
+        self.env.ref(
+            "pet_care_management.mail_template_vaccination_reminder"
+        ).send_mail_batch(due.ids)
+        due.reminder_sent_date = today

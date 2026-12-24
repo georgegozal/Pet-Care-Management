@@ -12,19 +12,10 @@ class TestVaccinations(PetCareCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.rabies = cls.env["pet.vaccination.type"].create({"name": "Rabies"})
         cls.pet = cls.env["animal"].create(cls._pet_values())
-        cls.vaccination = cls.env["pet.vaccination"].create(cls._vaccination_values())
-
-    @classmethod
-    def _vaccination_values(cls, **values):
-        return {
-            "pet_id": cls.pet.id,
-            "type_id": cls.rabies.id,
-            "date": "2025-01-15",
-            "doctor_id": cls.doctor.id,
-            **values,
-        }
+        cls.vaccination = cls.env["pet.vaccination"].create(
+            cls._vaccination_values(cls.pet)
+        )
 
     @freeze_time("2026-03-10")
     def test_doctor_records_a_vaccination_on_the_pet(self):
@@ -103,7 +94,9 @@ class TestVaccinations(PetCareCase):
             vaccination = self.vaccination.with_user(user)
             line = {"type_id": self.rabies.id, "doctor_id": self.doctor.id}
             attempts = {
-                "create": lambda: vaccination.create(self._vaccination_values()),
+                "create": lambda: vaccination.create(
+                    self._vaccination_values(self.pet)
+                ),
                 "edit": lambda: vaccination.write({"date": "2025-02-01"}),
                 "delete": lambda: vaccination.unlink(),
                 "add on the pet": lambda: pet.write(

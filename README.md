@@ -2,7 +2,7 @@
 
 An Odoo 18.0 Community addon for a business that treats and grooms animals, and bills their owners. It builds on standard Odoo and OCA modules, and adds only what is specific to pet care.
 
-The addon is being rebuilt from its Odoo 17.0 version. It currently provides the staff roles, the registration of pets and their owners, and the pets' health details and vaccinations. Follow the [open issues](https://github.com/georgegozal/Pet-Care-Management/issues) for what comes next.
+The addon is being rebuilt from its Odoo 17.0 version. It currently provides the staff roles, the registration of pets and their owners, the pets' health details and vaccinations, and the vaccination reminder emails. Follow the [open issues](https://github.com/georgegozal/Pet-Care-Management/issues) for what comes next.
 
 ## Roles
 

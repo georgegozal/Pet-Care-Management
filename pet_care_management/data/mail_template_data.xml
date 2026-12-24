@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="mail_template_vaccination_reminder" model="mail.template">
+        <field name="name">Pets: Vaccination Reminder</field>
+        <field name="model_id" ref="model_pet_vaccination" />
+        <field name="description">Sent to pet owners before a vaccination is due</field>
+        <field name="subject">{{ object.pet_id.name }}: {{ object.type_id.name }} vaccination due on {{ format_date(object.next_due_date) }}</field>
+        <field name="email_from">{{ user.company_id.email_formatted }}</field>
+        <field name="partner_to">{{ object.pet_id.owner_id.id }}</field>
+        <field name="lang">{{ object.pet_id.owner_id.lang }}</field>
+        <field name="email_layout_xmlid">mail.mail_notification_light</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.pet_id.owner_id.name or ''">Anna Rossi</t>,</p>
+    <p>
+        The <strong t-out="object.type_id.name or ''">Rabies</strong> vaccination
+        of <strong t-out="object.pet_id.name or 'your pet'">Rex</strong> is due on
+        <strong t-out="format_date(object.next_due_date)">06/20/2026</strong>.
+    </p>
+    <p>Please contact us to book an appointment.</p>
+    <p t-out="user.company_id.name or ''">Pet Care</p>
+</div>
+        </field>
+    </record>
+</odoo>

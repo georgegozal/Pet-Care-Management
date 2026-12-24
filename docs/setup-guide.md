@@ -114,6 +114,18 @@ As a manager, go to **Pets > Configuration > Vaccination Types** and add the one
 
 The next due date is suggested as one year after the vaccination. Doctors change it on the vaccination when a vaccine lasts longer or shorter.
 
+## 8. Set up vaccination reminders
+
+Pet owners get one email before each vaccination is due. Nothing is sent for archived pets, for owners without a valid email address, or when a newer vaccination of the same type is recorded. The vaccination on the pet shows when its reminder was sent. Changing the due date after that does not send another one.
+
+Only the administrator can do these steps.
+
+1. Go to **Settings > Users & Companies > Companies**, open your company and fill in its **Email**. Reminders are sent from this address, unless the outgoing mail server only accepts another one.
+2. Go to **Settings > General Settings**, tick **Use Custom Email Servers** under **Emails** and save. Open **Outgoing Email Servers** there, add your server and use **Test Connection**. Do this before the first reminders are due: emails that failed are not sent again by themselves. Retry them from **Settings > Technical > Email > Emails**, in developer mode.
+3. In **Settings**, open the **Pets** section and set how many days before the due date the email is sent. The default is 14. Save.
+
+The reminders are prepared once a day, at 07:00 UTC. To change the time or stop them, turn on [developer mode](https://www.odoo.com/documentation/18.0/applications/general/developer_mode.html) and open **Pets: Send Vaccination Reminders** in **Settings > Technical > Automation > Scheduled Actions**. To change the text, open **Pets: Vaccination Reminder** in **Settings > Technical > Email > Email Templates**.
+
 ## Running the tests
 
 ```sh
