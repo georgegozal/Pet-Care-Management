@@ -1,5 +1,6 @@
 from . import (
     test_appointment_access,
+    test_appointment_orders,
     test_appointment_reports,
     test_appointments,
     test_health,

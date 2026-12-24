@@ -59,7 +59,9 @@ class TestVisitOutcomes(AppointmentCase):
                 start="2030-01-08 10:00:00",
             )
         assigned = appointment.combination_id.sudo()
-        # Since then, this person's working hours changed.
+        # Since then, this person's working hours changed. Anyone can have been
+        # assigned, and an upcoming appointment would not allow the change.
+        self.upcoming.action_cancel()
         assigned.resource_ids.calendar_id = self.working_hours.copy(
             {"attendance_ids": [(5, 0, 0)]}
         )

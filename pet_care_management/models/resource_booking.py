@@ -47,6 +47,8 @@ class ResourceBooking(models.Model):
         "Canceled: removed from the calendar and archived."
     )
     booking_activity_ids = fields.One2many(string="Appointment Activities")
+    # The OCA module deletes the booking together with its order.
+    sale_order_line_id = fields.Many2one(ondelete="set null")
     sale_order_id = fields.Many2one(help="Sales order of this appointment.")
     sale_order_state = fields.Selection(
         help="An appointment on a quotation is only confirmed with the quotation."
