@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- The OCA module says "Animal" where we say "Pet". -->
+    <record id="animal.action_animal" model="ir.actions.act_window">
+        <field name="name">Pets</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register a pet</p>
+        </field>
+    </record>
+    <record id="animal.menu_root" model="ir.ui.menu">
+        <field name="name">Pets</field>
+    </record>
+    <record id="animal.menu_animal" model="ir.ui.menu">
+        <field name="name">Pets</field>
+    </record>
+    <!-- Heading of the OCA group on the user form -->
+    <record id="animal.module_category_animal" model="ir.module.category">
+        <field name="name">Pets</field>
+    </record>
+</odoo>

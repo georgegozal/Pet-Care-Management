@@ -11,6 +11,12 @@
         "resource_booking",
         "sale_resource_booking",
     ],
-    "data": ["security/res_groups.xml"],
+    "data": [
+        "security/res_groups.xml",
+        "security/animal_access.xml",
+        "views/animal_views.xml",
+        "views/animal_menus.xml",
+        "views/res_partner_views.xml",
+    ],
     "application": True,
 }

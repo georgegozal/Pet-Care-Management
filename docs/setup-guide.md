@@ -67,10 +67,10 @@ Each role brings the standard Odoo and OCA access it needs. A user can have more
 
 | Role | Access it brings |
 | --- | --- |
-| Doctor | Pets and appointments |
-| Groomer | Pets and appointments |
-| Receptionist | Pets, appointments, contacts, sales orders, invoices and payments |
-| Manager | Everything a receptionist has, and the configuration of species and breeds, appointment types, sales and invoicing |
+| Doctor | Registering and editing pets, and appointments |
+| Groomer | Viewing and archiving pets, and appointments |
+| Receptionist | Registering and editing pets, appointments, contacts, sales orders, invoices and payments |
+| Manager | Everything a receptionist has, deleting pets, and the configuration of species and breeds, appointment types, sales and invoicing |
 
 **Do this first.** By default, Odoo makes every new user an administrator of Sales and Invoicing, and a role does not take that away. A doctor created this way could issue invoices.
 
@@ -82,10 +82,19 @@ For users created before step 1, check that **Sales** and **Invoicing** are empt
 
 The administrator gets the Manager role when the module is installed.
 
+Every role can archive a pet, and only managers can delete one. Internal users without a role can only view pets.
+
 Two limits for now:
 
 - Only managers can book an appointment for an owner. Booking by receptionists comes with [#6](https://github.com/georgegozal/Pet-Care-Management/issues/6).
 - Only the administrator can change staff working schedules, because Odoo keeps those to users with **Administration: Settings**.
+
+## 6. Check species and breeds
+
+Every pet needs a species and a breed, and only managers can add them. The module comes with birds, cats and dogs, but breeds only for dogs.
+
+1. As a manager, go to **Pets > Configuration > Species** and add any other species you handle.
+2. Go to **Pets > Configuration > Breeds** and add the breeds that are missing. Add one such as "Mixed" or "Unknown" for each species, so that receptionists can register pets whose breed is not known.
 
 ## Running the tests
 

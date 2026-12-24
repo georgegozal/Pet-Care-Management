@@ -1,11 +1,13 @@
 from odoo.exceptions import AccessError, ValidationError
-from odoo.tests import Form, TransactionCase, new_test_user, tagged
+from odoo.tests import Form, new_test_user, tagged
+
+from .common import PetCareCase
 
 ROLES = ("doctor", "groomer", "receptionist", "manager")
 
 
 @tagged("post_install", "-at_install")
-class TestRoles(TransactionCase):
+class TestRoles(PetCareCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -13,21 +15,8 @@ class TestRoles(TransactionCase):
             cls.env["account.chart.template"].try_loading(
                 "generic_coa", company=cls.env.company, install_demo=False
             )
-        cls.doctor = cls._new_staff("doctor")
-        cls.groomer = cls._new_staff("groomer")
-        cls.receptionist = cls._new_staff("receptionist")
-        cls.manager = cls._new_staff("manager")
-        cls.staff = cls.doctor | cls.groomer | cls.receptionist | cls.manager
-        cls.owner = cls.env["res.partner"].create({"name": "Pet Owner"})
         cls.service = cls.env["product.product"].create(
             {"name": "Check-up", "type": "service", "list_price": 40.0}
-        )
-
-    @classmethod
-    def _new_staff(cls, role):
-        # Only the role is given: it must bring all other access by itself.
-        return new_test_user(
-            cls.env, login=role, groups=f"pet_care_management.group_{role}"
         )
 
     def _create_order(self, user):
@@ -119,13 +108,7 @@ class TestRoles(TransactionCase):
         portal = new_test_user(
             self.env, login="pet_owner_portal", groups="base.group_portal"
         )
-        pet = self.env["animal"].create(
-            {
-                "name": "Rex",
-                "species_id": self.env.ref("animal.dog").id,
-                "breed_id": self.env.ref("animal.beagle").id,
-            }
-        )
+        pet = self.env["animal"].create(self._pet_values())
         for user in portal | self.env.ref("base.public_user"):
             for role in ROLES:
                 with self.subTest(user=user.login, role=role):

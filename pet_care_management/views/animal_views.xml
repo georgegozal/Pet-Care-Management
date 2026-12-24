@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_animal_tree" model="ir.ui.view">
+        <field name="name">animal.list.pet</field>
+        <field name="model">animal</field>
+        <field name="inherit_id" ref="animal.view_animal_tree" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="owner_id" />
+            </field>
+            <field name="gender" position="after">
+                <field name="neutered" optional="show" />
+                <field name="age" optional="show" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_animal_form" model="ir.ui.view">
+        <field name="name">animal.form.pet</field>
+        <field name="model">animal</field>
+        <field name="inherit_id" ref="animal.view_animal_form" />
+        <field name="arch" type="xml">
+            <form position="attributes">
+                <attribute name="string">Pet</attribute>
+            </form>
+            <!-- Moved out of the title, where it has no label -->
+            <field name="gender" position="replace" />
+            <field name="species_id" position="before">
+                <field name="owner_id" />
+            </field>
+            <field name="ref" position="after">
+                <field
+                    name="gender"
+                    widget="filterable_selection"
+                    options="{'blacklisted_values': ['neutered']}"
+                />
+                <field name="neutered" />
+            </field>
+            <field name="birth_date" position="after">
+                <field name="age" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_animal_kanban" model="ir.ui.view">
+        <field name="name">animal.kanban.pet</field>
+        <field name="model">animal</field>
+        <field name="inherit_id" ref="animal.view_animal_kanban" />
+        <field name="arch" type="xml">
+            <field name="display_name" position="after">
+                <field name="owner_id" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_animal_search" model="ir.ui.view">
+        <field name="name">animal.search.pet</field>
+        <field name="model">animal</field>
+        <field name="inherit_id" ref="animal.view_animal_search" />
+        <field name="arch" type="xml">
+            <search position="attributes">
+                <attribute name="string">Pets</attribute>
+            </search>
+            <field name="name" position="after">
+                <field name="owner_id" />
+            </field>
+            <filter name="neutered" position="attributes">
+                <attribute name="domain">[('neutered', '=', True)]</attribute>
+            </filter>
+            <!-- A filter of its own, combined with the one on sex -->
+            <filter name="neutered" position="before">
+                <separator />
+            </filter>
+            <filter name="gender" position="attributes">
+                <attribute name="string">Sex</attribute>
+            </filter>
+            <filter name="gender" position="before">
+                <filter
+                    name="owner_id"
+                    string="Owner"
+                    context="{'group_by': 'owner_id'}"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>
