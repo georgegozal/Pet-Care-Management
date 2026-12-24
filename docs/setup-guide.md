@@ -1,0 +1,87 @@
+# Setup guide
+
+How to install Pet Care Management on Odoo 18.0 Community. Later features add their own manual steps here.
+
+## 1. Requirements
+
+- A working Odoo 18.0 Community installation with PostgreSQL. See the [Odoo documentation](https://www.odoo.com/documentation/18.0/administration/on_premise.html).
+- Git.
+- The Python package `cssselect`, which OCA's `resource_booking` needs. Install it in the same Python environment as Odoo:
+
+  ```sh
+  pip install cssselect
+  ```
+
+## 2. Get the code
+
+The OCA modules are git submodules, each fixed to a commit that was tested with this module.
+
+```sh
+git clone --recurse-submodules https://github.com/georgegozal/Pet-Care-Management.git
+```
+
+If you already cloned the repository without its submodules, or after pulling a change that moves them:
+
+```sh
+git submodule update --init
+```
+
+| Submodule | Modules used |
+| --- | --- |
+| `oca/partner-contact` | `animal` |
+| `oca/calendar` | `resource_booking` |
+| `oca/sale-workflow` | `sale_resource_booking` |
+| `oca/web` | `web_calendar_slot_duration`, `web_ir_actions_act_multi` |
+
+## 3. Configure the addons path
+
+Add the repository and each submodule to `addons_path` in the Odoo configuration file, after Odoo's own addons. Replace `/path/to` with where you cloned the repository:
+
+```ini
+addons_path =
+    /path/to/odoo/addons,
+    /path/to/Pet-Care-Management,
+    /path/to/Pet-Care-Management/oca/partner-contact,
+    /path/to/Pet-Care-Management/oca/calendar,
+    /path/to/Pet-Care-Management/oca/sale-workflow,
+    /path/to/Pet-Care-Management/oca/web
+```
+
+## 4. Install the module
+
+Create a new database with the module:
+
+```sh
+odoo-bin -c /path/to/odoo.conf -d pet_care -i pet_care_management
+```
+
+The modules it depends on are installed with it. There is no upgrade path from the Odoo 17.0 version: use a new database.
+
+## 5. Give staff their roles
+
+Each role brings the standard Odoo and OCA access it needs. A user can have more than one role.
+
+| Role | Access it brings |
+| --- | --- |
+| Doctor | Pets and appointments |
+| Groomer | Pets and appointments |
+| Receptionist | Pets, appointments, contacts, sales orders, invoices and payments |
+| Manager | Everything a receptionist has, and the configuration of pets, appointments, sales and invoicing |
+
+**Do this first.** By default, Odoo makes every new user an administrator of Sales and Invoicing, and a role does not take that away. A doctor created this way could issue invoices.
+
+1. Go to **Settings > General Settings > Permissions**, untick **Default Access Rights** and save. New users now start with basic access only.
+2. Go to **Settings > Users & Companies > Users** and create the user.
+3. On the **Access Rights** tab, tick the user's roles under **Pet Care Management** and save. Odoo fills in the access that each role needs.
+
+For users created before step 1, check that **Sales** and **Invoicing** are empty for doctors and groomers.
+
+The administrator gets the Manager role when the module is installed.
+
+## Running the tests
+
+```sh
+odoo-bin -c /path/to/odoo.conf -d pet_care_test -i pet_care_management --test-tags /pet_care_management --stop-after-init
+```
+
+GitHub runs the same tests on every push.

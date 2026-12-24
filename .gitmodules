@@ -1,0 +1,20 @@
+[submodule "oca/partner-contact"]
+	path = oca/partner-contact
+	url = https://github.com/OCA/partner-contact.git
+	branch = 18.0
+	shallow = true
+[submodule "oca/calendar"]
+	path = oca/calendar
+	url = https://github.com/OCA/calendar.git
+	branch = 18.0
+	shallow = true
+[submodule "oca/sale-workflow"]
+	path = oca/sale-workflow
+	url = https://github.com/OCA/sale-workflow.git
+	branch = 18.0
+	shallow = true
+[submodule "oca/web"]
+	path = oca/web
+	url = https://github.com/OCA/web.git
+	branch = 18.0
+	shallow = true

@@ -1,38 +1,16 @@
 {
     "name": "Pet Care Management",
+    "summary": "Pets, appointments and billing for a pet care business",
+    "version": "18.0.1.0.0",
+    "category": "Pet Care Management",
     "author": "Giorgi Gozalishvili",
-    "license": "LGPL-3",
-    "version": "17.0.1.1",
-    'category': 'Pet Care Management',
-    'depends': [
-        'mail',
-        'product',
-        'sale',
-        'account',
+    "website": "https://github.com/georgegozal/Pet-Care-Management",
+    "license": "AGPL-3",
+    "depends": [
+        "animal",
+        "resource_booking",
+        "sale_resource_booking",
     ],
-    "data": [
-        'security/groups.xml',
-        'security/ir.model.access.csv',
-
-        'cron/cron_check_appointments.xml',
-        'data/sequences.xml',
-        'data/products.xml',
-
-        'wizard/appointments.xml',
-
-        'views/base.xml',
-        'views/pets.xml',
-        'views/pet_owners.xml',
-        'views/appointments.xml',
-        'views/health_card.xml',
-        # 'views/vaccination.xml'
-
-        'report/appointment_reports_template.xml',
-        'report/appointment_reports.xml',
-    ],
-    'qweb': [],
-    'images': [],
-    'installable': True,
-    'application': True,
-    'auto_install': False,
+    "data": ["security/res_groups.xml"],
+    "application": True,
 }

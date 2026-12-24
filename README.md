@@ -1,56 +1,34 @@
-# Pet Care Management System (Odoo 17)
+# Pet Care Management
 
-A comprehensive pet care management system built on **Odoo 17**. Designed for veterinary clinics, grooming salons, and pet care businesses to manage pets, appointments, health records, and finances in a streamlined workflow.
+An Odoo 18.0 Community addon for a business that treats and grooms animals, and bills their owners. It builds on standard Odoo and OCA modules, and adds only what is specific to pet care.
 
----
+The addon is being rebuilt from its Odoo 17.0 version. It currently provides the base: the OCA modules it builds on and the staff roles. Follow the [open issues](https://github.com/georgegozal/Pet-Care-Management/issues) for what comes next.
 
-## 🚀 Features
+## Roles
 
-### 🐾 Pet & Owner Management
-- Pet profiles: breed, age, species, and health details
-- Owner records: contact information and relationship to pets
+- **Doctor**: treats pets
+- **Groomer**: grooms pets
+- **Receptionist**: handles owners, pets, appointments, invoices and payments
+- **Manager**: does everything a receptionist does, and configures the business
 
-### 📅 Appointment Scheduling
-- Create, view, and manage pet appointments
-- Appointment lines with selectable services (linked to products)
-- Appointment type selection (Grooming, Vet Check-Up, Vaccination, etc.)
-- Automated invoice generation from appointment lines
+## Installation
 
-### 💳 Invoicing & Accounting
-- Invoices are automatically created from appointments
-- Integrated with Odoo's accounting module (`account.move`)
-- Proper partner (owner) association on invoices
+```sh
+git clone --recurse-submodules https://github.com/georgegozal/Pet-Care-Management.git
+```
 
-### 🧑‍💼 Role-Based Access Control
-- **Pet Doctor**: View/manage medical appointments assigned to them
-- **Groomer**: Access grooming menus and tasks
-- **Pet Owner**: View only their pets and appointment history
-- **Pet Manager**: Full access to all appointments and pet records
+Then follow the [setup guide](docs/setup-guide.md).
 
-### 🔎 Smart Search View
-- Filter by appointment status, type, pet, and more
-- Group by date, pet, type, or status for fast data navigation
+## Screenshots
 
-### 🔁 Cron Job
-- Daily job that checks upcoming appointments and triggers notifications (email/SMS support ready)
+These show the Odoo 17.0 version and will be replaced.
 
----
-
-## 🛠️ Technologies Used
-- **Odoo 17** (backend, frontend, ORM, views)
-- **Python 3.11**
-- **PostgreSQL** for data storage
-
----
-
-## 📸 Screenshots
 <p align='center'>
   <img src="pet_care_management/static/src/image/pet_form.jpg" width="200" >
   <img src="pet_care_management/static/src/image/appointment_form.jpg" width="200" >
   <img src="pet_care_management/static/src/image/invoice_form.jpg" width="200" >
 </p>
 
----
+## Licence
 
-## 📄 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+AGPL-3.0. See [LICENSE](LICENSE).
