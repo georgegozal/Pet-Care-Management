@@ -1,6 +1,9 @@
 from odoo import api, fields, models
 
 
+TIME_FIELDS = {"start", "stop", "duration"}
+
+
 class CalendarEvent(models.Model):
     _inherit = "calendar.event"
 
@@ -20,7 +23,26 @@ class CalendarEvent(models.Model):
             events.resource_booking_ids.action_confirm()
         return events
 
+    def _changes_time(self, values):
+        """Whether these values move or resize any of the events."""
+        for name in TIME_FIELDS & values.keys():
+            field = self._fields[name]
+            if any(
+                event[name] != field.convert_to_cache(values[name], event)
+                for event in self
+            ):
+                return True
+        return False
+
     def write(self, values):
+        # The OCA module writes the time on every change to an appointment, and
+        # Odoo then tells everyone that the date was updated.
+        if self.sudo().resource_booking_ids and not self._changes_time(values):
+            values = {
+                name: value
+                for name, value in values.items()
+                if name not in TIME_FIELDS
+            }
         # Moving the event can assign someone else who is free.
         appointments = self.sudo().resource_booking_ids
         previous = {one: one._get_attendees() for one in appointments}

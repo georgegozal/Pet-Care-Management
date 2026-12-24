@@ -226,6 +226,48 @@ class TestAppointments(AppointmentCase, MailCase):
         self.assertFalse(reminders["2030-01-09 08:00:00"])
         self.assertEqual(len(reminders["2030-01-09 09:05:00"]), 1)
 
+    def _date_updates_sent_by(self, change):
+        """Who is told that the date changed."""
+        with self.mock_mail_gateway():
+            change()
+            self.env.flush_all()
+        mails = self._new_mails.filtered(
+            lambda mail: "Date updated" in (mail.subject or "")
+        )
+        return mails.recipient_ids
+
+    def test_edits_that_keep_the_time_do_not_announce_a_new_date(self):
+        appointment = self._book(self.receptionist)
+        service = self.env["product.product"].create(
+            {"name": "Examination", "type": "service"}
+        )
+        for user, values in (
+            (self.doctor, {"service_ids": [(0, 0, {"product_id": service.id})]}),
+            (self.receptionist, {"description": "Bring the vaccination papers"}),
+            (self.receptionist, {"start": "2030-01-08 09:00:00"}),
+        ):
+            with self.subTest(values=values):
+                self.assertFalse(
+                    self._date_updates_sent_by(
+                        lambda user=user, values=values: appointment.with_user(
+                            user
+                        ).write(values)
+                    )
+                )
+        self.assertEqual(str(appointment.meeting_id.start), "2030-01-08 09:00:00")
+
+    def test_owner_is_told_when_the_time_changes(self):
+        appointment = self._book(self.receptionist)
+        for values in ({"start": "2030-01-08 10:00:00"}, {"duration": 1}):
+            with self.subTest(values=values):
+                self.assertIn(
+                    self.owner,
+                    self._date_updates_sent_by(
+                        lambda values=values: appointment.write(values)
+                    ),
+                )
+        self.assertEqual(str(appointment.meeting_id.stop), "2030-01-08 11:00:00")
+
     def test_screens_say_appointment_instead_of_booking(self):
         env = self.env(user=self.manager)
         texts = {}
