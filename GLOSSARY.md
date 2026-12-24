@@ -24,6 +24,10 @@ _Avoid_: Shot, immunisation
 A planned visit of one pet at a set time with a doctor or groomer.
 _Avoid_: Booking, meeting
 
+**Appointment Type**:
+A kind of appointment, which sets how long it takes, when it is possible and which doctors or groomers it can be with. It is not what gets billed: that is a service.
+_Avoid_: Booking type
+
 **Visit Outcome**:
 What happened at an appointment: done or no-show.
 _Avoid_: Appointment state
