@@ -9,7 +9,7 @@ The addon is being rebuilt from its Odoo 17.0 version. It currently provides the
 - **Doctor**: treats pets
 - **Groomer**: grooms pets
 - **Receptionist**: handles owners, pets, appointments, invoices and payments
-- **Manager**: does everything a receptionist does, and configures the business
+- **Manager**: oversees every appointment, does everything a receptionist does and configures the business
 
 ## Installation
 

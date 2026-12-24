@@ -5,9 +5,32 @@
         <field name="sequence">10</field>
     </record>
 
+    <!-- One category per role: Odoo shows roles that share a category as
+         checkboxes, and only in developer mode. -->
+    <record id="module_category_doctor" model="ir.module.category">
+        <field name="name">Doctor</field>
+        <field name="parent_id" ref="module_category_pet_care" />
+        <field name="sequence">10</field>
+    </record>
+    <record id="module_category_groomer" model="ir.module.category">
+        <field name="name">Groomer</field>
+        <field name="parent_id" ref="module_category_pet_care" />
+        <field name="sequence">20</field>
+    </record>
+    <record id="module_category_receptionist" model="ir.module.category">
+        <field name="name">Receptionist</field>
+        <field name="parent_id" ref="module_category_pet_care" />
+        <field name="sequence">30</field>
+    </record>
+    <record id="module_category_manager" model="ir.module.category">
+        <field name="name">Manager</field>
+        <field name="parent_id" ref="module_category_pet_care" />
+        <field name="sequence">40</field>
+    </record>
+
     <record id="group_doctor" model="res.groups">
         <field name="name">Doctor</field>
-        <field name="category_id" ref="module_category_pet_care" />
+        <field name="category_id" ref="module_category_doctor" />
         <field name="comment">Treats pets.</field>
         <field
             name="implied_ids"
@@ -20,7 +43,7 @@
 
     <record id="group_groomer" model="res.groups">
         <field name="name">Groomer</field>
-        <field name="category_id" ref="module_category_pet_care" />
+        <field name="category_id" ref="module_category_groomer" />
         <field name="comment">Grooms pets.</field>
         <field
             name="implied_ids"
@@ -33,7 +56,7 @@
 
     <record id="group_receptionist" model="res.groups">
         <field name="name">Receptionist</field>
-        <field name="category_id" ref="module_category_pet_care" />
+        <field name="category_id" ref="module_category_receptionist" />
         <field
             name="comment"
         >Handles owners, pets, appointments, invoices and payments.</field>
@@ -51,10 +74,10 @@
 
     <record id="group_manager" model="res.groups">
         <field name="name">Manager</field>
-        <field name="category_id" ref="module_category_pet_care" />
+        <field name="category_id" ref="module_category_manager" />
         <field
             name="comment"
-        >Does everything a receptionist does, and configures the business.</field>
+        >Oversees every appointment, does everything a receptionist does and configures the business.</field>
         <field
             name="implied_ids"
             eval="[

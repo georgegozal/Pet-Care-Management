@@ -52,10 +52,10 @@ addons_path =
 Create a new database with the module:
 
 ```sh
-odoo-bin -c /path/to/odoo.conf -d pet_care -i pet_care_management
+odoo-bin -c /path/to/odoo.conf -d pet_care -i pet_care_management --without-demo=all
 ```
 
-The modules it depends on are installed with it. There is no upgrade path from the Odoo 17.0 version: use a new database.
+The modules it depends on are installed with it. Leave out `--without-demo=all` if you want Odoo's sample data to try things out. There is no upgrade path from the Odoo 17.0 version: use a new database.
 
 ## 5. Give staff their roles
 
@@ -66,17 +66,22 @@ Each role brings the standard Odoo and OCA access it needs. A user can have more
 | Doctor | Pets and appointments |
 | Groomer | Pets and appointments |
 | Receptionist | Pets, appointments, contacts, sales orders, invoices and payments |
-| Manager | Everything a receptionist has, and the configuration of pets, appointments, sales and invoicing |
+| Manager | Everything a receptionist has, and the configuration of species and breeds, appointment types, sales and invoicing |
 
 **Do this first.** By default, Odoo makes every new user an administrator of Sales and Invoicing, and a role does not take that away. A doctor created this way could issue invoices.
 
 1. Go to **Settings > General Settings > Permissions**, untick **Default Access Rights** and save. New users now start with basic access only.
 2. Go to **Settings > Users & Companies > Users** and create the user.
-3. On the **Access Rights** tab, tick the user's roles under **Pet Care Management** and save. Odoo fills in the access that each role needs.
+3. On the **Access Rights** tab, choose the user's roles under **Pet Care Management** and save. Odoo fills in the access that each role needs.
 
 For users created before step 1, check that **Sales** and **Invoicing** are empty for doctors and groomers.
 
 The administrator gets the Manager role when the module is installed.
+
+Two limits for now:
+
+- Only managers can book an appointment for an owner. Booking by receptionists comes with [#6](https://github.com/georgegozal/Pet-Care-Management/issues/6).
+- Only the administrator can change staff working schedules, because Odoo keeps those to users with **Administration: Settings**.
 
 ## Running the tests
 

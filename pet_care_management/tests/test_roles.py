@@ -1,5 +1,7 @@
 from odoo.exceptions import AccessError, ValidationError
-from odoo.tests import TransactionCase, new_test_user, tagged
+from odoo.tests import Form, TransactionCase, new_test_user, tagged
+
+ROLES = ("doctor", "groomer", "receptionist", "manager")
 
 
 @tagged("post_install", "-at_install")
@@ -41,6 +43,19 @@ class TestRoles(TransactionCase):
                 }
             )
         )
+
+    def test_administrator_gives_roles_on_the_user_form(self):
+        # Outside developer mode, the form hides groups shown as checkboxes.
+        admin = self.env.ref("base.user_admin")
+        for role in ROLES:
+            with self.subTest(role=role):
+                group = self.env.ref(f"pet_care_management.group_{role}")
+                form = Form(
+                    self.env["res.users"].with_user(admin), view="base.view_users_form"
+                )
+                form.name = form.login = f"new_{role}"
+                form[f"sel_groups_{group.id}"] = group.id
+                self.assertIn(group, form.save().groups_id)
 
     def test_every_role_reaches_pets_and_appointments(self):
         for user in self.staff:
@@ -112,7 +127,7 @@ class TestRoles(TransactionCase):
             }
         )
         for user in portal | self.env.ref("base.public_user"):
-            for role in ("doctor", "groomer", "receptionist", "manager"):
+            for role in ROLES:
                 with self.subTest(user=user.login, role=role):
                     group = f"pet_care_management.group_{role}"
                     self.assertFalse(user.has_group(group))
