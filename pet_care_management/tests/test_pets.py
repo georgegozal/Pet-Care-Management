@@ -4,7 +4,7 @@ import psycopg2
 from freezegun import freeze_time
 
 from odoo.exceptions import AccessError, ValidationError
-from odoo.tests import Form, new_test_user, tagged
+from odoo.tests import Form, tagged
 from odoo.tools import mute_logger
 
 from .common import PetCareCase
@@ -12,13 +12,6 @@ from .common import PetCareCase
 
 @tagged("post_install", "-at_install")
 class TestPets(PetCareCase):
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        cls.no_role = new_test_user(
-            cls.env, login="no_role", groups="base.group_user"
-        )
-
     def test_receptionist_registers_an_owner_and_their_pets(self):
         env = self.env(user=self.receptionist)
         owner_form = Form(env["res.partner"])

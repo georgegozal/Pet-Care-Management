@@ -14,8 +14,10 @@
     "data": [
         "security/res_groups.xml",
         "security/animal_access.xml",
+        "security/ir.model.access.csv",
         "views/animal_views.xml",
         "views/animal_menus.xml",
+        "views/pet_vaccination_views.xml",
         "views/res_partner_views.xml",
     ],
     "application": True,

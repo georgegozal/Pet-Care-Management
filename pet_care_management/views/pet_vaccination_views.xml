@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_pet_vaccination_type_list" model="ir.ui.view">
+        <field name="name">pet.vaccination.type.list</field>
+        <field name="model">pet.vaccination.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name" />
+            </list>
+        </field>
+    </record>
+
+    <record id="action_pet_vaccination_type" model="ir.actions.act_window">
+        <field name="name">Vaccination Types</field>
+        <field name="res_model">pet.vaccination.type</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a vaccination type</p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_pet_vaccination_type"
+        action="action_pet_vaccination_type"
+        parent="animal.menu_config"
+        sequence="50"
+    />
+</odoo>

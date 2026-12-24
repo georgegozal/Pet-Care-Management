@@ -39,6 +39,33 @@
             <field name="birth_date" position="after">
                 <field name="age" />
             </field>
+            <group id="main" position="after">
+                <notebook>
+                    <page
+                        string="Health Details"
+                        name="health"
+                        groups="pet_care_management.group_doctor,pet_care_management.group_groomer,pet_care_management.group_receptionist"
+                    >
+                        <group>
+                            <field name="microchip_number" />
+                            <field name="allergies" />
+                            <field name="handling_notes" />
+                            <field name="medical_notes" />
+                        </group>
+                        <field name="vaccination_ids">
+                            <list editable="bottom">
+                                <field name="type_id" options="{'no_create': True}" />
+                                <field name="date" />
+                                <field
+                                    name="doctor_id"
+                                    options="{'no_create': True}"
+                                />
+                                <field name="next_due_date" />
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </group>
         </field>
     </record>
 
@@ -63,6 +90,7 @@
             </search>
             <field name="name" position="after">
                 <field name="owner_id" />
+                <field name="microchip_number" />
             </field>
             <filter name="neutered" position="attributes">
                 <attribute name="domain">[('neutered', '=', True)]</attribute>

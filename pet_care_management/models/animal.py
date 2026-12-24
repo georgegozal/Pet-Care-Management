@@ -1,7 +1,16 @@
 from dateutil.relativedelta import relativedelta
 
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
+
+# Only doctors write these. Add every new health field here.
+HEALTH_FIELDS = {
+    "microchip_number",
+    "allergies",
+    "handling_notes",
+    "medical_notes",
+    "vaccination_ids",
+}
 
 
 class Animal(models.Model):
@@ -13,6 +22,38 @@ class Animal(models.Model):
     )
     neutered = fields.Boolean()
     age = fields.Char(compute="_compute_age")
+
+    # Health details. The groups here limit who reads: managers are also
+    # receptionists. Only doctors write, see _can_write_health_details.
+    # They describe one pet, so they are not copied to a duplicate.
+    microchip_number = fields.Char(
+        copy=False,
+        groups="pet_care_management.group_doctor,"
+        "pet_care_management.group_receptionist",
+    )
+    allergies = fields.Text(
+        copy=False,
+        groups="pet_care_management.group_doctor,"
+        "pet_care_management.group_groomer,"
+        "pet_care_management.group_receptionist",
+    )
+    handling_notes = fields.Text(
+        copy=False,
+        groups="pet_care_management.group_doctor,"
+        "pet_care_management.group_groomer,"
+        "pet_care_management.group_receptionist",
+    )
+    medical_notes = fields.Text(
+        copy=False,
+        groups="pet_care_management.group_doctor,pet_care_management.group_manager",
+    )
+    vaccination_ids = fields.One2many(
+        "pet.vaccination",
+        "pet_id",
+        string="Vaccinations",
+        groups="pet_care_management.group_doctor,"
+        "pet_care_management.group_receptionist",
+    )
 
     @api.depends("birth_date")
     @api.depends_context("tz")
@@ -42,3 +83,46 @@ class Animal(models.Model):
             raise ValidationError(
                 _("Choose the pet's sex, and record Neutered in its own field.")
             )
+
+    @api.model
+    def _can_write_health_details(self):
+        return self.env.su or self.env.user.has_group(
+            "pet_care_management.group_doctor"
+        )
+
+    @api.model
+    def _raise_only_doctors_write(self):
+        raise AccessError(_("Only doctors can change a pet's health details."))
+
+    @api.model
+    def fields_get(self, allfields=None, attributes=None):
+        # Makes the fields read-only in every view.
+        res = super().fields_get(allfields, attributes)
+        if not self._can_write_health_details() and (
+            not attributes or "readonly" in attributes
+        ):
+            for name in HEALTH_FIELDS & res.keys():
+                res[name]["readonly"] = True
+        return res
+
+    @api.model
+    def check_field_access_rights(self, operation, field_names):
+        res = super().check_field_access_rights(operation, field_names)
+        if (
+            operation == "write"
+            and not HEALTH_FIELDS.isdisjoint(field_names or ())
+            and not self._can_write_health_details()
+        ):
+            self._raise_only_doctors_write()
+        return res
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        # Odoo does not check field access here. Checking the result instead of
+        # the values also covers defaults given in the context.
+        pets = super().create(vals_list)
+        if not self._can_write_health_details() and any(
+            pet[name] for pet in pets.sudo() for name in HEALTH_FIELDS
+        ):
+            self._raise_only_doctors_write()
+        return pets

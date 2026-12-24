@@ -10,6 +10,9 @@ class PetCareCase(TransactionCase):
         cls.receptionist = cls._new_staff("receptionist")
         cls.manager = cls._new_staff("manager")
         cls.staff = cls.doctor | cls.groomer | cls.receptionist | cls.manager
+        cls.no_role = new_test_user(
+            cls.env, login="no_role", groups="base.group_user"
+        )
         cls.owner = cls.env["res.partner"].create({"name": "Pet Owner"})
         cls.dog = cls.env.ref("animal.dog")
         cls.beagle = cls.env.ref("animal.beagle")

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pet_vaccination_doctor,pet.vaccination.doctor,model_pet_vaccination,group_doctor,1,1,1,1
+access_pet_vaccination_receptionist,pet.vaccination.receptionist,model_pet_vaccination,group_receptionist,1,0,0,0
+access_pet_vaccination_type_doctor,pet.vaccination.type.doctor,model_pet_vaccination_type,group_doctor,1,0,0,0
+access_pet_vaccination_type_receptionist,pet.vaccination.type.receptionist,model_pet_vaccination_type,group_receptionist,1,0,0,0
+access_pet_vaccination_type_manager,pet.vaccination.type.manager,model_pet_vaccination_type,group_manager,1,1,1,1

@@ -13,8 +13,12 @@ The person or company responsible for a pet and billed for its services.
 _Avoid_: Client, customer
 
 **Health Details**:
-A pet's microchip number, allergies, medical notes and vaccinations, kept as part of the pet.
+A pet's microchip number, allergies, handling notes, medical notes and vaccinations, kept as part of the pet.
 _Avoid_: Health card, passport
+
+**Vaccination**:
+A vaccine of a given type that a doctor gave a pet on a date, with the date the next one is due.
+_Avoid_: Shot, immunisation
 
 **Appointment**:
 A planned visit of one pet at a set time with a doctor or groomer.

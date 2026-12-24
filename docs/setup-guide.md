@@ -67,10 +67,10 @@ Each role brings the standard Odoo and OCA access it needs. A user can have more
 
 | Role | Access it brings |
 | --- | --- |
-| Doctor | Registering, editing and archiving pets, and appointments |
+| Doctor | Registering, editing and archiving pets, their health details, and appointments |
 | Groomer | Viewing pets, and appointments |
 | Receptionist | Registering, editing and archiving pets, appointments, contacts, sales orders, invoices and payments |
-| Manager | Everything a receptionist has, deleting pets, and the configuration of species and breeds, appointment types, sales and invoicing |
+| Manager | Everything a receptionist has, deleting pets, reading medical notes, and the configuration of species, breeds and vaccination types, appointment types, sales and invoicing |
 
 **Do this first.** By default, Odoo makes every new user an administrator of Sales and Invoicing, and a role does not take that away. A doctor created this way could issue invoices.
 
@@ -82,7 +82,17 @@ For users created before step 1, check that **Sales** and **Invoicing** are empt
 
 The administrator gets the Manager role when the module is installed.
 
-Only managers can delete a pet. Internal users without a role can only view pets, like groomers.
+Only managers can delete a pet. Internal users without a role can only view pets, like groomers, but see no health details.
+
+Only doctors can change health details. Who can read them depends on the role:
+
+| Health detail | Doctor | Manager | Receptionist | Groomer |
+| --- | --- | --- | --- | --- |
+| Allergies and handling notes | Yes | Yes | Yes | Yes |
+| Microchip number and vaccinations | Yes | Yes | Yes | No |
+| Medical notes | Yes | Yes | No | No |
+
+A manager who also treats pets, including the administrator, needs the Doctor role as well.
 
 Two limits for now:
 
@@ -95,6 +105,14 @@ Every pet needs a species and a breed, and only managers can add them. The modul
 
 1. As a manager, go to **Pets > Configuration > Species** and add any other species you handle.
 2. Go to **Pets > Configuration > Breeds** and add the breeds that are missing. Add one such as "Mixed" or "Unknown" for each species, so that receptionists can register pets whose breed is not known.
+
+## 7. Add vaccination types
+
+Every vaccination needs a type. Only managers can add them, and the module comes with none.
+
+As a manager, go to **Pets > Configuration > Vaccination Types** and add the ones you give, such as "Rabies".
+
+The next due date is suggested as one year after the vaccination. Doctors change it on the vaccination when a vaccine lasts longer or shorter.
 
 ## Running the tests
 
