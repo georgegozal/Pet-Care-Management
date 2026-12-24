@@ -6,11 +6,6 @@ How to install Pet Care Management on Odoo 18.0 Community. Later features add th
 
 - A working Odoo 18.0 Community installation with PostgreSQL. See the [Odoo documentation](https://www.odoo.com/documentation/18.0/administration/on_premise.html).
 - Git.
-- The Python package `cssselect`, which OCA's `resource_booking` needs. Install it in the same Python environment as Odoo:
-
-  ```sh
-  pip install cssselect
-  ```
 
 ## 2. Get the code
 
@@ -25,6 +20,15 @@ If you already cloned the repository without its submodules, or after pulling a 
 ```sh
 git submodule update --init
 ```
+
+Install the Python requirements in the same environment as Odoo:
+
+```sh
+cd Pet-Care-Management
+pip install -r requirements.txt
+```
+
+The OCA modules come from these submodules:
 
 | Submodule | Modules used |
 | --- | --- |

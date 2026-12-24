@@ -1,0 +1,2 @@
+# Needed by OCA resource_booking
+cssselect

@@ -28,12 +28,13 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - name: Build Odoo image with the OCA Python requirements
+      - name: Build Odoo image with the Python requirements
         run: |
-          docker build -t odoo-test - <<'EOF'
+          docker build -t odoo-test -f - . <<'EOF'
           FROM odoo:18.0
           USER root
-          RUN pip3 install --break-system-packages --no-cache-dir cssselect
+          COPY requirements.txt /tmp/requirements.txt
+          RUN pip3 install --break-system-packages --no-cache-dir -r /tmp/requirements.txt
           USER odoo
           EOF
       - name: Install the module on a new database and run its tests
