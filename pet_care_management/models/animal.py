@@ -11,10 +11,8 @@ class Animal(models.Model):
     owner_id = fields.Many2one(
         "res.partner", required=True, index=True, ondelete="restrict"
     )
-    gender = fields.Selection(string="Sex")
     neutered = fields.Boolean()
     age = fields.Char(compute="_compute_age")
-    image = fields.Binary(string="Photo", help="Photo of the pet.")
 
     @api.depends("birth_date")
     @api.depends_context("tz")

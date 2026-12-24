@@ -71,9 +71,6 @@
             <filter name="neutered" position="before">
                 <separator />
             </filter>
-            <filter name="gender" position="attributes">
-                <attribute name="string">Sex</attribute>
-            </filter>
             <filter name="gender" position="before">
                 <filter
                     name="owner_id"

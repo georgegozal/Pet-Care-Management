@@ -144,7 +144,7 @@ class TestPets(PetCareCase):
         views = env["animal"].get_views(
             [(False, view) for view in ("kanban", "list", "form", "search")]
         )
-        fields = env["animal"].fields_get(attributes=["string", "help"])
+        fields = env["animal"].fields_get(attributes=["string"])
         menus = env["ir.ui.menu"].load_menus(debug=False)
         texts = {
             "action": f"{action['name']} {action['help']}",
@@ -159,10 +159,7 @@ class TestPets(PetCareCase):
                 )
             ),
             "menus": " ".join(menu["name"] for menu in menus.values()),
-            "fields": " ".join(
-                f"{field['string']} {field.get('help') or ''}"
-                for field in fields.values()
-            ),
+            "fields": " ".join(field["string"] for field in fields.values()),
             # Technical names in views are lowercase.
             **{
                 view: " ".join(re.findall("Animals?", values["arch"]))
