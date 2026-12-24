@@ -1,0 +1,47 @@
+# Pet Care Management
+
+Running a pet care business that treats and grooms animals, and bills their owners.
+
+## Language
+
+**Pet**:
+An animal cared for by the business, with one owner.
+_Avoid_: Animal, patient
+
+**Pet Owner**:
+The person or company responsible for a pet and billed for its services.
+_Avoid_: Client, customer
+
+**Health Details**:
+A pet's microchip number, allergies, medical notes and vaccinations, kept as part of the pet.
+_Avoid_: Health card, passport
+
+**Appointment**:
+A planned visit of one pet at a set time with a doctor or groomer.
+_Avoid_: Booking, meeting
+
+**Visit Outcome**:
+What happened at an appointment: done or no-show.
+_Avoid_: Appointment state
+
+**Doctor**:
+A veterinarian who treats pets and may read any pet's full health history.
+_Avoid_: Vet, physician
+
+**Groomer**:
+A staff member who grooms pets and sees only the health details needed to handle them safely.
+
+**Receptionist**:
+A staff member who handles owners, pets, appointments, invoices and payments, but does not see medical notes.
+_Avoid_: Front desk, secretary
+
+**Manager**:
+A staff member who oversees every appointment, whoever it is assigned to.
+
+**Service**:
+Work performed on a pet and charged to its owner, such as a check-up or grooming.
+_Avoid_: Treatment, appointment type
+
+**Veterinary Service**:
+A service that only a doctor can perform, billed separately from everything else.
+_Avoid_: Medical service
