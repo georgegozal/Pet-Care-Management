@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
     <!-- The OCA module lets every internal user create, edit and delete pets.
-         Here that depends on the role. Groomers only read: archiving is allowed
-         to them in the model. -->
+         Here that depends on the role. Groomers only read. -->
     <record id="animal.access_animal_user" model="ir.model.access">
         <field name="perm_write" eval="False" />
         <field name="perm_create" eval="False" />

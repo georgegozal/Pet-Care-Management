@@ -67,9 +67,9 @@ Each role brings the standard Odoo and OCA access it needs. A user can have more
 
 | Role | Access it brings |
 | --- | --- |
-| Doctor | Registering and editing pets, and appointments |
-| Groomer | Viewing and archiving pets, and appointments |
-| Receptionist | Registering and editing pets, appointments, contacts, sales orders, invoices and payments |
+| Doctor | Registering, editing and archiving pets, and appointments |
+| Groomer | Viewing pets, and appointments |
+| Receptionist | Registering, editing and archiving pets, appointments, contacts, sales orders, invoices and payments |
 | Manager | Everything a receptionist has, deleting pets, and the configuration of species and breeds, appointment types, sales and invoicing |
 
 **Do this first.** By default, Odoo makes every new user an administrator of Sales and Invoicing, and a role does not take that away. A doctor created this way could issue invoices.
@@ -82,7 +82,7 @@ For users created before step 1, check that **Sales** and **Invoicing** are empt
 
 The administrator gets the Manager role when the module is installed.
 
-Every role can archive a pet, and only managers can delete one. Internal users without a role can only view pets.
+Only managers can delete a pet. Internal users without a role can only view pets, like groomers.
 
 Two limits for now:
 

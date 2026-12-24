@@ -116,10 +116,10 @@ class TestPets(PetCareCase):
                 with self.assertRaises(AccessError):
                     pet.with_user(user).weight = 9.5
                 with self.assertRaises(AccessError):
-                    pet.with_user(user).active = False
+                    pet.with_user(user).action_archive()
 
-    def test_every_role_archives_and_restores_pets(self):
-        for user in self.staff:
+    def test_receptionist_doctor_and_manager_archive_and_restore_pets(self):
+        for user in self.receptionist | self.doctor | self.manager:
             with self.subTest(role=user.login):
                 pet = self.env["animal"].create(self._pet_values()).with_user(user)
                 pet.action_archive()
@@ -127,11 +127,6 @@ class TestPets(PetCareCase):
                 self.assertNotIn(pet, self.env["animal"].with_user(user).search([]))
                 pet.action_unarchive()
                 self.assertTrue(pet.active)
-
-    def test_user_without_a_role_cannot_archive_pets(self):
-        pet = self.env["animal"].create(self._pet_values())
-        with self.assertRaises(AccessError):
-            pet.with_user(self.no_role).action_archive()
 
     def test_only_manager_deletes_pets(self):
         for user in (self.staff - self.manager) | self.no_role:

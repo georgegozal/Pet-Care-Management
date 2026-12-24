@@ -44,10 +44,3 @@ class Animal(models.Model):
             raise ValidationError(
                 _("Choose the pet's sex, and record Neutered in its own field.")
             )
-
-    def toggle_active(self):
-        # Groomers archive pets, but have no write access to edit them.
-        if self.env.user.has_group("pet_care_management.group_groomer"):
-            self.check_access("read")
-            self = self.sudo()
-        return super().toggle_active()
