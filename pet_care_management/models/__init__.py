@@ -1,1 +1,1 @@
-from . import animal, animal_configuration, res_partner
+from . import animal, res_partner

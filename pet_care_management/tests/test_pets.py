@@ -148,16 +148,7 @@ class TestPets(PetCareCase):
         menus = env["ir.ui.menu"].load_menus(debug=False)
         texts = {
             "action": f"{action['name']} {action['help']}",
-            # Shown in access errors
-            "models": " ".join(
-                env["ir.model"]._get(model).sudo().name
-                for model in (
-                    "animal",
-                    "animal.species",
-                    "animal.breed",
-                    "animal.color",
-                )
-            ),
+            "model": env["ir.model"]._get("animal").sudo().name,
             "menus": " ".join(menu["name"] for menu in menus.values()),
             "fields": " ".join(field["string"] for field in fields.values()),
             # Technical names in views are lowercase.
