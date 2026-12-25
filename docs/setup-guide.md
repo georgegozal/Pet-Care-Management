@@ -180,16 +180,18 @@ Install the module before you start invoicing. If the database already has order
 
 | Rate | Set by default | To confirm |
 | --- | --- | --- |
-| VAT on veterinary services | 22% | That it applies to every veterinary service you offer |
+| VAT on veterinary services | 22%, [the rate according to FNOVI and ENPAV](https://fnovi.it/sites/default/files/Aprile%202026%20-%20IVA%20sulle%20prestazioni%20veterinarie%20-%20FNOVI%20-%20ENPAV_0.pdf) | That it applies to every veterinary service you offer |
 | VAT on grooming and other services | 22% | That it applies to grooming |
-| ENPAV on veterinary services | 2% | One source reports 3% from 1 January 2027. Confirm the rate, the date, and which one applies to a visit before that date that is invoiced after it |
+| ENPAV on veterinary services | 2% | See below: **3% from 1 January 2027** |
+
+**ENPAV changes on 1 January 2027 to 3%, and in 2030 to 4%**, [as ENPAV announced](https://www.enpav.it/attachments/com_content.article/Contributo-Integrativo-Presentazione-Liberi-Professionisti.pdf). The module does not change it by itself. [FNOVI](https://fnovi.it/node/52083) says that invoices issued from that day need the new rate, whenever the visit was. So confirm or delete all draft invoices on the last day of the year, and change the rate before making the first invoice of the new one. When you set up a new database after that day, change it straight away.
 
 To change a rate later, change it in the same place on the day it takes effect. The prices stay the same, so change those too if the owner should pay the difference.
 
-- A new **ENPAV** rate applies to all veterinary services.
+- A new **ENPAV** rate applies to all veterinary services, and to everything that is invoiced from then on, also from older orders. The owner still pays the price on the order.
 - A new **VAT on Services** replaces the previous one on every service that had it, and leaves services with another VAT alone. It is the same setting as the default **Sales Tax** in the Invoicing settings. If the rate you need is not in the list, a manager adds it in **Invoicing > Configuration > Taxes**: duplicate the current one, and set its name and amount.
 
-Existing quotations, orders and invoices keep the old rates, and so do credit notes for them. On a quotation that should have the new ones, delete the lines and add them again, or cancel it and create a new sales order from the appointment.
+Existing invoices keep the old rates, also drafts, and so do credit notes for them. Existing quotations and orders keep the old VAT. On a quotation that should have the new one, delete the lines and add them again, or cancel it and create a new sales order from the appointment.
 
 Record an owner's **Codice Fiscale** on their contact, near the **Tags**. Odoo refuses one that is not valid.
 
@@ -197,13 +199,17 @@ Record an owner's **Codice Fiscale** on their contact, near the **Tags**. Odoo r
 
 This needs the module `pet_care_l10n_it` and the taxes from step 12.
 
-**Ask your accountant to confirm this rule before you send the first invoice.** The module follows it as we understand it:
+**Ask your accountant to confirm this rule before you send the first invoice.** The module follows it as we understand it from the sources below:
 
 | Invoice | Sent to SdI | Reported to Sistema Tessera Sanitaria |
 | --- | --- | --- |
 | Veterinary services to a private owner | Never | Yes, by hand |
 | Other services to a private owner | Yes | No |
 | Anything to a company | Yes | No |
+
+The ban is [permanent since 2025](https://www.mysolution.it/fisco/informazioni/news/2026/01/13/prestazioni-sanitarie-a-regime-il-divieto-di-fatturazione-elettronica-ai-privati/), and [covers veterinarians](https://www.ecnews.it/fiscale/fisco-e-patrimonio/iva/veterinari-esclusi-dalla-fattura-elettronica/) whether they invoice as a person or as a company. An invoice that mixes both kinds of service may not go through SdI either, which is why the module separates them. We found no source about grooming in particular, so ask about that too.
+
+**Do not sell veterinary medicines with this module yet.** They are also reported to Sistema Tessera Sanitaria, but only services can be marked as veterinary, so their invoices could be sent to SdI. See [issue #12](https://github.com/georgegozal/Pet-Care-Management/issues/12).
 
 An owner is private when their contact is an **Individual**. A **Company**, and an individual whose contact belongs to a company, is billed as a company. Check this on the contact before invoicing. What an invoice is, is decided when it is confirmed.
 
@@ -222,15 +228,15 @@ Every invoice sent to SdI needs the full address of the owner and their Codice F
 
 ### Report to Sistema Tessera Sanitaria
 
-The module does not report by itself. The veterinarian, or an accountant they authorised, does it on the [Sistema TS website](https://www.sistemats.it). Since the expenses of 2025 this is once a year. One source gives 16 March of the following year as the deadline for veterinary expenses, but other deadlines apply to other health expenses: confirm it each year.
+The module does not report by itself. The veterinarian, or an accountant they authorised, does it on the [Sistema TS website](https://www.sistemats.it). This is once a year, by **16 March** of the year after the payment, according to the [calendar for 2026](https://www.fiscoetasse.com/files/21115/spese-2026-nota-calendario-2026-v1.pdf). Other health expenses have an earlier deadline. Check the calendar each year.
 
 A manager makes the file for the accountant. For this the role can export data, from any list it can read:
 
-1. Go to **Invoicing > Customers > Invoices**. Choose the filters **Veterinary to Private Owners** and **Posted**, and the year under **Invoice Date**. Ask the accountant whether the year of the payment counts instead. If it does, also include the invoices of the year before that were paid later.
+1. Go to **Invoicing > Customers > Invoices**. Choose the filters **Veterinary to Private Owners** and **Posted**, and the year under **Invoice Date**. The year of the **payment** counts, so also include older invoices that were paid in that year, and leave out those that were paid after it.
 2. Select all invoices, then **Actions > Export**. Leave **I want to update data** unticked, choose the template **Sistema Tessera Sanitaria** and export.
 3. Do the same in **Invoicing > Customers > Credit Notes**. Ask the accountant how to report them.
 
-The file has the number, date, owner, Codice Fiscale and total of each invoice, its services with their price and VAT, and the date and journal of its payments, and the amount still due. An invoice with several services or payments takes several rows: the services and the payments are listed below each other, and those on the same row do not belong together.
+The file has what the [decree of 19 October 2020](https://www.fiscoetasse.com/files/10790/decreto-del-mef-del-19102020.pdf) asks for: the number, date, owner, Codice Fiscale and total of each invoice, its services with their price and VAT, and the date and journal of its payments, and the amount still due. An invoice with several services or payments takes several rows: the services and the payments are listed below each other, and those on the same row do not belong together.
 
 Before you hand it over:
 

@@ -1,9 +1,41 @@
 from odoo import _, models
 from odoo.exceptions import UserError
 
+from .account_chart_template import ENPAV_TYPE
+
 
 class SaleOrder(models.Model):
     _inherit = "sale.order"
+
+    def _create_invoices(self, grouped=False, final=False, date=None):
+        self._use_current_enpav()
+        return super()._create_invoices(grouped=grouped, final=final, date=date)
+
+    def _use_current_enpav(self):
+        """An invoice needs the ENPAV of the day it is made, not of the order.
+
+        ENPAV and VAT are included in the price, so the owner pays the same.
+        """
+        for order in self:
+            # Sudo: whoever sells may have no access to the main company.
+            company = order.company_id.sudo().root_id
+            current = order.fiscal_position_id.map_tax(company.l10n_it_enpav_tax_id)
+            if not current:
+                continue
+            for line in order.order_line:
+                enpav = line.tax_id.filtered(
+                    lambda tax: tax.l10n_it_pension_fund_type == ENPAV_TYPE
+                )
+                # What was invoiced, or paid in advance, is taken back as it was.
+                if (
+                    enpav
+                    and enpav != current
+                    and not line.is_downpayment
+                    and line.qty_to_invoice > 0
+                ):
+                    line.with_context(use_current_enpav=True).tax_id = (
+                        line.tax_id - enpav + current
+                    )
 
     def _create_account_invoices(self, invoice_vals_list, final):
         """Bill veterinary services to private owners on their own invoice."""
@@ -76,3 +108,14 @@ class SaleOrder(models.Model):
                 veterinary = line.product_id._is_billed_as_veterinary(line.tax_id)
                 shares[veterinary] += line.price_total
         return shares
+
+
+class SaleOrderLine(models.Model):
+    _inherit = "sale.order.line"
+
+    def _get_protected_fields(self):
+        # A locked order must still be invoiced with the current ENPAV.
+        fields = super()._get_protected_fields()
+        if self.env.context.get("use_current_enpav"):
+            return [name for name in fields if name != "tax_id"]
+        return fields

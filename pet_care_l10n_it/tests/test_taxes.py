@@ -117,6 +117,65 @@ class TestTaxes(ItalianCase):
         credit.action_post()
         self.assertEqual(self._taxes(credit), {2: 0.64, 22: 7.21})
 
+    # ENPAV follows the date of the invoice, not that of the order
+
+    def _down_payment(self, order):
+        self.env["sale.advance.payment.inv"].with_user(self.receptionist).create(
+            {
+                "sale_order_ids": order.ids,
+                "advance_payment_method": "percentage",
+                "amount": 50,
+            }
+        ).create_invoices()
+        return order.invoice_ids
+
+    def test_order_from_before_the_new_enpav_rate(self):
+        order = self._sell(self.examination, self.bath)
+        locked = self._sell(self.examination)
+        locked.action_lock()
+        self._change_settings(l10n_it_enpav_rate=3)
+        for one in (order, locked):
+            with self.subTest(locked=one.locked):
+                was_locked = one.locked
+                invoice = one._create_invoices().filtered("is_private_veterinary")
+                invoice.action_post()
+                self.assertEqual(invoice.amount_total, 40)
+                self.assertEqual(self._taxes(invoice), {3: 0.95, 22: 7.21})
+                self.assertEqual(one.locked, was_locked)
+        self.assertEqual(order.amount_total, 70)
+
+    def test_new_enpav_rate_after_a_down_payment(self):
+        order = self._sell(self.examination)
+        down = self._down_payment(order)
+        down.action_post()
+        self._change_settings(l10n_it_enpav_rate=3)
+        final = order._create_invoices(final=True)
+        final.action_post()
+        self.assertEqual(down.amount_total, 20)
+        self.assertEqual(final.amount_total, 20)
+        # What was paid is taken off with the rate that it was invoiced with.
+        self.assertEqual(self._taxes(final)[2], -self._taxes(down)[2])
+        self.assertEqual(self._taxes(final)[3], 0.95)
+
+    def test_down_payment_after_the_new_enpav_rate(self):
+        order = self._sell(self.examination)
+        self._change_settings(l10n_it_enpav_rate=3)
+        down = self._down_payment(order)
+        down.action_post()
+        self.assertEqual(self._taxes(down).keys(), {3, 22})
+        final = order._create_invoices(final=True)
+        self.assertEqual(self._taxes(final).keys(), {3, 22})
+        self.assertEqual(final.amount_total, 20)
+
+    def test_invoiced_services_keep_their_enpav_rate(self):
+        order = self._sell(self.examination)
+        order._create_invoices().action_post()
+        self._change_settings(l10n_it_enpav_rate=3)
+        order.order_line.product_uom_qty = 0
+        credit = order._create_invoices(final=True)
+        self.assertEqual(credit.move_type, "out_refund")
+        self.assertEqual(self._taxes(credit), {2: 0.64, 22: 7.21})
+
     def test_new_enpav_rate_ignores_a_tax_that_is_calculated_differently(self):
         for number, name in enumerate(("Pension fund", "3% ENPAV")):
             rate = 3 + number

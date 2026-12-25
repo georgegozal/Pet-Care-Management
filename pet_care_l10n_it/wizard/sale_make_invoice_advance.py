@@ -12,6 +12,8 @@ class SaleAdvancePaymentInv(models.TransientModel):
         share, and its part of a fixed amount: Odoo then corrects the cents.
         """
         order = self.sale_order_ids
+        if self.advance_payment_method != "delivered":
+            order._use_current_enpav()
         if (
             self.advance_payment_method == "delivered"
             or len(order) != 1
