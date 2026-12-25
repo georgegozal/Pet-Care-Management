@@ -25,14 +25,21 @@ class OnlineLimitCase(OnlineAppointmentCase):
 class TestDaysAhead(OnlineLimitCase):
     """How far ahead owners can make an online appointment."""
 
-    def test_owners_can_book_60_days_ahead_by_default(self):
+    def test_owners_can_make_one_60_days_ahead_by_default(self):
         # It is 9 January, so until 10 March, which is a Sunday.
         self.assertEqual(self._times()[-1], "2030-03-08 15:30:00")
 
     def test_administrator_changes_how_many_days(self):
         self._set(online_days_ahead=5)
-        # Until Monday at 13:00 in Rome.
-        self.assertEqual(self._times()[-1], "2030-01-14 11:30:00")
+        # All of Monday, although it is only 13:00 now.
+        self.assertEqual(self._times()[-1], "2030-01-14 15:30:00")
+
+    def test_one_day_ahead_leaves_the_rest_of_tomorrow(self):
+        # Not closer than 24 hours, so from 13:00 in Rome.
+        self._set(online_days_ahead=1)
+        times = self._times()
+        self.assertEqual(times[0], "2030-01-10 12:00:00")
+        self.assertEqual(times[-1], "2030-01-10 15:30:00")
 
     def test_time_beyond_the_limit_is_refused(self):
         self._set(online_days_ahead=5)
@@ -54,7 +61,7 @@ class TestDaysAhead(OnlineLimitCase):
         self.owner_user.company_ids += other
         self.grooming.company_id = other
         times = self._times(type_id=self.grooming.id)
-        self.assertEqual(times[-1], "2030-01-14 11:30:00")
+        self.assertEqual(times[-1], "2030-01-14 15:30:00")
         self.assertEqual(self._times()[-1], "2030-03-08 15:30:00")
 
     @mute_logger("odoo.sql_db")

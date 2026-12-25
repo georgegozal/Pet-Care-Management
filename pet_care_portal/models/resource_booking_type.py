@@ -1,7 +1,7 @@
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 from itertools import chain
 
-from pytz import UTC
+from pytz import UTC, timezone
 
 from odoo import _, api, fields, models
 
@@ -32,7 +32,7 @@ class ResourceBookingType(models.Model):
     def _get_online_refusal(self):
         """Why the logged-in owner cannot make one more appointment, if so.
 
-        Everyone with an account at a company counts together.
+        Everyone with an account at the same owner, such as a kennel, counts together.
         """
         company = self._get_online_company()
         owner = self.env.user.commercial_partner_id
@@ -93,7 +93,11 @@ class ResourceBookingType(models.Model):
             combinations = combinations.filtered(
                 lambda one: one.resource_ids.user_id == staff
             )
-        last = now + timedelta(days=self._get_online_company().online_days_ahead)
+        # The last day counts as a whole, whatever time it is now.
+        days_ahead = self._get_online_company().online_days_ahead
+        end = timezone(self.resource_calendar_id.tz).localize(
+            datetime.combine(now.date() + timedelta(days=days_ahead + 1), time.min)
+        )
         times = {}
         for one in combinations:
             appointment = appointments.new(
@@ -105,7 +109,7 @@ class ResourceBookingType(models.Model):
                 }
             )
             # Without those that are closer than the type allows.
-            days = appointment._get_available_slots(now, last)
+            days = appointment._get_available_slots(now, end)
             for start in chain(*days.values()):
                 start = start.astimezone(UTC).replace(tzinfo=None)
                 times[start] = times.get(start, one.browse()) | one

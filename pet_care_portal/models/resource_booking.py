@@ -1,5 +1,21 @@
+from psycopg2.extensions import AsIs
+
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import AccessError, UserError
+
+
+def _refuse_at_the_same_moment(records):
+    """Let only one transaction at a time go on with these records.
+
+    Two at the same moment do not see what the other one does. This makes both
+    change the same records, which the database refuses to the second one. Odoo
+    then tries that one again, and it sees the first.
+    """
+    records.env.cr.execute(
+        "UPDATE %s SET write_date = write_date WHERE id IN %s",
+        [AsIs(records._table), tuple(records.ids)],
+        log_exceptions=False,
+    )
 
 
 class ResourceBooking(models.Model):
@@ -66,13 +82,7 @@ class ResourceBooking(models.Model):
             )
         if not pet or not type_ or (combination_id is not None and not person):
             raise UserError(_("This choice is not possible. Please choose again."))
-        # Two at the same moment do not see each other. Both change the same owner,
-        # so the database refuses the second one, and Odoo tries that one again.
-        self.env.cr.execute(
-            "UPDATE res_partner SET write_date = write_date WHERE id = %s",
-            [self.env.user.commercial_partner_id.id],
-            log_exceptions=False,
-        )
+        _refuse_at_the_same_moment(self.env.user.commercial_partner_id)
         if refusal := type_._get_online_refusal():
             raise UserError(refusal)
         free = type_._get_online_times(person).get(start)
@@ -122,12 +132,7 @@ class ResourceBooking(models.Model):
 
     @api.constrains("combination_id", "meeting_id", "type_id")
     def _check_scheduling(self):
-        """Also keep two people from taking the same time at the same moment.
-
-        Neither sees the appointment of the other while both are being made. This
-        makes both change the same doctor or groomer, which the database refuses
-        to the second one. Odoo then tries that one again, and it sees the first.
-        """
+        """Also keep two people from taking the same time at the same moment."""
         # In the time zone in which the times are offered, whoever is logged in:
         # events of a whole day are on another time in another time zone.
         for tz, appointments in self.grouped(
@@ -139,11 +144,7 @@ class ResourceBooking(models.Model):
         now = fields.Datetime.now()
         coming = self.filtered(lambda one: one.meeting_id and one.stop >= now)
         if resources := coming.sudo().combination_id.resource_ids:
-            self.env.cr.execute(
-                "UPDATE resource_resource SET write_date = write_date WHERE id IN %s",
-                [tuple(resources.ids)],
-                log_exceptions=False,
-            )
+            _refuse_at_the_same_moment(resources)
 
     def _get_name_for_owners(self):
         """Without the previous owner of the pet, or a name that staff chose."""

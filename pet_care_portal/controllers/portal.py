@@ -201,10 +201,11 @@ class CustomerPortal(portal.CustomerPortal):
         )
         choose_time = pet and type_ and not choices.get("change")
         # Before a type is chosen, only when none of them is possible.
-        asked = type_ if choose_time else types
-        refusals = [one._get_online_refusal() for one in asked]
+        to_check = type_ if choose_time else types
+        refusals = [one._get_online_refusal() for one in to_check]
         if pets and refusals and all(refusals):
-            values["refusal"] = refusals[0]
+            # Instead of the error: choosing something else does not help.
+            values.update({"refusal": refusals[0], "error": None})
         elif choose_time:
             people = type_._get_online_people()
             person = chosen("combination_id", people)

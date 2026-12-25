@@ -7,7 +7,7 @@ from odoo.tests import BaseCase, get_db_name, new_test_user, tagged
 
 @tagged("post_install", "-at_install")
 class TestOnlineAppointmentRace(BaseCase):
-    """Two owners choose the same last free time at the same moment.
+    """Two online appointments are made at the same moment.
 
     Other tests run in one transaction, in which everyone sees everything at once.
     This one needs several, so it commits, and deletes what it made afterwards.
@@ -34,41 +34,53 @@ class TestOnlineAppointmentRace(BaseCase):
                     }
                 )
             )
-            doctor = self._new_user(
-                env, "race_doctor", "pet_care_management.group_doctor"
-            )
-            resource = self._keep(
-                env["resource.resource"].create(
-                    {
-                        "name": "Doctor",
-                        "user_id": doctor.id,
-                        "calendar_id": calendar.id,
-                        "tz": "UTC",
-                    }
-                )
-            )
-            combination = self._keep(
-                env["resource.booking.combination"].create(
-                    {"resource_ids": [(6, 0, resource.ids)]}
-                )
-            )
-            type_ = self._keep(
-                env["resource.booking.type"].create(
-                    {
-                        "name": "Check-up",
-                        "resource_calendar_id": calendar.id,
-                        "bookable_online": True,
-                        "combination_rel_ids": [
-                            (0, 0, {"combination_id": combination.id})
-                        ],
-                    }
-                )
-            )
-            self.type_id = type_.id
-            self.start = next(iter(type_._get_online_times()))
+            types = [self._new_type(env, calendar, name) for name in ("one", "two")]
+            self.type_ids = [type_.id for type_ in types]
+            self.start = next(iter(types[0]._get_online_times()))
             self.owners = [
                 self._new_owner(env, login) for login in ("race_1", "race_2")
             ]
+
+    def _new_type(self, env, calendar, name):
+        """An appointment type with a doctor of its own."""
+        doctor = self._new_user(
+            env, f"race_doctor_{name}", "pet_care_management.group_doctor"
+        )
+        resource = self._keep(
+            env["resource.resource"].create(
+                {
+                    "name": "Doctor",
+                    "user_id": doctor.id,
+                    "calendar_id": calendar.id,
+                    "tz": "UTC",
+                }
+            )
+        )
+        combination = self._keep(
+            env["resource.booking.combination"].create(
+                {"resource_ids": [(6, 0, resource.ids)]}
+            )
+        )
+        return self._keep(
+            env["resource.booking.type"].create(
+                {
+                    "name": f"Check-up {name}",
+                    "resource_calendar_id": calendar.id,
+                    "bookable_online": True,
+                    "combination_rel_ids": [
+                        (0, 0, {"combination_id": combination.id})
+                    ],
+                }
+            )
+        )
+
+    def _set_limit(self, limit):
+        """Returns what it was before."""
+        with self.registry.cursor() as cr:
+            company = api.Environment(cr, SUPERUSER_ID, {}).company
+            previous = company.online_appointment_limit
+            company.online_appointment_limit = limit
+        return previous
 
     def _keep(self, records):
         self.made.insert(0, (records._name, records.ids))
@@ -99,17 +111,16 @@ class TestOnlineAppointmentRace(BaseCase):
                 env[model].browse(ids).unlink()
 
     def _appointments(self, env):
-        return env["resource.booking"].search([("type_id", "=", self.type_id)])
+        return env["resource.booking"].search([("type_id", "in", self.type_ids)])
 
-    def _make(self, cr, owner):
+    def _make(self, cr, owner, type_id):
         user_id, pet_id = owner
         env = api.Environment(cr, user_id, {})
         return env["resource.booking"]._make_online_appointment(
-            pet_id, self.type_id, None, self.start, ""
+            pet_id, type_id, None, self.start, ""
         )
 
-    def test_only_one_of_them_gets_it(self):
-        first, second = self.owners
+    def _assert_second_is_refused(self, first, second, message):
         tries = []
         with self.registry.cursor() as cr:
 
@@ -119,14 +130,30 @@ class TestOnlineAppointmentRace(BaseCase):
                 tries.append(second)
                 if len(tries) == 1:
                     with self.registry.cursor() as other_cr:
-                        self._make(other_cr, first)
-                self._make(cr, second)
+                        self._make(other_cr, *first)
+                self._make(cr, *second)
 
             # The same that Odoo does with every request.
-            with self.assertRaisesRegex(UserError, "This time is not free any more"):
-                retrying(make_second, api.Environment(cr, second[0], {}))
+            with self.assertRaisesRegex(UserError, message):
+                retrying(make_second, api.Environment(cr, second[0][0], {}))
             cr.rollback()
         self.assertEqual(len(tries), 2)
         with self.registry.cursor() as cr:
             made = self._appointments(api.Environment(cr, SUPERUSER_ID, {}))
-            self.assertEqual(made.pet_id.id, first[1])
+            self.assertEqual((made.pet_id.id, made.type_id.id), (first[0][1], first[1]))
+
+    def test_only_one_of_two_owners_gets_the_last_free_time(self):
+        one, _two = self.type_ids
+        first, second = self.owners
+        self._assert_second_is_refused(
+            (first, one), (second, one), "This time is not free any more"
+        )
+
+    def test_owner_cannot_pass_the_limit(self):
+        self.addCleanup(self._set_limit, self._set_limit(1))
+        # With another doctor, so that only the limit is in the way.
+        owner = self.owners[0]
+        one, two = self.type_ids
+        self._assert_second_is_refused(
+            (owner, one), (owner, two), "You have reached the limit"
+        )
