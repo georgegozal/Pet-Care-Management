@@ -174,6 +174,8 @@ The **Sales Price** of a service is what the owner pays, with VAT and ENPAV incl
 
 Install the module before you start invoicing. If the database already has orders or invoices with Italian VAT, open orders and credit notes for old invoices would treat their old prices as VAT included.
 
+The ENPAV tax and its rate are set up by themselves when the company gets the Italian accounting data, in step 11. If it already had that data, this happens when the module is installed. Check it in **Settings > Pets > Italian Taxes**. If that section is missing, the current company does not have the Italian accounting data: choose the Italian company at the top right, or do step 11 first.
+
 1. As a manager, go to **Sales > Products > Products** and open each service. Tick **Veterinary Service** if only a doctor can perform it. ENPAV is then added to its **Sales Taxes** when you save, and removed when you untick it. The samples "Examination" and "Vaccination" are already ticked. The filter **Veterinary Services** shows them all.
 2. Check that each service has the right VAT in **Sales Taxes**. The samples have 22%. Services you added before choosing the Italian accounting data may have none.
 3. As the administrator, go to **Settings > Pets > Italian Taxes** and check **VAT on Services** and **ENPAV** against the rates your accountant confirms:
@@ -245,6 +247,17 @@ Before you hand it over:
 - Give the accountant the list of your payment journals. The report says whether each payment was traceable: card and bank are, cash is not.
 
 If a wrong invoice was already reported, tell the accountant before you credit it.
+
+## Changing the default ENPAV rate
+
+For developers. The rate that new databases start with is in `pet_care_l10n_it/models/account_chart_template.py`, in `_get_it_pet_care_account_tax`:
+
+```python
+"enpav_v": {
+    **enpav_rate_values(3.0),
+```
+
+Change it there when the law changes, together with the amounts in `pet_care_l10n_it/tests/test_taxes.py` and in step 12. Companies that already have the tax keep their rate, also when the module is updated: change it in their settings.
 
 ## Running the tests
 
