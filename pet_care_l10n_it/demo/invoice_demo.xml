@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- Billed the way a receptionist does it, so that the orders, taxes and separate
-     invoices are what the app makes of them. Micio's vaccination is still to bill. -->
+     invoices are what the app makes of them. Micio's vaccination is still to bill.
+
+     When Odoo loads this while updating the module, it skips every function. The
+     records below then have nothing to work with, so they are skipped too. -->
 <odoo>
     <function
         model="resource.booking"
@@ -28,6 +31,7 @@
     </function>
     <record
         id="demo_make_invoices"
+        forcecreate="False"
         model="sale.advance.payment.inv"
         uid="pet_care_management.demo_user_receptionist"
     >
@@ -61,6 +65,7 @@
     <!-- Giulia and Marco paid. Elena and the kennel still have to. -->
     <record
         id="demo_payment"
+        forcecreate="False"
         model="account.payment.register"
         uid="pet_care_management.demo_user_receptionist"
     >
