@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="demo_calendar_opening_hours" model="resource.calendar">
+        <field name="name">Opening Hours</field>
+        <field name="company_id" ref="demo_company" />
+        <field name="tz">Europe/Rome</field>
+        <field
+            name="attendance_ids"
+            eval="[
+            Command.clear(),
+            Command.create({'name': 'Day', 'dayofweek': '0', 'hour_from': 9, 'hour_to': 19}),
+            Command.create({'name': 'Day', 'dayofweek': '1', 'hour_from': 9, 'hour_to': 19}),
+            Command.create({'name': 'Day', 'dayofweek': '2', 'hour_from': 9, 'hour_to': 19}),
+            Command.create({'name': 'Day', 'dayofweek': '3', 'hour_from': 9, 'hour_to': 19}),
+            Command.create({'name': 'Day', 'dayofweek': '4', 'hour_from': 9, 'hour_to': 19}),
+            Command.create({'name': 'Day', 'dayofweek': '5', 'hour_from': 9, 'hour_to': 19}),
+        ]"
+        />
+    </record>
+    <record id="demo_calendar_doctor" model="resource.calendar">
+        <field name="name">Doctor: Monday to Friday</field>
+        <field name="company_id" ref="demo_company" />
+        <field name="tz">Europe/Rome</field>
+        <field
+            name="attendance_ids"
+            eval="[
+            Command.clear(),
+            Command.create({'name': 'Day', 'dayofweek': '0', 'hour_from': 9, 'hour_to': 18}),
+            Command.create({'name': 'Day', 'dayofweek': '1', 'hour_from': 9, 'hour_to': 18}),
+            Command.create({'name': 'Day', 'dayofweek': '2', 'hour_from': 9, 'hour_to': 18}),
+            Command.create({'name': 'Day', 'dayofweek': '3', 'hour_from': 9, 'hour_to': 18}),
+            Command.create({'name': 'Day', 'dayofweek': '4', 'hour_from': 9, 'hour_to': 18}),
+        ]"
+        />
+    </record>
+    <record id="demo_calendar_groomer" model="resource.calendar">
+        <field name="name">Groomer: Tuesday to Saturday</field>
+        <field name="company_id" ref="demo_company" />
+        <field name="tz">Europe/Rome</field>
+        <field
+            name="attendance_ids"
+            eval="[
+            Command.clear(),
+            Command.create({'name': 'Day', 'dayofweek': '1', 'hour_from': 9, 'hour_to': 18}),
+            Command.create({'name': 'Day', 'dayofweek': '2', 'hour_from': 9, 'hour_to': 18}),
+            Command.create({'name': 'Day', 'dayofweek': '3', 'hour_from': 9, 'hour_to': 18}),
+            Command.create({'name': 'Day', 'dayofweek': '4', 'hour_from': 9, 'hour_to': 18}),
+            Command.create({'name': 'Day', 'dayofweek': '5', 'hour_from': 9, 'hour_to': 18}),
+        ]"
+        />
+    </record>
+
+    <record id="demo_resource_doctor" model="resource.resource">
+        <field name="name">Anna Conti</field>
+        <field name="resource_type">user</field>
+        <field name="user_id" ref="demo_user_doctor" />
+        <field name="company_id" ref="demo_company" />
+        <field name="calendar_id" ref="demo_calendar_doctor" />
+        <field name="tz">Europe/Rome</field>
+    </record>
+    <record id="demo_combination_doctor" model="resource.booking.combination">
+        <field name="resource_ids" eval="[Command.set([ref('demo_resource_doctor')])]" />
+    </record>
+
+    <record id="demo_resource_groomer" model="resource.resource">
+        <field name="name">Luca Greco</field>
+        <field name="resource_type">user</field>
+        <field name="user_id" ref="demo_user_groomer" />
+        <field name="company_id" ref="demo_company" />
+        <field name="calendar_id" ref="demo_calendar_groomer" />
+        <field name="tz">Europe/Rome</field>
+    </record>
+    <record id="demo_combination_groomer" model="resource.booking.combination">
+        <field name="resource_ids" eval="[Command.set([ref('demo_resource_groomer')])]" />
+    </record>
+
+    <record id="demo_type_check_up" model="resource.booking.type">
+        <field name="name">Check-up</field>
+        <field name="company_id" ref="demo_company" />
+        <field name="duration">0.5</field>
+        <field name="resource_calendar_id" ref="demo_calendar_opening_hours" />
+        <field name="location">Via Torino 12, Milano</field>
+        <field
+            name="combination_rel_ids"
+            eval="[Command.create({'combination_id': ref('demo_combination_doctor')})]"
+        />
+    </record>
+
+    <record id="demo_type_vaccination" model="resource.booking.type">
+        <field name="name">Vaccination</field>
+        <field name="company_id" ref="demo_company" />
+        <field name="duration">0.5</field>
+        <field name="resource_calendar_id" ref="demo_calendar_opening_hours" />
+        <field name="location">Via Torino 12, Milano</field>
+        <field
+            name="combination_rel_ids"
+            eval="[Command.create({'combination_id': ref('demo_combination_doctor')})]"
+        />
+    </record>
+
+    <record id="demo_type_surgery" model="resource.booking.type">
+        <field name="name">Surgery</field>
+        <field name="company_id" ref="demo_company" />
+        <field name="duration">2</field>
+        <field name="resource_calendar_id" ref="demo_calendar_opening_hours" />
+        <field name="location">Via Torino 12, Milano</field>
+        <field
+            name="combination_rel_ids"
+            eval="[Command.create({'combination_id': ref('demo_combination_doctor')})]"
+        />
+    </record>
+
+    <record id="demo_type_grooming" model="resource.booking.type">
+        <field name="name">Grooming</field>
+        <field name="company_id" ref="demo_company" />
+        <field name="duration">1</field>
+        <field name="resource_calendar_id" ref="demo_calendar_opening_hours" />
+        <field name="location">Via Torino 12, Milano</field>
+        <field
+            name="combination_rel_ids"
+            eval="[Command.create({'combination_id': ref('demo_combination_groomer')})]"
+        />
+    </record>
+</odoo>

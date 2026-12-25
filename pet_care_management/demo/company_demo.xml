@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- A company of its own, so that the sample orders and invoices of Odoo stay
+         out of it. It has no accounting data here: that depends on the country. -->
+    <record id="demo_company" model="res.company">
+        <field name="name">Happy Paws</field>
+        <field name="street">Via Torino 12</field>
+        <field name="zip">20123</field>
+        <field name="city">Milano</field>
+        <field name="state_id" ref="base.state_it_mi" />
+        <field name="country_id" ref="base.it" />
+        <field name="currency_id" ref="base.EUR" />
+        <field name="phone">+39 02 5550 0100</field>
+        <field name="email">info@happypaws.example.com</field>
+        <field name="external_report_layout_id" ref="web.external_layout_standard" />
+    </record>
+
+    <!-- One user for each role. The password is the same as the login. -->
+    <record id="demo_user_doctor" model="res.users">
+        <field name="name">Anna Conti</field>
+        <field name="login">demo_doctor</field>
+        <field name="password">demo_doctor</field>
+        <field name="email">anna.conti@happypaws.example.com</field>
+        <field name="tz">Europe/Rome</field>
+        <field name="company_id" ref="demo_company" />
+        <field name="company_ids" eval="[Command.set([ref('demo_company')])]" />
+        <field name="groups_id" eval="[Command.set([ref('group_doctor')])]" />
+    </record>
+    <record id="demo_user_groomer" model="res.users">
+        <field name="name">Luca Greco</field>
+        <field name="login">demo_groomer</field>
+        <field name="password">demo_groomer</field>
+        <field name="email">luca.greco@happypaws.example.com</field>
+        <field name="tz">Europe/Rome</field>
+        <field name="company_id" ref="demo_company" />
+        <field name="company_ids" eval="[Command.set([ref('demo_company')])]" />
+        <field name="groups_id" eval="[Command.set([ref('group_groomer')])]" />
+    </record>
+    <record id="demo_user_receptionist" model="res.users">
+        <field name="name">Sara Moretti</field>
+        <field name="login">demo_receptionist</field>
+        <field name="password">demo_receptionist</field>
+        <field name="email">sara.moretti@happypaws.example.com</field>
+        <field name="tz">Europe/Rome</field>
+        <field name="company_id" ref="demo_company" />
+        <field name="company_ids" eval="[Command.set([ref('demo_company')])]" />
+        <field name="groups_id" eval="[Command.set([ref('group_receptionist')])]" />
+    </record>
+    <record id="demo_user_manager" model="res.users">
+        <field name="name">Paolo Ricci</field>
+        <field name="login">demo_manager</field>
+        <field name="password">demo_manager</field>
+        <field name="email">paolo.ricci@happypaws.example.com</field>
+        <field name="tz">Europe/Rome</field>
+        <field name="company_id" ref="demo_company" />
+        <field name="company_ids" eval="[Command.set([ref('demo_company')])]" />
+        <field name="groups_id" eval="[Command.set([ref('group_manager')])]" />
+    </record>
+
+    <!-- The administrator starts in this company too. -->
+    <record id="base.user_admin" model="res.users">
+        <field name="company_ids" eval="[Command.link(ref('demo_company'))]" />
+        <field name="company_id" ref="demo_company" />
+    </record>
+</odoo>

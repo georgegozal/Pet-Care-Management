@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- The numbers are made up, but valid. -->
+    <record id="pet_care_management.demo_company" model="res.company">
+        <field name="vat">IT01234560157</field>
+        <field name="l10n_it_codice_fiscale">01234560157</field>
+        <field name="l10n_it_tax_system">RF01</field>
+    </record>
+    <record id="pet_care_management.demo_owner_giulia" model="res.partner">
+        <field name="l10n_it_codice_fiscale">RSSGLI85C41F205I</field>
+    </record>
+    <record id="pet_care_management.demo_owner_marco" model="res.partner">
+        <field name="l10n_it_codice_fiscale">BNCMRC78M12F205I</field>
+    </record>
+    <record id="pet_care_management.demo_owner_elena" model="res.partner">
+        <field name="l10n_it_codice_fiscale">FRRLNE91T55F205U</field>
+    </record>
+    <record id="pet_care_management.demo_owner_kennel" model="res.partner">
+        <field name="vat">IT09876540155</field>
+        <field name="l10n_it_codice_fiscale">09876540155</field>
+    </record>
+
+    <!-- Not try_loading: with sample invoices of Odoo it would fill our company
+         with them, and without them it warns that Odoo is still starting. -->
+    <function model="account.chart.template" name="_load">
+        <value eval="[]" />
+        <value>it</value>
+        <value model="res.company" eval="obj(ref('pet_care_management.demo_company'))" />
+        <value eval="False" />
+    </function>
+
+    <!-- When the module is installed this is only done after the demo data. -->
+    <record id="pet_care_management.service_examination" model="product.product">
+        <field name="is_veterinary" eval="True" />
+    </record>
+    <record id="pet_care_management.service_vaccination" model="product.product">
+        <field name="is_veterinary" eval="True" />
+    </record>
+</odoo>

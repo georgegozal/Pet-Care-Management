@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- The dates move with the day the demo is installed. relativedelta takes the
+     given weekday (0 is Monday) on or after the day it reaches: between 7 days and
+     1 day ago for "days=-7", and between 1 and 7 days ahead for "days=1". So every
+     appointment is on a working day. The hours are in UTC, and in Italy 1 or 2
+     later: also within working hours. "today" has the time of now, so the minutes are
+     taken off. -->
+<odoo context="{'no_mail_to_attendees': True, 'tracking_disable': True}">
+
+    <!-- Past -->
+    <record id="demo_appointment_luna_check_up" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_luna" />
+        <field name="type_id" ref="demo_type_check_up" />
+        <field name="combination_auto_assign" eval="False" />
+        <field name="combination_id" ref="demo_combination_doctor" />
+        <field name="user_id" ref="demo_user_receptionist" />
+        <field
+            name="start"
+            eval="DateTime.today().replace(minute=0, second=0, microsecond=0) + relativedelta(days=-7, weekday=0, hour=8)"
+        />
+        <field
+            name="service_ids"
+            eval="[
+            Command.create({'product_id': ref('service_examination')}),
+        ]"
+        />
+        <field name="outcome">done</field>
+    </record>
+
+    <record id="demo_appointment_rocky_check_up" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_rocky" />
+        <field name="type_id" ref="demo_type_check_up" />
+        <field name="combination_auto_assign" eval="False" />
+        <field name="combination_id" ref="demo_combination_doctor" />
+        <field name="user_id" ref="demo_user_receptionist" />
+        <field
+            name="start"
+            eval="DateTime.today().replace(minute=0, second=0, microsecond=0) + relativedelta(days=-7, weekday=1, hour=9)"
+        />
+        <field
+            name="service_ids"
+            eval="[
+            Command.create({'product_id': ref('service_examination')}),
+            Command.create({'product_id': ref('service_nail_trim')}),
+        ]"
+        />
+        <field name="outcome">done</field>
+    </record>
+
+    <record id="demo_appointment_bella_grooming" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_bella" />
+        <field name="type_id" ref="demo_type_grooming" />
+        <field name="combination_auto_assign" eval="False" />
+        <field name="combination_id" ref="demo_combination_groomer" />
+        <field name="user_id" ref="demo_user_receptionist" />
+        <field
+            name="start"
+            eval="DateTime.today().replace(minute=0, second=0, microsecond=0) + relativedelta(days=-7, weekday=2, hour=8)"
+        />
+        <field
+            name="service_ids"
+            eval="[
+            Command.create({'product_id': ref('service_full_grooming')}),
+        ]"
+        />
+        <field name="outcome">done</field>
+    </record>
+
+    <record id="demo_appointment_argo_check_up" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_argo" />
+        <field name="type_id" ref="demo_type_check_up" />
+        <field name="combination_auto_assign" eval="False" />
+        <field name="combination_id" ref="demo_combination_doctor" />
+        <field name="user_id" ref="demo_user_receptionist" />
+        <field
+            name="start"
+            eval="DateTime.today().replace(minute=0, second=0, microsecond=0) + relativedelta(days=-7, weekday=2, hour=13)"
+        />
+        <field
+            name="service_ids"
+            eval="[
+            Command.create({'product_id': ref('service_examination')}),
+            Command.create({'product_id': ref('service_bath')}),
+        ]"
+        />
+        <field name="outcome">done</field>
+    </record>
+
+    <record id="demo_appointment_micio_vaccination" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_micio" />
+        <field name="type_id" ref="demo_type_vaccination" />
+        <field name="combination_auto_assign" eval="False" />
+        <field name="combination_id" ref="demo_combination_doctor" />
+        <field name="user_id" ref="demo_user_receptionist" />
+        <field
+            name="start"
+            eval="DateTime.today().replace(minute=0, second=0, microsecond=0) + relativedelta(days=-7, weekday=3, hour=10)"
+        />
+        <field
+            name="service_ids"
+            eval="[
+            Command.create({'product_id': ref('service_vaccination')}),
+        ]"
+        />
+        <field name="outcome">done</field>
+    </record>
+
+    <record id="demo_appointment_rocky_grooming" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_rocky" />
+        <field name="type_id" ref="demo_type_grooming" />
+        <field name="combination_auto_assign" eval="False" />
+        <field name="combination_id" ref="demo_combination_groomer" />
+        <field name="user_id" ref="demo_user_receptionist" />
+        <field
+            name="start"
+            eval="DateTime.today().replace(minute=0, second=0, microsecond=0) + relativedelta(days=-7, weekday=4, hour=9)"
+        />
+        <field name="outcome">no_show</field>
+    </record>
+
+    <!-- To come -->
+    <record id="demo_appointment_micio_check_up" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_micio" />
+        <field name="type_id" ref="demo_type_check_up" />
+        <field name="combination_auto_assign" eval="False" />
+        <field name="combination_id" ref="demo_combination_doctor" />
+        <field name="user_id" ref="demo_user_receptionist" />
+        <field
+            name="start"
+            eval="DateTime.today().replace(minute=0, second=0, microsecond=0) + relativedelta(days=1, weekday=0, hour=9)"
+        />
+    </record>
+
+    <record id="demo_appointment_luna_grooming" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_luna" />
+        <field name="type_id" ref="demo_type_grooming" />
+        <field name="combination_auto_assign" eval="False" />
+        <field name="combination_id" ref="demo_combination_groomer" />
+        <field name="user_id" ref="demo_user_receptionist" />
+        <field
+            name="start"
+            eval="DateTime.today().replace(minute=0, second=0, microsecond=0) + relativedelta(days=1, weekday=1, hour=8)"
+        />
+    </record>
+
+    <record id="demo_appointment_kira_vaccination" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_kira" />
+        <field name="type_id" ref="demo_type_vaccination" />
+        <field name="combination_auto_assign" eval="False" />
+        <field name="combination_id" ref="demo_combination_doctor" />
+        <field name="user_id" ref="demo_user_receptionist" />
+        <field
+            name="start"
+            eval="DateTime.today().replace(minute=0, second=0, microsecond=0) + relativedelta(days=1, weekday=2, hour=14)"
+        />
+    </record>
+
+    <record id="demo_appointment_rocky_surgery" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_rocky" />
+        <field name="type_id" ref="demo_type_surgery" />
+        <field name="combination_auto_assign" eval="False" />
+        <field name="combination_id" ref="demo_combination_doctor" />
+        <field name="user_id" ref="demo_user_receptionist" />
+        <field
+            name="start"
+            eval="DateTime.today().replace(minute=0, second=0, microsecond=0) + relativedelta(days=1, weekday=3, hour=8)"
+        />
+    </record>
+
+    <record id="demo_appointment_bella_check_up" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_bella" />
+        <field name="type_id" ref="demo_type_check_up" />
+        <field name="combination_auto_assign" eval="False" />
+        <field name="combination_id" ref="demo_combination_doctor" />
+        <field name="user_id" ref="demo_user_receptionist" />
+        <field
+            name="start"
+            eval="DateTime.today().replace(minute=0, second=0, microsecond=0) + relativedelta(days=1, weekday=4, hour=10)"
+        />
+    </record>
+
+    <record id="demo_appointment_argo_grooming" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_argo" />
+        <field name="type_id" ref="demo_type_grooming" />
+        <field name="combination_auto_assign" eval="False" />
+        <field name="combination_id" ref="demo_combination_groomer" />
+        <field name="user_id" ref="demo_user_receptionist" />
+        <field
+            name="start"
+            eval="DateTime.today().replace(minute=0, second=0, microsecond=0) + relativedelta(days=1, weekday=5, hour=8)"
+        />
+    </record>
+</odoo>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="demo_owner_giulia" model="res.partner">
+        <field name="name">Giulia Rossi</field>
+        <field name="street">Via Dante 8</field>
+        <field name="zip">20121</field>
+        <field name="city">Milano</field>
+        <field name="state_id" ref="base.state_it_mi" />
+        <field name="country_id" ref="base.it" />
+        <field name="phone">+39 02 5550 0111</field>
+        <field name="email">giulia.rossi@example.com</field>
+    </record>
+    <record id="demo_owner_marco" model="res.partner">
+        <field name="name">Marco Bianchi</field>
+        <field name="street">Corso Buenos Aires 45</field>
+        <field name="zip">20124</field>
+        <field name="city">Milano</field>
+        <field name="state_id" ref="base.state_it_mi" />
+        <field name="country_id" ref="base.it" />
+        <field name="phone">+39 02 5550 0122</field>
+        <field name="email">marco.bianchi@example.com</field>
+    </record>
+    <record id="demo_owner_elena" model="res.partner">
+        <field name="name">Elena Ferrari</field>
+        <field name="street">Viale Monza 101</field>
+        <field name="zip">20125</field>
+        <field name="city">Milano</field>
+        <field name="state_id" ref="base.state_it_mi" />
+        <field name="country_id" ref="base.it" />
+        <field name="phone">+39 02 5550 0133</field>
+        <field name="email">elena.ferrari@example.com</field>
+    </record>
+    <record id="demo_owner_kennel" model="res.partner">
+        <field name="name">Cascina Verde Kennel</field>
+        <field name="is_company" eval="True" />
+        <field name="street">Strada della Cascina 3</field>
+        <field name="zip">20090</field>
+        <field name="city">Assago</field>
+        <field name="state_id" ref="base.state_it_mi" />
+        <field name="country_id" ref="base.it" />
+        <field name="phone">+39 02 5550 0144</field>
+        <field name="email">info@cascinaverde.example.com</field>
+    </record>
+
+    <record id="demo_breed_european_shorthair" model="animal.breed">
+        <field name="name">European Shorthair</field>
+        <field name="species_id" ref="animal.cat" />
+    </record>
+
+    <record id="demo_pet_luna" model="animal">
+        <field name="name">Luna</field>
+        <field name="owner_id" ref="demo_owner_giulia" />
+        <field name="species_id" ref="animal.dog" />
+        <field name="breed_id" ref="animal.labrador" />
+        <field name="gender">female</field>
+        <field name="neutered" eval="True" />
+        <field name="weight">27.5</field>
+        <field name="birth_date" eval="DateTime.today() - relativedelta(years=4, months=2)" />
+        <field name="microchip_number">380260000000011</field>
+        <field name="allergies">Chicken</field>
+        <field name="medical_notes">Mild hip dysplasia. Check the weight at every visit.</field>
+    </record>
+    <record id="demo_pet_micio" model="animal">
+        <field name="name">Micio</field>
+        <field name="owner_id" ref="demo_owner_giulia" />
+        <field name="species_id" ref="animal.cat" />
+        <field name="breed_id" ref="demo_breed_european_shorthair" />
+        <field name="gender">male</field>
+        <field name="neutered" eval="True" />
+        <field name="weight">4.8</field>
+        <field name="birth_date" eval="DateTime.today() - relativedelta(years=2, months=7)" />
+        <field name="microchip_number">380260000000022</field>
+        <field name="handling_notes">Scratches when held by the paws. Use a towel.</field>
+    </record>
+    <record id="demo_pet_rocky" model="animal">
+        <field name="name">Rocky</field>
+        <field name="owner_id" ref="demo_owner_marco" />
+        <field name="species_id" ref="animal.dog" />
+        <field name="breed_id" ref="animal.german_shepard" />
+        <field name="gender">male</field>
+        <field name="weight">34</field>
+        <field name="birth_date" eval="DateTime.today() - relativedelta(years=6)" />
+        <field name="microchip_number">380260000000033</field>
+        <field name="handling_notes">Nervous around other dogs. Needs a muzzle.</field>
+        <field name="medical_notes">Recurring ear infections, last treated in spring.</field>
+    </record>
+    <record id="demo_pet_bella" model="animal">
+        <field name="name">Bella</field>
+        <field name="owner_id" ref="demo_owner_elena" />
+        <field name="species_id" ref="animal.dog" />
+        <field name="breed_id" ref="animal.yorkshire_terrier" />
+        <field name="gender">female</field>
+        <field name="weight">3.1</field>
+        <field name="birth_date" eval="DateTime.today() - relativedelta(months=9)" />
+        <field name="allergies">Shampoo with tea tree oil</field>
+    </record>
+    <record id="demo_pet_argo" model="animal">
+        <field name="name">Argo</field>
+        <field name="owner_id" ref="demo_owner_kennel" />
+        <field name="species_id" ref="animal.dog" />
+        <field name="breed_id" ref="animal.siberian_husky" />
+        <field name="gender">male</field>
+        <field name="weight">24</field>
+        <field name="birth_date" eval="DateTime.today() - relativedelta(years=3, months=5)" />
+        <field name="microchip_number">380260000000044</field>
+    </record>
+    <record id="demo_pet_kira" model="animal">
+        <field name="name">Kira</field>
+        <field name="owner_id" ref="demo_owner_kennel" />
+        <field name="species_id" ref="animal.dog" />
+        <field name="breed_id" ref="animal.siberian_husky" />
+        <field name="gender">female</field>
+        <field name="weight">19.5</field>
+        <field name="birth_date" eval="DateTime.today() - relativedelta(years=1, months=11)" />
+        <field name="microchip_number">380260000000055</field>
+    </record>
+
+    <record id="demo_vaccination_type_rabies" model="pet.vaccination.type">
+        <field name="name">Rabies</field>
+    </record>
+    <record id="demo_vaccination_type_distemper" model="pet.vaccination.type">
+        <field name="name">Distemper, Hepatitis and Parvovirus</field>
+    </record>
+    <record id="demo_vaccination_type_cat" model="pet.vaccination.type">
+        <field name="name">Cat Flu and Panleukopenia</field>
+    </record>
+
+    <!-- The next one is due a year later: Luna's soon, Kira's at her coming
+         appointment. Micio had his at the appointment of last week. -->
+    <record id="demo_vaccination_luna_rabies" model="pet.vaccination">
+        <field name="pet_id" ref="demo_pet_luna" />
+        <field name="type_id" ref="demo_vaccination_type_rabies" />
+        <field name="doctor_id" ref="demo_user_doctor" />
+        <field name="date" eval="DateTime.today() - relativedelta(years=1, days=-20)" />
+    </record>
+    <record id="demo_vaccination_luna_distemper" model="pet.vaccination">
+        <field name="pet_id" ref="demo_pet_luna" />
+        <field name="type_id" ref="demo_vaccination_type_distemper" />
+        <field name="doctor_id" ref="demo_user_doctor" />
+        <field name="date" eval="DateTime.today() - relativedelta(months=5)" />
+    </record>
+    <record id="demo_vaccination_rocky_rabies" model="pet.vaccination">
+        <field name="pet_id" ref="demo_pet_rocky" />
+        <field name="type_id" ref="demo_vaccination_type_rabies" />
+        <field name="doctor_id" ref="demo_user_doctor" />
+        <field name="date" eval="DateTime.today() - relativedelta(months=8)" />
+    </record>
+    <record id="demo_vaccination_micio_cat" model="pet.vaccination">
+        <field name="pet_id" ref="demo_pet_micio" />
+        <field name="type_id" ref="demo_vaccination_type_cat" />
+        <field name="doctor_id" ref="demo_user_doctor" />
+        <field name="date" eval="DateTime.today() + relativedelta(days=-7, weekday=3)" />
+    </record>
+    <record id="demo_vaccination_kira_rabies" model="pet.vaccination">
+        <field name="pet_id" ref="demo_pet_kira" />
+        <field name="type_id" ref="demo_vaccination_type_rabies" />
+        <field name="doctor_id" ref="demo_user_doctor" />
+        <field name="date" eval="DateTime.today() - relativedelta(years=1, days=-10)" />
+    </record>
+</odoo>

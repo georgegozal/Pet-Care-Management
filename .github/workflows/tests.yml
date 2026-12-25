@@ -42,14 +42,7 @@ jobs:
           submodules: true
           persist-credentials: false
       - name: Build Odoo image with the Python requirements
-        run: |
-          docker build -t odoo-test -f - . <<'EOF'
-          FROM odoo:18.0
-          USER root
-          COPY requirements.txt /tmp/requirements.txt
-          RUN pip3 install --break-system-packages --no-cache-dir -r /tmp/requirements.txt
-          USER odoo
-          EOF
+        run: docker build -t odoo-test .
       - name: Install the module on a new database and run its tests
         shell: bash
         run: |
@@ -64,3 +57,20 @@ jobs:
           if grep -E ' (WARNING|ERROR|CRITICAL) .*pet_care' odoo.log; then
             exit 1
           fi
+
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - name: Start the demo the way the README says
+        run: docker compose up --detach --wait
+      # Odoo only logs it when demo data fails to install. These tests then fail.
+      - name: Test the demo data
+        run: docker compose exec -T odoo bash /mnt/pet-care/docker/test-demo.sh
+      - name: Show the log
+        if: always()
+        run: docker compose logs odoo

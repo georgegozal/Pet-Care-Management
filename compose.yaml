@@ -1,0 +1,48 @@
+# The demo: "docker compose up". Not for real use: the passwords are public, so it
+# only listens on this computer.
+name: pet-care-demo
+
+services:
+  odoo:
+    build: .
+    command: bash /mnt/pet-care/docker/start-demo.sh
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+      ODOO_PORT: ${ODOO_PORT:-8069}
+    # The same port inside: Odoo opens its own address to print a PDF.
+    ports:
+      - 127.0.0.1:${ODOO_PORT:-8069}:${ODOO_PORT:-8069}
+    volumes:
+      - .:/mnt/pet-care:ro
+      - odoo-data:/var/lib/odoo
+    healthcheck:
+      test: curl --fail --silent --output /dev/null http://localhost:$$ODOO_PORT/web/login
+      interval: 5s
+      timeout: 30s
+      # The first start installs everything.
+      start_period: 15m
+      retries: 5
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      # Over the network: while it is being set up, it only answers locally.
+      test: pg_isready --host=localhost --username=odoo
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  odoo-data:
+  db-data:

@@ -10,6 +10,14 @@ from odoo.tools.translate import (
 SAME_IN_ITALIAN = {"ENPAV", "ID"}
 
 
+def is_demo_wanted(env):
+    """Whether this database was made with demo data.
+
+    Asks Odoo's own module: ours says no when its demo data failed to install.
+    """
+    return env.ref("base.module_base").demo
+
+
 def activate_italian(env):
     """Add Italian the way the setup guide says, unless it was there already."""
     if "it_IT" in dict(env["res.lang"].get_installed()):

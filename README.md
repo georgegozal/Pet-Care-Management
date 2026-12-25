@@ -30,6 +30,40 @@ The OCA modules they need are included as git submodules in `oca`.
 - **Receptionist**: handles owners, pets, appointments, invoices and payments
 - **Manager**: oversees every appointment, does everything a receptionist does and configures the business
 
+## Try it
+
+You only need [Docker](https://docs.docker.com/get-started/get-docker/) with Compose, and Git. Get the code:
+
+```sh
+git clone --recurse-submodules https://github.com/georgegozal/Pet-Care-Management.git
+cd Pet-Care-Management
+```
+
+Then start the demo with one command:
+
+```sh
+docker compose up
+```
+
+The first start takes a few minutes. When it says `Starting the demo`, open <http://localhost:8069> and log in. The password is the same as the login:
+
+| Role | Login |
+| --- | --- |
+| Doctor | `demo_doctor` |
+| Groomer | `demo_groomer` |
+| Receptionist | `demo_receptionist` |
+| Manager | `demo_manager` |
+| Administrator | `admin` |
+
+Happy Paws is a small Italian business with owners, pets, appointments from last week and for the coming days, and paid and unpaid invoices. One visit is still to bill: log in as the receptionist, and use the filter **To Bill** in **Appointments**. The other contacts and products are Odoo's own sample data.
+
+- **Stop** it with Ctrl+C. What you changed is still there the next time.
+- **Start over**, with appointments around today again: `docker compose down --volumes`, and then `docker compose up`. This deletes what you changed in the demo.
+- **Update** it after `git pull --recurse-submodules`: start over, with `docker compose up --build`.
+- **Another port**, if 8069 is taken: `ODOO_PORT=8070 docker compose up`.
+
+The demo is only for trying things out, because everyone knows its passwords. It cannot be reached from other computers.
+
 ## Installation
 
 ```sh

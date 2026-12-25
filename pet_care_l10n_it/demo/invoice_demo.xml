@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Billed the way a receptionist does it, so that the orders, taxes and separate
+     invoices are what the app makes of them. Micio's vaccination is still to bill. -->
+<odoo>
+    <function
+        model="resource.booking"
+        name="action_bill"
+        uid="pet_care_management.demo_user_receptionist"
+    >
+        <value
+            eval="[
+            ref('pet_care_management.demo_appointment_luna_check_up'),
+            ref('pet_care_management.demo_appointment_rocky_check_up'),
+            ref('pet_care_management.demo_appointment_bella_grooming'),
+            ref('pet_care_management.demo_appointment_argo_check_up'),
+        ]"
+        />
+    </function>
+    <function
+        model="sale.order"
+        name="action_confirm"
+        uid="pet_care_management.demo_user_receptionist"
+    >
+        <value
+            model="sale.order"
+            eval="obj().search([('company_id', '=', ref('pet_care_management.demo_company'))]).ids"
+        />
+    </function>
+    <record
+        id="demo_make_invoices"
+        model="sale.advance.payment.inv"
+        uid="pet_care_management.demo_user_receptionist"
+    >
+        <field name="advance_payment_method">delivered</field>
+        <field
+            name="sale_order_ids"
+            search="[('company_id', '=', ref('pet_care_management.demo_company'))]"
+        />
+    </record>
+    <function
+        model="sale.advance.payment.inv"
+        name="create_invoices"
+        uid="pet_care_management.demo_user_receptionist"
+    >
+        <value eval="[ref('demo_make_invoices')]" />
+    </function>
+    <function
+        model="account.move"
+        name="action_post"
+        uid="pet_care_management.demo_user_receptionist"
+    >
+        <value
+            model="account.move"
+            eval="obj().search([
+                ('company_id', '=', ref('pet_care_management.demo_company')),
+                ('move_type', '=', 'out_invoice'),
+            ]).ids"
+        />
+    </function>
+
+    <!-- Giulia and Marco paid. Elena and the kennel still have to. -->
+    <record
+        id="demo_payment"
+        model="account.payment.register"
+        uid="pet_care_management.demo_user_receptionist"
+    >
+        <field
+            name="line_ids"
+            search="[
+                ('company_id', '=', ref('pet_care_management.demo_company')),
+                ('move_id.move_type', '=', 'out_invoice'),
+                ('display_type', '=', 'payment_term'),
+                ('partner_id', 'in', [
+                    ref('pet_care_management.demo_owner_giulia'),
+                    ref('pet_care_management.demo_owner_marco'),
+                ]),
+            ]"
+        />
+    </record>
+    <function
+        model="account.payment.register"
+        name="action_create_payments"
+        uid="pet_care_management.demo_user_receptionist"
+    >
+        <value eval="[ref('demo_payment')]" />
+    </function>
+</odoo>

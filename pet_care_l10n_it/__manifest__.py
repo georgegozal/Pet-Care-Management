@@ -17,5 +17,9 @@
         "views/product_template_views.xml",
         "views/res_config_settings_views.xml",
     ],
+    "demo": [
+        "demo/company_demo.xml",
+        "demo/invoice_demo.xml",
+    ],
     "post_init_hook": "_post_init",
 }

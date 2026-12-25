@@ -1,6 +1,14 @@
 from odoo.addons.pet_care_management.tests.common import PetCareCase
 
 
+def taxes_by_rate(invoice):
+    """What each tax adds to the invoice, by its rate."""
+    return {
+        line.tax_line_id.amount: line.amount_currency * invoice.direction_sign
+        for line in invoice.line_ids.filtered("tax_line_id")
+    }
+
+
 class ItalianCase(PetCareCase):
     """An Italian company, set up the way the setup guide says."""
 
@@ -50,8 +58,4 @@ class ItalianCase(PetCareCase):
         return service.taxes_id.filtered("l10n_it_pension_fund_type")
 
     def _taxes(self, invoice):
-        """What each tax adds to the invoice, by its rate."""
-        return {
-            line.tax_line_id.amount: line.amount_currency * invoice.direction_sign
-            for line in invoice.line_ids.filtered("tax_line_id")
-        }
+        return taxes_by_rate(invoice)

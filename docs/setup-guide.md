@@ -1,5 +1,7 @@
 # Setup guide
 
+Only want to try the app? [Start the demo](../README.md#try-it) instead: it needs none of these steps.
+
 How to install Pet Care Management on Odoo 18.0 Community and set it up, from an empty database to the first paid invoice. Do the steps in order: later ones need the earlier ones. The administrator can also do the steps of a manager. Before you use it for real, go through the [questions for the accountant](#17-ask-your-accountant-before-going-live).
 
 The [configuration and user guide](user-guide.md) has the configuration in short steps, how to work with the app every day, a test and solutions to common problems. This guide has the installation and the details.
@@ -64,7 +66,7 @@ odoo-bin -c /path/to/odoo.conf -d pet_care -i pet_care_l10n_it --without-demo=al
 
 `pet_care_l10n_it` adds the Italian taxes and installs `pet_care_management` with it. Outside Italy, use `-i pet_care_management` instead.
 
-The modules it depends on are installed with it. Leave out `--without-demo=all` if you want Odoo's sample data to try things out. There is no upgrade path from the Odoo 17.0 version: use a new database.
+The modules it depends on are installed with it. Keep `--without-demo=all`: without it, the database gets Odoo's sample data and our [demo](../README.md#try-it), with users whose passwords everyone knows. There is no upgrade path from the Odoo 17.0 version: use a new database.
 
 Start Odoo, without `-i`:
 
@@ -332,9 +334,15 @@ The tests fail when a text has no Italian translation, or when another module's 
 ## Running the tests
 
 ```sh
-odoo-bin -c /path/to/odoo.conf -d pet_care_test -i pet_care_l10n_it --test-tags /pet_care_management,/pet_care_l10n_it --stop-after-init
+odoo-bin -c /path/to/odoo.conf -d pet_care_test -i pet_care_l10n_it --test-tags /pet_care_management,/pet_care_l10n_it --without-demo=all --stop-after-init
 ```
 
-Use a new database: the tests of `pet_care_l10n_it` load the Italian accounting data. To check that `pet_care_management` works on its own, install and test only that one.
+Use a new database, without demo data: the tests of `pet_care_l10n_it` load the Italian accounting data. To check that `pet_care_management` works on its own, install and test only that one.
 
-GitHub runs the same tests on every push.
+The demo data has its own tests, which only run when you ask for them. Start the demo from scratch, because they expect the appointments to lie around today, and then:
+
+```sh
+docker compose exec odoo bash /mnt/pet-care/docker/test-demo.sh
+```
+
+GitHub runs all of these tests on every push.

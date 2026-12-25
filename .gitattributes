@@ -1,0 +1,2 @@
+# Runs in a container, also when the code was cloned on Windows.
+*.sh text eol=lf

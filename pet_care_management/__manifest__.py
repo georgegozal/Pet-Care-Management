@@ -30,6 +30,12 @@
         "views/resource_booking_views.xml",
         "report/pet_appointments_report.xml",
     ],
+    "demo": [
+        "demo/company_demo.xml",
+        "demo/pet_demo.xml",
+        "demo/appointment_type_demo.xml",
+        "demo/appointment_demo.xml",
+    ],
     "application": True,
     "post_init_hook": "_post_init",
 }
