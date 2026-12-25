@@ -32,6 +32,16 @@ class ProductTemplate(models.Model):
             self._update_enpav()
         return res
 
+    @api.model
+    def _search_services_of_all_companies(self, domain):
+        # Sudo: whoever changes the settings may not be allowed to sell.
+        # Archived ones too: they can come back.
+        return (
+            self.sudo()
+            .with_context(active_test=False)
+            .search([("type", "=", "service"), *domain])
+        )
+
     def _update_enpav(self):
         """Put the current ENPAV tax on veterinary services, and on nothing else."""
         # Sudo: a service can be sold by companies the user has no access to.

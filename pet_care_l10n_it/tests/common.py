@@ -46,6 +46,9 @@ class ItalianCase(PetCareCase):
         invoice.action_post()
         return invoice
 
+    def _enpav(self, service):
+        return service.taxes_id.filtered("l10n_it_pension_fund_type")
+
     def _taxes(self, invoice):
         """What each tax adds to the invoice, by its rate."""
         return {

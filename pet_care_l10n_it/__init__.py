@@ -9,9 +9,8 @@ def _post_init(env):
         if service:
             service.is_veterinary = True
     # Companies that already have the Italian accounting data.
-    for company in env["res.company"].search(
-        [("chart_template", "=", "it"), ("parent_id", "=", False)]
-    ):
+    companies = env["res.company"].search([])
+    for company in companies.filtered(lambda c: c._is_italian_main_company()):
         charts = env["account.chart.template"].with_company(company)
         charts._load_data(
             {

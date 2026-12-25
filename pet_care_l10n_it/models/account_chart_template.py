@@ -7,6 +7,15 @@ SALES_VAT = ("22v", "10v", "5v", "4v")
 ENPAV_TYPE = "TC11"
 
 
+def enpav_rate_values(rate):
+    """What differs between ENPAV taxes with different rates."""
+    return {
+        "name": f"{rate:g}% ENPAV",
+        "invoice_label": f"{rate:g}% Contributo ENPAV",
+        "amount": rate,
+    }
+
+
 class AccountChartTemplate(models.AbstractModel):
     _inherit = "account.chart.template"
 
@@ -25,9 +34,7 @@ class AccountChartTemplate(models.AbstractModel):
             **{name: {"price_include_override": "tax_included"} for name in SALES_VAT},
             # Like the pension fund taxes that come with Odoo.
             "enpav_v": {
-                "name": "2% ENPAV",
-                "invoice_label": "2% Contributo ENPAV",
-                "amount": 2.0,
+                **enpav_rate_values(2.0),
                 "amount_type": "percent",
                 "type_tax_use": "sale",
                 "sequence": 5,
@@ -44,8 +51,8 @@ class AccountChartTemplate(models.AbstractModel):
         return {self.env.company.id: {"l10n_it_enpav_tax_id": "enpav_v"}}
 
     def _load(self, template_code, company, install_demo, force_create=True):
-        is_new = template_code == "it" and company.chart_template != "it"
+        was_italian = company._is_italian_main_company()
         res = super()._load(template_code, company, install_demo, force_create)
-        if is_new and not company.parent_id:
+        if not was_italian and company._is_italian_main_company():
             company._add_missing_vat_to_pet_services()
         return res

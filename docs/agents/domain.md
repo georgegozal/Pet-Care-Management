@@ -17,6 +17,7 @@ This is a single-context repo:
 /
 ├── GLOSSARY.md
 ├── docs/adr/
+├── pet_care_l10n_it/
 └── pet_care_management/
 ```
 

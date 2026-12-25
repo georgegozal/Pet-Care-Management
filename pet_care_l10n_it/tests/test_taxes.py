@@ -81,7 +81,7 @@ class TestTaxes(ItalianCase):
         self.assertEqual(self.examination.taxes_id.mapped("amount"), [22])
 
     def test_enpav_uses_the_pension_fund_type_of_odoo(self):
-        enpav = self.examination.taxes_id.filtered("l10n_it_pension_fund_type")
+        enpav = self._enpav(self.examination)
         self.assertEqual(enpav.l10n_it_pension_fund_type, "TC11")
 
     # Accounting data loaded after the module, as the setup guide says
@@ -117,6 +117,25 @@ class TestTaxes(ItalianCase):
         credit.action_post()
         self.assertEqual(self._taxes(credit), {2: 0.64, 22: 7.21})
 
+    def test_new_enpav_rate_ignores_a_tax_that_is_calculated_differently(self):
+        for number, name in enumerate(("Pension fund", "3% ENPAV")):
+            rate = 3 + number
+            with self.subTest(name=name):
+                # Added in the Taxes menu, with what Odoo fills in there.
+                by_hand = self.env["account.tax"].create(
+                    {
+                        "name": name.replace("3", str(rate)),
+                        "amount": rate,
+                        "type_tax_use": "sale",
+                        "l10n_it_pension_fund_type": "TC11",
+                    }
+                )
+                self._change_settings(l10n_it_enpav_rate=rate)
+                self.assertNotEqual(self._enpav(self.examination), by_hand)
+                invoice = self._invoice(self.examination)
+                self.assertEqual(invoice.amount_total, 40)
+                self.assertEqual(self._taxes(invoice)[22], 7.21)
+
     def test_enpav_rate_can_be_changed_back(self):
         enpav = self.company.l10n_it_enpav_tax_id
         self._change_settings(l10n_it_enpav_rate=3)
@@ -134,12 +153,12 @@ class TestTaxes(ItalianCase):
         )
         new = self._new_service("Surgery", 100, is_veterinary=True)
         for service in (self.examination, new):
-            enpav = service.taxes_id.filtered("l10n_it_pension_fund_type")
+            enpav = self._enpav(service)
             self.assertEqual(enpav.mapped("amount"), [3])
         self.env["res.config.settings"].with_company(branch).create(
             {"l10n_it_enpav_rate": 4}
         ).execute()
-        enpav = self.examination.taxes_id.filtered("l10n_it_pension_fund_type")
+        enpav = self._enpav(self.examination)
         self.assertEqual(enpav.mapped("amount"), [4])
 
     def test_enpav_rate_must_make_sense(self):

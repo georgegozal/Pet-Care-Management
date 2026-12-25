@@ -1,7 +1,7 @@
 from odoo import Command, _, fields, models
 from odoo.exceptions import ValidationError
 
-from .account_chart_template import ENPAV_TYPE
+from .account_chart_template import ENPAV_TYPE, enpav_rate_values
 
 
 class ResCompany(models.Model):
@@ -22,18 +22,15 @@ class ResCompany(models.Model):
             for company, vat in previous.items():
                 company._replace_vat_on_services(vat)
         if "l10n_it_enpav_tax_id" in vals:
-            self._get_services([("is_veterinary", "=", True)])._update_enpav()
+            self.env["product.template"]._search_services_of_all_companies(
+                [("is_veterinary", "=", True)]
+            )._update_enpav()
         return res
 
-    def _get_services(self, domain):
-        # Sudo: whoever changes the settings may not be allowed to sell.
-        # Archived ones too: they can come back.
-        return (
-            self.env["product.template"]
-            .sudo()
-            .with_context(active_test=False)
-            .search([("type", "=", "service"), *domain])
-        )
+    def _is_italian_main_company(self):
+        """It has the Italian accounting data, and is not a branch."""
+        self.ensure_one()
+        return self.chart_template == "it" and not self.parent_id
 
     def _replace_vat_on_services(self, previous):
         """Odoo only uses a new default VAT for new products."""
@@ -45,10 +42,10 @@ class ResCompany(models.Model):
             and vat
             and vat != previous
         ):
-            self._get_services([("taxes_id", "in", previous.ids)]).taxes_id = [
-                Command.unlink(previous.id),
-                Command.link(vat.id),
-            ]
+            services = self.env["product.template"]._search_services_of_all_companies(
+                [("taxes_id", "in", previous.ids)]
+            )
+            services.taxes_id = [Command.unlink(previous.id), Command.link(vat.id)]
 
     def _add_missing_vat_to_pet_services(self):
         """Services made before the accounting data, like the samples, have none."""
@@ -57,7 +54,9 @@ class ResCompany(models.Model):
             "pet_care_management.product_category_services", raise_if_not_found=False
         )
         if category and self.account_sale_tax_id:
-            services = self._get_services([("categ_id", "child_of", category.id)])
+            services = self.env["product.template"]._search_services_of_all_companies(
+                [("categ_id", "child_of", category.id)]
+            )
             services.filtered(
                 lambda service: service.company_id <= self
                 and not service.taxes_id._filter_taxes_by_company(self)
@@ -80,13 +79,36 @@ class ResCompany(models.Model):
                 ("type_tax_use", "=", "sale"),
                 ("l10n_it_pension_fund_type", "=", ENPAV_TYPE),
                 ("amount", "=", rate),
+                # One that was added by hand may not be calculated the same way.
+                *(
+                    (name, "=", current[name])
+                    for name in (
+                        "amount_type",
+                        "price_include",
+                        "include_base_amount",
+                        "sequence",
+                    )
+                ),
             ],
             limit=1,
         )
-        self.l10n_it_enpav_tax_id = tax or current.copy(
-            {
-                "name": f"{rate:g}% ENPAV",
-                "invoice_label": f"{rate:g}% Contributo ENPAV",
-                "amount": rate,
-            }
+        if not tax:
+            values = enpav_rate_values(rate)
+            values["name"] = self._get_free_tax_name(values["name"])
+            tax = current.copy(values)
+        self.l10n_it_enpav_tax_id = tax
+
+    def _get_free_tax_name(self, name):
+        """Odoo refuses a second sales tax with the same name."""
+        taken = (
+            self.env["account.tax"]
+            .sudo()
+            .search(
+                [("company_id", "child_of", self.id), ("type_tax_use", "=", "sale")]
+            )
+            .mapped("name")
         )
+        candidate, number = name, 2
+        while candidate in taken:
+            candidate, number = f"{name} ({number})", number + 1
+        return candidate
