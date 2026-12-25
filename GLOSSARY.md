@@ -24,6 +24,10 @@ _Avoid_: Shot, immunisation
 A planned visit of one pet at a set time with a doctor or groomer.
 _Avoid_: Booking, meeting
 
+**Online Appointment**:
+An appointment that the pet owner made themselves, without the help of staff.
+_Avoid_: Online booking, web booking
+
 **Appointment Type**:
 A kind of appointment, which sets how long it takes, when it is possible and which doctors or groomers it can be with. It is not what gets billed: that is a service.
 _Avoid_: Booking type
