@@ -3,10 +3,7 @@ from itertools import chain
 
 from pytz import UTC
 
-from odoo import api, fields, models
-
-# How far ahead owners can make an appointment.
-DAYS_AHEAD = 60
+from odoo import _, api, fields, models
 
 
 class ResourceBookingType(models.Model):
@@ -25,6 +22,40 @@ class ResourceBookingType(models.Model):
             .search([("bookable_online", "=", True), ("company_id", "in", companies)])
             .filtered(lambda one: one._get_online_combinations())
             .sorted("name")
+        )
+
+    def _get_online_company(self):
+        """Whose settings count. Types without a company are for all of them."""
+        self.ensure_one()
+        return self.company_id or self.env.company
+
+    def _get_online_refusal(self):
+        """Why the logged-in owner cannot make one more appointment, if so.
+
+        Everyone with an account at a company counts together.
+        """
+        company = self._get_online_company()
+        owner = self.env.user.commercial_partner_id
+        # Sudo: owners cannot read which appointments were made online. Canceled
+        # ones are archived, so they are not found.
+        count = (
+            self.env["resource.booking"]
+            .sudo()
+            .search_count(
+                [
+                    ("is_online", "=", True),
+                    ("start", ">", fields.Datetime.now()),
+                    ("pet_id.owner_id.commercial_partner_id", "=", owner.id),
+                    ("type_id.company_id", "in", [company.id, False]),
+                ]
+            )
+        )
+        if count < company.online_appointment_limit:
+            return None
+        return _(
+            "You have reached the limit of coming online appointments, which is %s. "
+            "Please call us to make another one.",
+            company.online_appointment_limit,
         )
 
     def _get_online_combinations(self):
@@ -62,6 +93,7 @@ class ResourceBookingType(models.Model):
             combinations = combinations.filtered(
                 lambda one: one.resource_ids.user_id == staff
             )
+        last = now + timedelta(days=self._get_online_company().online_days_ahead)
         times = {}
         for one in combinations:
             appointment = appointments.new(
@@ -73,9 +105,7 @@ class ResourceBookingType(models.Model):
                 }
             )
             # Without those that are closer than the type allows.
-            days = appointment._get_available_slots(
-                now, now + timedelta(days=DAYS_AHEAD)
-            )
+            days = appointment._get_available_slots(now, last)
             for start in chain(*days.values()):
                 start = start.astimezone(UTC).replace(tzinfo=None)
                 times[start] = times.get(start, one.browse()) | one

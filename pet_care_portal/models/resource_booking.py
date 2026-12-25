@@ -66,6 +66,15 @@ class ResourceBooking(models.Model):
             )
         if not pet or not type_ or (combination_id is not None and not person):
             raise UserError(_("This choice is not possible. Please choose again."))
+        # Two at the same moment do not see each other. Both change the same owner,
+        # so the database refuses the second one, and Odoo tries that one again.
+        self.env.cr.execute(
+            "UPDATE res_partner SET write_date = write_date WHERE id = %s",
+            [self.env.user.commercial_partner_id.id],
+            log_exceptions=False,
+        )
+        if refusal := type_._get_online_refusal():
+            raise UserError(refusal)
         free = type_._get_online_times(person).get(start)
         if not free:
             raise UserError(

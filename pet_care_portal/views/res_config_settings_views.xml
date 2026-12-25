@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_res_config_settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.pets.online</field>
+        <field name="model">res.config.settings</field>
+        <field
+            name="inherit_id"
+            ref="pet_care_management.view_res_config_settings_form"
+        />
+        <field name="arch" type="xml">
+            <block name="reminders" position="after">
+                <block title="Online Appointments" name="online_appointments">
+                    <setting
+                        id="online_days_ahead"
+                        string="How Far Ahead"
+                        help="Until when pet owners can make an appointment online"
+                        company_dependent="1"
+                    >
+                        <field name="online_days_ahead" class="oe_inline" />
+                        days ahead
+                    </setting>
+                    <setting
+                        id="online_appointment_limit"
+                        string="Limit per Owner"
+                        help="How many coming online appointments a pet owner can have"
+                        company_dependent="1"
+                    >
+                        <field name="online_appointment_limit" class="oe_inline" />
+                        coming online appointments
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

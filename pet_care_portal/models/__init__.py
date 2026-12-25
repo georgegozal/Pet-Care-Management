@@ -6,6 +6,8 @@ from . import (
     ir_http,
     mail_message,
     pet_vaccination,
+    res_company,
+    res_config_settings,
     res_partner,
     resource_booking,
     resource_booking_combination,

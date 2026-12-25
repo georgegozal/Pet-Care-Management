@@ -199,7 +199,13 @@ class CustomerPortal(portal.CustomerPortal):
                 "note_length": NOTE_LENGTH,
             }
         )
-        if pet and type_ and not choices.get("change"):
+        choose_time = pet and type_ and not choices.get("change")
+        # Before a type is chosen, only when none of them is possible.
+        asked = type_ if choose_time else types
+        refusals = [one._get_online_refusal() for one in asked]
+        if pets and refusals and all(refusals):
+            values["refusal"] = refusals[0]
+        elif choose_time:
             people = type_._get_online_people()
             person = chosen("combination_id", people)
             keep = {

@@ -3,13 +3,19 @@
     <template id="portal_make_appointment" name="Make an Appointment">
         <t t-call="portal.portal_layout">
             <h3>Make an Appointment</h3>
-            <p t-if="error" class="alert alert-danger" role="alert" t-out="error" />
+            <p t-if="error and not refusal" class="alert alert-danger" role="alert" t-out="error" />
             <p t-if="not pets" class="alert alert-info">
                 There are no pets in your account. Please call us to make an appointment.
             </p>
             <p t-elif="not types" class="alert alert-info">
                 Please call us to make an appointment.
             </p>
+            <p
+                t-elif="refusal"
+                class="alert alert-info"
+                role="alert"
+                t-out="refusal"
+            />
             <t t-elif="people" t-call="pet_care_portal.online_appointment_time" />
             <t t-else="" t-call="pet_care_portal.online_appointment_pet_and_type" />
         </t>

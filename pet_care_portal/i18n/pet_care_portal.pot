@@ -113,6 +113,16 @@ msgid "Coming Appointments"
 msgstr ""
 
 #. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: pet_care_portal
 #: model:ir.model,name:pet_care_portal.model_res_partner
 msgid "Contact"
 msgstr ""
@@ -159,6 +169,16 @@ msgid "HTTP Routing"
 msgstr ""
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.view_res_config_settings_form
+msgid "How Far Ahead"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.view_res_config_settings_form
+msgid "How many coming online appointments a pet owner can have"
+msgstr ""
+
+#. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
 msgid "Later"
 msgstr ""
@@ -166,6 +186,11 @@ msgstr ""
 #. module: pet_care_portal
 #: model:ir.model.fields,help:pet_care_portal.field_resource_booking__name
 msgid "Leave empty to name it after the pet, owner and type."
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.view_res_config_settings_form
+msgid "Limit per Owner"
 msgstr ""
 
 #. module: pet_care_portal
@@ -261,8 +286,21 @@ msgid "Online Appointment"
 msgstr ""
 
 #. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_res_company__online_appointment_limit
+#: model:ir.model.fields,field_description:pet_care_portal.field_res_config_settings__online_appointment_limit
+msgid "Online Appointment Limit"
+msgstr ""
+
+#. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.resource_booking_view_search
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.view_res_config_settings_form
 msgid "Online Appointments"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_res_company__online_days_ahead
+#: model:ir.model.fields,field_description:pet_care_portal.field_res_config_settings__online_days_ahead
+msgid "Online Days Ahead"
 msgstr ""
 
 #. module: pet_care_portal
@@ -284,6 +322,16 @@ msgstr ""
 #. module: pet_care_portal
 #: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__partner_ids
 msgid "Owner"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.constraint,message:pet_care_portal.constraint_res_company_online_appointment_limit_positive
+msgid "Owners must be able to have at least one coming online appointment."
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.constraint,message:pet_care_portal.constraint_res_company_online_days_ahead_positive
+msgid "Owners must be able to make online appointments at least one day ahead."
 msgstr ""
 
 #. module: pet_care_portal
@@ -467,6 +515,11 @@ msgid "Time zone:"
 msgstr ""
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.view_res_config_settings_form
+msgid "Until when pet owners can make an appointment online"
+msgstr ""
+
+#. module: pet_care_portal
 #: model:ir.model,name:pet_care_portal.model_pet_vaccination
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
 msgid "Vaccination"
@@ -533,8 +586,24 @@ msgid "Yes"
 msgstr ""
 
 #. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/resource_booking_type.py:0
+msgid "You have reached the limit of coming online appointments, which is %s. Please call us to make another one."
+msgstr ""
+
+#. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Your appointment is confirmed."
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.view_res_config_settings_form
+msgid "coming online appointments"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.view_res_config_settings_form
+msgid "days ahead"
 msgstr ""
 
 #. module: pet_care_portal
