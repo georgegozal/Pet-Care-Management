@@ -193,6 +193,53 @@ Existing quotations, orders and invoices keep the old rates, and so do credit no
 
 Record an owner's **Codice Fiscale** on their contact, near the **Tags**. Odoo refuses one that is not valid.
 
+## 13. Set up electronic invoicing and Sistema Tessera Sanitaria
+
+This needs the module `pet_care_l10n_it` and the taxes from step 12.
+
+**Ask your accountant to confirm this rule before you send the first invoice.** The module follows it as we understand it:
+
+| Invoice | Sent to SdI | Reported to Sistema Tessera Sanitaria |
+| --- | --- | --- |
+| Veterinary services to a private owner | Never | Yes, by hand |
+| Other services to a private owner | Yes | No |
+| Anything to a company | Yes | No |
+
+An owner is private when their contact is an **Individual**. A **Company**, and an individual whose contact belongs to a company, is billed as a company. Check this on the contact before invoicing. What an invoice is, is decided when it is confirmed.
+
+An order with both kinds of service for a private owner gives two invoices, also for a down payment. A down payment is refused when a veterinary service on an older order has no ENPAV yet: delete its line and add it again. An invoice made by hand that mixes them is refused when you confirm it: move the services it names to a separate invoice.
+
+### Register with SdI
+
+As the administrator:
+
+1. Go to **Settings > Users & Companies > Companies** and open your company. Fill in its address, **Tax ID**, **Codice Fiscale** and **Tax System**.
+2. Go to **Invoicing > Configuration > Settings**, section **Italian Electronic Invoicing**. Leave the mode on **Demo** first, tick **Allow Odoo to process invoices** and save. Sending is then only simulated.
+3. Confirm a grooming invoice, use **Send** and check that **Send to Tax Agency** is offered. It is not offered on a veterinary invoice to a private owner: **Send** then only gives the invoice to the owner.
+4. When all is well, choose **Official**, tick **Allow Odoo to process invoices** again and save. **This cannot be undone.** Odoo sends the invoices through its own server, so also ask your accountant whether you must register Odoo's recipient code with the Agenzia delle Entrate to receive vendor bills.
+
+Every invoice sent to SdI needs the full address of the owner and their Codice Fiscale or VAT number.
+
+### Report to Sistema Tessera Sanitaria
+
+The module does not report by itself. The veterinarian, or an accountant they authorised, does it on the [Sistema TS website](https://www.sistemats.it). Since the expenses of 2025 this is once a year. One source gives 16 March of the following year as the deadline for veterinary expenses, but other deadlines apply to other health expenses: confirm it each year.
+
+A manager makes the file for the accountant. For this the role can export data, from any list it can read:
+
+1. Go to **Invoicing > Customers > Invoices**. Choose the filters **Veterinary to Private Owners** and **Posted**, and the year under **Invoice Date**. Ask the accountant whether the year of the payment counts instead. If it does, also include the invoices of the year before that were paid later.
+2. Select all invoices, then **Actions > Export**. Leave **I want to update data** unticked, choose the template **Sistema Tessera Sanitaria** and export.
+3. Do the same in **Invoicing > Customers > Credit Notes**. Ask the accountant how to report them.
+
+The file has the number, date, owner, Codice Fiscale and total of each invoice, its services with their price and VAT, and the date and journal of its payments, and the amount still due. An invoice with several services or payments takes several rows: the services and the payments are listed below each other, and those on the same row do not belong together.
+
+Before you hand it over:
+
+- Fill in any missing **Codice Fiscale** on the contact and export again.
+- Look at the invoices with an amount due or with several payments, and ask the accountant how to report them. The amount of each payment is on the invoice itself.
+- Give the accountant the list of your payment journals. The report says whether each payment was traceable: card and bank are, cash is not.
+
+If a wrong invoice was already reported, tell the accountant before you credit it.
+
 ## Running the tests
 
 ```sh

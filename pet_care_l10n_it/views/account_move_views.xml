@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_account_invoice_filter" model="ir.ui.view">
+        <field name="name">account.invoice.select.pets.italy</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter" />
+        <field name="arch" type="xml">
+            <filter name="out_refund" position="after">
+                <separator />
+                <filter
+                    string="Veterinary to Private Owners"
+                    name="private_veterinary"
+                    domain="[('is_private_veterinary', '=', True)]"
+                    invisible="context.get('default_move_type') in ('in_invoice', 'in_refund', 'in_receipt')"
+                />
+            </filter>
+        </field>
+    </record>
+
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.pets.italy</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="l10n_it_edi.account_invoice_form_l10n_it" />
+        <field name="arch" type="xml">
+            <field name="l10n_it_stamp_duty" position="before">
+                <field name="is_private_veterinary" invisible="not is_private_veterinary" />
+            </field>
+        </field>
+    </record>
+</odoo>

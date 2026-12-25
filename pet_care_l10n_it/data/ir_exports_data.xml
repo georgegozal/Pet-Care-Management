@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- A template in the standard export of the list of invoices. -->
+    <record id="export_tessera_sanitaria" model="ir.exports">
+        <field name="name">Sistema Tessera Sanitaria</field>
+        <field name="resource">account.move</field>
+    </record>
+    <record id="export_tessera_sanitaria_move_type" model="ir.exports.line">
+        <field name="export_id" ref="export_tessera_sanitaria" />
+        <field name="name">move_type</field>
+    </record>
+    <record id="export_tessera_sanitaria_name" model="ir.exports.line">
+        <field name="export_id" ref="export_tessera_sanitaria" />
+        <field name="name">name</field>
+    </record>
+    <record id="export_tessera_sanitaria_invoice_date" model="ir.exports.line">
+        <field name="export_id" ref="export_tessera_sanitaria" />
+        <field name="name">invoice_date</field>
+    </record>
+    <record id="export_tessera_sanitaria_reversed_entry_id" model="ir.exports.line">
+        <field name="export_id" ref="export_tessera_sanitaria" />
+        <field name="name">reversed_entry_id</field>
+    </record>
+    <record id="export_tessera_sanitaria_commercial_partner_id" model="ir.exports.line">
+        <field name="export_id" ref="export_tessera_sanitaria" />
+        <field name="name">commercial_partner_id</field>
+    </record>
+    <record id="export_tessera_sanitaria_commercial_partner_id_l10n_it_codice_fiscale" model="ir.exports.line">
+        <field name="export_id" ref="export_tessera_sanitaria" />
+        <field name="name">commercial_partner_id/l10n_it_codice_fiscale</field>
+    </record>
+    <record id="export_tessera_sanitaria_amount_total_signed" model="ir.exports.line">
+        <field name="export_id" ref="export_tessera_sanitaria" />
+        <field name="name">amount_total_signed</field>
+    </record>
+    <record id="export_tessera_sanitaria_invoice_line_ids_name" model="ir.exports.line">
+        <field name="export_id" ref="export_tessera_sanitaria" />
+        <field name="name">invoice_line_ids/name</field>
+    </record>
+    <record id="export_tessera_sanitaria_invoice_line_ids_price_total" model="ir.exports.line">
+        <field name="export_id" ref="export_tessera_sanitaria" />
+        <field name="name">invoice_line_ids/price_total</field>
+    </record>
+    <record id="export_tessera_sanitaria_invoice_line_ids_l10n_it_vat_rate" model="ir.exports.line">
+        <field name="export_id" ref="export_tessera_sanitaria" />
+        <field name="name">invoice_line_ids/l10n_it_vat_rate</field>
+    </record>
+    <record id="export_tessera_sanitaria_payment_state" model="ir.exports.line">
+        <field name="export_id" ref="export_tessera_sanitaria" />
+        <field name="name">payment_state</field>
+    </record>
+    <record id="export_tessera_sanitaria_reconciled_payment_ids_date" model="ir.exports.line">
+        <field name="export_id" ref="export_tessera_sanitaria" />
+        <field name="name">reconciled_payment_ids/date</field>
+    </record>
+    <record id="export_tessera_sanitaria_reconciled_payment_ids_journal_id" model="ir.exports.line">
+        <field name="export_id" ref="export_tessera_sanitaria" />
+        <field name="name">reconciled_payment_ids/journal_id</field>
+    </record>
+    <record id="export_tessera_sanitaria_amount_residual_signed" model="ir.exports.line">
+        <field name="export_id" ref="export_tessera_sanitaria" />
+        <field name="name">amount_residual_signed</field>
+    </record>
+</odoo>

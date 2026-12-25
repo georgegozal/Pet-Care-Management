@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- To export invoices for Sistema Tessera Sanitaria. -->
+    <record id="pet_care_management.group_manager" model="res.groups">
+        <field
+            name="implied_ids"
+            eval="[Command.link(ref('base.group_allow_export'))]"
+        />
+    </record>
+</odoo>

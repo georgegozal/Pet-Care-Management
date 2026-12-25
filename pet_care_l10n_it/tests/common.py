@@ -24,14 +24,14 @@ class ItalianCase(PetCareCase):
             .create({"name": name, "type": "service", "list_price": price, **values})
         )
 
-    def _sell(self, *services):
+    def _sell(self, *services, owner=None):
         """The confirmed order for one of each of these services."""
         order = (
             self.env["sale.order"]
             .with_user(self.receptionist)
             .create(
                 {
-                    "partner_id": self.owner.id,
+                    "partner_id": (owner or self.owner).id,
                     "order_line": [
                         (0, 0, {"product_id": service.id}) for service in services
                     ],

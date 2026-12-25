@@ -32,6 +32,16 @@ class ResCompany(models.Model):
         self.ensure_one()
         return self.chart_template == "it" and not self.parent_id
 
+    def _bills_as_private_owner(self, partner):
+        """Whether the Italian rules for private owners apply to billing them."""
+        self.ensure_one()
+        owner = partner.commercial_partner_id
+        return (
+            self.account_fiscal_country_id.code == "IT"
+            and bool(owner)
+            and not owner.is_company
+        )
+
     def _replace_vat_on_services(self, previous):
         """Odoo only uses a new default VAT for new products."""
         self.ensure_one()
