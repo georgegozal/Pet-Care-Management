@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_animal_portal,animal.portal,animal.model_animal,base.group_portal,1,0,0,0
+access_pet_vaccination_portal,pet.vaccination.portal,pet_care_management.model_pet_vaccination,base.group_portal,1,0,0,0

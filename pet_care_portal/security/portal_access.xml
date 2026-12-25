@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Everyone with an account at a company sees all pets of the company. -->
+    <record id="rule_animal_portal" model="ir.rule">
+        <field name="name">Pets: owners see their own</field>
+        <field name="model_id" ref="animal.model_animal" />
+        <field name="groups" eval="[Command.link(ref('base.group_portal'))]" />
+        <field
+            name="domain_force"
+        >[('owner_id.commercial_partner_id', '=', user.commercial_partner_id.id)]</field>
+    </record>
+    <record id="rule_pet_vaccination_portal" model="ir.rule">
+        <field name="name">Vaccinations: owners see those of their own pets</field>
+        <field name="model_id" ref="pet_care_management.model_pet_vaccination" />
+        <field name="groups" eval="[Command.link(ref('base.group_portal'))]" />
+        <field
+            name="domain_force"
+        >[('pet_id.owner_id.commercial_partner_id', '=', user.commercial_partner_id.id)]</field>
+    </record>
+</odoo>

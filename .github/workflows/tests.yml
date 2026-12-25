@@ -18,9 +18,14 @@ jobs:
             tags: /pet_care_management
           - module: pet_care_l10n_it
             tags: /pet_care_management,/pet_care_l10n_it
+          # The portal must work with and without the module for Italy.
+          - module: pet_care_portal
+            tags: /pet_care_management,/pet_care_portal
+          - module: pet_care_l10n_it,pet_care_portal
+            tags: /pet_care_management,/pet_care_l10n_it,/pet_care_portal
           # Italian is there before our modules, instead of added afterwards.
-          - module: pet_care_l10n_it
-            tags: /pet_care_management:TestItalian,/pet_care_l10n_it:TestItalian
+          - module: pet_care_l10n_it,pet_care_portal
+            tags: /pet_care_management:TestItalian,/pet_care_l10n_it:TestItalian,/pet_care_portal:TestItalian
             options: --load-language=it_IT
     services:
       postgres:

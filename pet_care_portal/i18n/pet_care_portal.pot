@@ -1,0 +1,169 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pet_care_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 16:19+0000\n"
+"PO-Revision-Date: 2026-12-25 16:19+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "<span class=\"text-muted\">Not recorded</span>"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_animal__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Age"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_animal__allergies
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Allergies"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_resource_booking
+msgid "Appointment"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Breed"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Date"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_animal__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_animal__microchip_number
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Microchip Number"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Neutered"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Next Due Date"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "No"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_pet_care_no_owner_forms
+msgid "No Forms for Pet Owners"
+msgstr ""
+
+#. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/no_owner_forms.py:0
+msgid "Only staff can use this form."
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_animal
+#: model:ir.model.fields,field_description:pet_care_portal.field_pet_vaccination__pet_id
+msgid "Pet"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pets
+msgid "Pets"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home
+msgid "See your pets and their vaccinations"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Sex"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Species"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pets
+msgid "There are no pets in your account."
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "There are no vaccinations on record."
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_pet_vaccination
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Vaccination"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_animal__vaccination_ids
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Vaccinations"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_animal__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_animal__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Weight"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "Yes"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
+msgid "kg"
+msgstr ""

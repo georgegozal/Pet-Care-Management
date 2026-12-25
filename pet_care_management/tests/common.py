@@ -7,7 +7,7 @@ from odoo.tools.translate import (
 )
 
 # The same in Italian.
-SAME_IN_ITALIAN = {"ENPAV", "ID"}
+SAME_IN_ITALIAN = {"ENPAV", "ID", "No", "kg"}
 
 
 def is_demo_wanted(env):

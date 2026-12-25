@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- Odoo lets everyone sign up by default. Here a receptionist invites. -->
+    <function
+        model="ir.config_parameter"
+        name="set_param"
+        eval="('auth_signup.invitation_scope', 'b2b')"
+    />
+</odoo>

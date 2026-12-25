@@ -1,0 +1,19 @@
+{
+    "name": "Pet Care Management - Owner Portal",
+    "summary": "Pet owners see their pets online",
+    "version": "18.0.1.0.0",
+    "category": "Pet Care Management",
+    "author": "Giorgi Gozalishvili",
+    "website": "https://github.com/georgegozal/Pet-Care-Management",
+    "license": "AGPL-3",
+    "depends": [
+        "pet_care_management",
+        "portal",
+    ],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/portal_access.xml",
+        "data/ir_config_parameter_data.xml",
+        "views/portal_templates.xml",
+    ],
+}

@@ -4,7 +4,7 @@ from odoo import _, api, fields, models
 class ResPartner(models.Model):
     _inherit = "res.partner"
 
-    # Portal users can read their own contact, but have no access to pets.
+    # Portal users can read their own contact, but not find pets through it.
     pet_ids = fields.One2many(
         "animal", "owner_id", string="Pets", groups="base.group_user"
     )

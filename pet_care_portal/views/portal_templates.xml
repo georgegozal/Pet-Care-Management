@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="portal_my_home" inherit_id="portal.portal_my_home">
+        <div id="portal_common_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/pet_care_portal/static/src/img/pet.svg'" />
+                <t t-set="title">Pets</t>
+                <t t-set="text">See your pets and their vaccinations</t>
+                <t t-set="url" t-value="'/my/pets'" />
+                <t t-set="placeholder_count" t-value="'pet_count'" />
+            </t>
+        </div>
+    </template>
+
+    <template id="portal_breadcrumbs" inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'pets'" class="breadcrumb-item active">Pets</li>
+            <t t-if="page_name == 'pet'">
+                <li class="breadcrumb-item"><a href="/my/pets">Pets</a></li>
+                <li class="breadcrumb-item active" t-out="pet.name" />
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_my_pets" name="My Pets">
+        <t t-call="portal.portal_layout">
+            <h3>Pets</h3>
+            <p t-if="not pets" class="alert alert-info">
+                There are no pets in your account.
+            </p>
+            <div class="row g-3">
+                <div t-foreach="pets" t-as="pet" class="col-sm-6 col-lg-4">
+                    <a
+                        t-attf-href="/my/pets/#{pet.id}"
+                        class="card h-100 text-decoration-none"
+                    >
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <img
+                                t-if="pet.image"
+                                t-attf-src="/web/image/animal/#{pet.id}/image/128x128"
+                                class="rounded"
+                                width="64"
+                                alt=""
+                            />
+                            <img
+                                t-else=""
+                                src="/pet_care_portal/static/src/img/pet.svg"
+                                width="64"
+                                alt=""
+                            />
+                            <div>
+                                <div class="h5 mb-1" t-out="pet.name" />
+                                <div class="text-muted">
+                                    <span t-field="pet.species_id" />,
+                                    <span t-field="pet.breed_id" />
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_pet" name="My Pet">
+        <t t-call="portal.portal_layout">
+            <t t-set="not_recorded"><span class="text-muted">Not recorded</span></t>
+            <h3 t-out="pet.name" />
+            <div class="row g-4">
+                <div t-if="pet.image" class="col-md-4">
+                    <img
+                        t-attf-src="/web/image/animal/#{pet.id}/image/512x512"
+                        class="img-fluid rounded"
+                        t-att-alt="pet.name"
+                    />
+                </div>
+                <div class="col-md-8">
+                    <dl class="row">
+                        <dt class="col-sm-4">Species</dt>
+                        <dd class="col-sm-8"><span t-field="pet.species_id" /></dd>
+                        <dt class="col-sm-4">Breed</dt>
+                        <dd class="col-sm-8"><span t-field="pet.breed_id" /></dd>
+                        <dt class="col-sm-4">Sex</dt>
+                        <dd class="col-sm-8"><span t-field="pet.gender" /></dd>
+                        <dt class="col-sm-4">Neutered</dt>
+                        <dd class="col-sm-8">
+                            <t t-if="pet.neutered">Yes</t>
+                            <t t-else="">No</t>
+                        </dd>
+                        <dt class="col-sm-4">Age</dt>
+                        <dd class="col-sm-8" t-out="pet.age or not_recorded" />
+                        <dt class="col-sm-4">Weight</dt>
+                        <dd class="col-sm-8">
+                            <t t-if="pet.weight"><span t-field="pet.weight" /> kg</t>
+                            <t t-else="" t-out="not_recorded" />
+                        </dd>
+                        <dt class="col-sm-4">Microchip Number</dt>
+                        <dd
+                            class="col-sm-8"
+                            t-out="pet.microchip_number or not_recorded"
+                        />
+                        <dt class="col-sm-4">Allergies</dt>
+                        <dd class="col-sm-8">
+                            <span t-if="pet.allergies" t-field="pet.allergies" />
+                            <t t-else="" t-out="not_recorded" />
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+            <h4 class="mt-4">Vaccinations</h4>
+            <p t-if="not pet.vaccination_ids" class="text-muted">
+                There are no vaccinations on record.
+            </p>
+            <t t-else="" t-call="portal.portal_table">
+                <thead>
+                    <tr>
+                        <th>Vaccination</th>
+                        <th>Date</th>
+                        <th>Next Due Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="pet.vaccination_ids" t-as="vaccination">
+                        <td><span t-field="vaccination.type_id" /></td>
+                        <td><span t-field="vaccination.date" /></td>
+                        <td><span t-field="vaccination.next_due_date" /></td>
+                    </tr>
+                </tbody>
+            </t>
+        </t>
+    </template>
+</odoo>
