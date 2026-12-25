@@ -214,6 +214,26 @@
         </t>
     </template>
 
+    <!-- For whoever has a link without access to the appointment. Never add anything
+         about the owner, the pet or staff. -->
+    <template id="appointment_basics" name="Basics of an Appointment">
+        <t t-call="portal.portal_layout">
+            <h3>Appointment</h3>
+            <dl class="row">
+                <dt class="col-sm-4">Appointment Type</dt>
+                <dd class="col-sm-8" t-out="appointment.type_id.name" />
+                <dt class="col-sm-4">Date and Time</dt>
+                <dd class="col-sm-8">
+                    <t t-call="pet_care_portal.appointment_time" />
+                </dd>
+            </dl>
+            <a t-if="login_url" t-att-href="login_url" class="btn btn-primary">Log in</a>
+            <p t-else="" class="text-muted">
+                This appointment does not belong to your account.
+            </p>
+        </t>
+    </template>
+
     <template id="portal_my_appointment" name="My Appointment">
         <t t-call="portal.portal_layout">
             <t t-set="pet" t-value="appointment.pet_id" />

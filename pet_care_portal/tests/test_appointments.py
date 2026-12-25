@@ -136,23 +136,18 @@ class TestAppointments(PortalAppointmentCase):
                 with self.subTest(url=url, note=note):
                     self.assertNotIn(note, page)
 
-    def test_direct_link_shows_nothing_to_others(self):
-        token = self.past._portal_ensure_token()
+    def test_address_without_token_shows_nothing_to_others(self):
         for user in self.other_user | self.kennel_user | self.groomer:
-            for query in ("", f"?access_token={token}"):
-                with self.subTest(user=user.login, query=query):
-                    response = self._open(self._url(self.past) + query, user)
-                    self.assertTrue(response.url.endswith("/my/bookings"))
-                    self.assertNotIn("Rex", response.text)
-
-    def test_link_needs_a_login_and_then_opens_the_appointment(self):
-        token = self.past._portal_ensure_token()
-        for query in ("", f"?access_token={token}"):
-            with self.subTest(query=query):
-                response = self._open(self._url(self.past) + query)
-                self.assertIn("/web/login", response.url)
-                self.assertIn(f"bookings%2F{self.past.id}", response.url)
+            with self.subTest(user=user.login):
+                response = self._open(self._url(self.past), user)
+                self.assertTrue(response.url.endswith("/my/bookings"))
                 self.assertNotIn("Rex", response.text)
+
+    def test_address_without_token_needs_a_login(self):
+        response = self._open(self._url(self.past))
+        self.assertIn("/web/login", response.url)
+        self.assertIn(f"bookings%2F{self.past.id}", response.url)
+        self.assertNotIn("Rex", response.text)
         self.assertIn("/web/login", self._open("/my/bookings").url)
 
     def test_everyone_at_a_company_sees_all_its_appointments(self):

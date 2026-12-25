@@ -66,3 +66,9 @@ class TestItalian(PortalAppointmentCase):
             for detail in details:
                 with self.subTest(url=url, detail=detail):
                     self.assertIn(detail, text)
+
+    def test_link_without_access_is_in_italian(self):
+        self.other_user.lang = "it_IT"
+        text = self._text(self.coming.get_portal_url(), self.other_user)
+        self.assertIn("Tipo di appuntamento Check-up", text)
+        self.assertIn("Questo appuntamento non appartiene al tuo account.", text)

@@ -1,3 +1,5 @@
+from werkzeug.urls import url_encode
+
 from odoo import fields
 from odoo.exceptions import AccessError, MissingError
 from odoo.http import request, route
@@ -83,18 +85,34 @@ class CustomerPortal(portal.CustomerPortal):
 
     @route()
     def portal_booking_page(self, booking_id, access_token=None, **kwargs):
-        # A link alone, with its token, does not open the appointment.
-        if request.env.user._is_public():
-            return request.redirect_query(
-                "/web/login", {"redirect": f"/my/bookings/{booking_id}"}
-            )
         try:
             appointment = self._document_check_access("resource.booking", booking_id)
         except (AccessError, MissingError):
-            return request.redirect("/my/bookings")
+            return self._show_only_basics(booking_id, access_token)
         values = self._prepare_portal_layout_values()
         values.update({"page_name": "appointment", "appointment": appointment})
         return request.render("pet_care_portal.portal_my_appointment", values)
+
+    def _show_only_basics(self, booking_id, access_token):
+        """For whoever has the link, but may not read the appointment.
+
+        Without a valid token there is nothing to show, only a login.
+        """
+        page = f"/my/bookings/{booking_id}"
+        login_url = "/web/login?" + url_encode({"redirect": page})
+        is_public = request.env.user._is_public()
+        try:
+            appointment = self._document_check_access(
+                "resource.booking", booking_id, access_token
+            )
+        except (AccessError, MissingError):
+            return request.redirect(login_url if is_public else "/my/bookings")
+        values = {
+            "appointment": appointment,
+            "login_url": is_public and login_url,
+            "no_breadcrumbs": True,
+        }
+        return request.render("pet_care_portal.appointment_basics", values)
 
     # Owners cannot change appointments online. The OCA module lets anyone with
     # the link do so, also after the deadline or the visit.

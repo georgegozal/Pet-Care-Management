@@ -40,6 +40,7 @@ msgstr "Allergie"
 
 #. module: pet_care_portal
 #: model:ir.model,name:pet_care_portal.model_resource_booking
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Appointment"
 msgstr "Appuntamento"
@@ -50,6 +51,7 @@ msgid "Appointment Activities"
 msgstr "Attività dell'appuntamento"
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Appointment Type"
@@ -68,6 +70,12 @@ msgid "Breed"
 msgstr "Razza"
 
 #. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_calendar_attendee
+msgid "Calendar Attendee Information"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_calendar_event
 #: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__meeting_id
 msgid "Calendar Event"
 msgstr "Evento in calendario"
@@ -88,6 +96,7 @@ msgid "Date"
 msgstr "Data"
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Date and Time"
@@ -110,6 +119,11 @@ msgid "Duration"
 msgstr "Durata"
 
 #. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: pet_care_portal
 #: model:ir.model.fields,help:pet_care_portal.field_resource_booking__name
 msgid "Leave empty to name it after the pet, owner and type."
 msgstr "Lasciare vuoto per usare il nome dell'animale, il proprietario e il tipo."
@@ -118,6 +132,11 @@ msgstr "Lasciare vuoto per usare il nome dell'animale, il proprietario e il tipo
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Location"
 msgstr "Luogo"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
+msgid "Log in"
+msgstr "Accedi"
 
 #. module: pet_care_portal
 #: model:ir.model,name:pet_care_portal.model_mail_message
@@ -312,6 +331,11 @@ msgstr "Nessuna prestazione registrata."
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
 msgid "There are no vaccinations on record."
 msgstr "Non ci sono vaccinazioni registrate."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
+msgid "This appointment does not belong to your account."
+msgstr "Questo appuntamento non appartiene al tuo account."
 
 #. module: pet_care_portal
 #: model:ir.model,name:pet_care_portal.model_pet_vaccination
