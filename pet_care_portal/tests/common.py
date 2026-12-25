@@ -1,8 +1,9 @@
+from freezegun import freeze_time
 from lxml import html
 
 from odoo.tests import HttpCase, new_test_user
 
-from odoo.addons.pet_care_management.tests.common import PetCareCase
+from odoo.addons.pet_care_management.tests.common import AppointmentCase, PetCareCase
 
 # What owners never read.
 STAFF_NOTES = {
@@ -59,3 +60,48 @@ class PortalCase(HttpCase, PetCareCase):
         content = page.xpath("//div[@id='wrap']")
         self.assertTrue(content, "This is not a page of the portal")
         return " ".join(content[0].text_content().split())
+
+
+class PortalAppointmentCase(PortalCase, AppointmentCase):
+    """Rex had a check-up on Tuesday 8 January 2030 and has another one on Thursday.
+
+    The kennel has one for Argo on Friday. Use it on Wednesday 9 January: decorate
+    the class with ``freeze_time(NOW)``.
+    """
+
+    NOW = "2030-01-09 12:00:00"
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # The business is in Rome, one hour ahead of the server.
+        cls.working_hours.tz = "Europe/Rome"
+        with freeze_time("2030-01-07 08:00:00"):
+            cls.past = cls._book(cls.receptionist, start="2030-01-08 09:00:00")
+            cls.coming = cls._book(cls.receptionist, start="2030-01-10 13:00:00")
+            cls.kennel_appointment = cls._book(
+                cls.receptionist, pet_id=cls.kennel_pet.id, start="2030-01-11 09:00:00"
+            )
+            cls.env.flush_all()
+        cls.env.invalidate_all()
+        cls.appointments = cls.past | cls.coming | cls.kennel_appointment
+        cls.nail_trim = cls.env["product.product"].create(
+            {
+                "name": "Nail trim",
+                "default_code": "INTERNAL-7",
+                "type": "service",
+                "list_price": 37,
+            }
+        )
+        cls.past.with_user(cls.doctor).write(
+            {
+                "outcome": "done",
+                "service_ids": [
+                    (0, 0, {"product_id": cls.nail_trim.id, "quantity": 2})
+                ],
+            }
+        )
+
+    @classmethod
+    def _url(cls, appointment):
+        return f"/my/bookings/{appointment.id}"

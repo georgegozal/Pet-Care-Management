@@ -83,9 +83,14 @@ class TestAppointmentAccess(AppointmentCase):
             self.env, login="owner_portal", groups="base.group_portal"
         )
         portal.partner_id = self.owner
+        # With pet_care_portal, owners do see their own. Its tests cover that.
+        has_portal = "pet.care.no.owner.forms" in self.env
         for user in self.no_role | portal | self.env.ref("base.public_user"):
+            records = [self.with_doctor.meeting_id]
+            if user != portal or not has_portal:
+                records.append(self.with_doctor)
             with self.subTest(user=user.login):
-                for record in (self.with_doctor, self.with_doctor.meeting_id):
+                for record in records:
                     with self.assertRaises(AccessError):
                         record.with_user(user).read(["name"])
 

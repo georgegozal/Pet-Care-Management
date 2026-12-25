@@ -1,6 +1,6 @@
 {
     "name": "Pet Care Management - Owner Portal",
-    "summary": "Pet owners see their pets online",
+    "summary": "Pet owners see their pets, appointments and invoices online",
     "version": "18.0.1.0.0",
     "category": "Pet Care Management",
     "author": "Giorgi Gozalishvili",

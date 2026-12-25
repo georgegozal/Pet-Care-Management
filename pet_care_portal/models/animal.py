@@ -50,3 +50,17 @@ class Animal(models.Model):
         if not self.env.su and not self.env.user._is_internal():
             return False
         return super().message_subscribe(partner_ids, subtype_ids)
+
+    def write(self, vals):
+        previous = {pet: pet.sudo().owner_id for pet in self}
+        res = super().write(vals)
+        if "owner_id" in vals:
+            # Sudo and archived ones: also those of colleagues, and canceled ones.
+            appointments = (
+                self.env["resource.booking"].sudo().with_context(active_test=False)
+            )
+            for pet, owner in previous.items():
+                appointments.search([("pet_id", "=", pet.id)])._close_messages_with(
+                    owner
+                )
+        return res

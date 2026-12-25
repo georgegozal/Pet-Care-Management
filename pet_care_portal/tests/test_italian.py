@@ -1,3 +1,5 @@
+from freezegun import freeze_time
+
 from odoo.tests import tagged
 
 from odoo.addons.pet_care_management.tests.common import (
@@ -5,11 +7,12 @@ from odoo.addons.pet_care_management.tests.common import (
     untranslated,
 )
 
-from .common import PortalCase
+from .common import PortalAppointmentCase
 
 
 @tagged("post_install", "-at_install")
-class TestItalian(PortalCase):
+@freeze_time(PortalAppointmentCase.NOW)
+class TestItalian(PortalAppointmentCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -37,3 +40,29 @@ class TestItalian(PortalCase):
         ):
             with self.subTest(detail=detail):
                 self.assertIn(detail, text)
+
+    def test_owner_reads_about_appointments_in_italian(self):
+        for url, details in (
+            ("/my", ("Appuntamenti",)),
+            (
+                "/my/bookings",
+                ("Prossimi appuntamenti", "Appuntamenti passati", "10/01/2030 14:00"),
+            ),
+            (
+                self._url(self.past),
+                (
+                    "Tipo di appuntamento Check-up",
+                    "Data e ora 08/01/2030 10:00 (Europe/Rome)",
+                    f"Veterinario o toelettatore {self.doctor.name}",
+                    "Durata 30 minuti",
+                    "Esito della visita Svolta",
+                    "Nail trim 2,00",
+                ),
+            ),
+            (self._url(self.coming), ("Stato Confermato",)),
+        ):
+            text = self._text(url, self.owner_user)
+            self.assertNotIn("prenotazion", text.lower())
+            for detail in details:
+                with self.subTest(url=url, detail=detail):
+                    self.assertIn(detail, text)

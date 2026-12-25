@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 16:19+0000\n"
-"PO-Revision-Date: 2026-12-25 16:19+0000\n"
+"POT-Creation-Date: 2026-12-25 16:51+0000\n"
+"PO-Revision-Date: 2026-12-25 16:51+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -22,6 +22,7 @@ msgstr ""
 
 #. module: pet_care_portal
 #: model:ir.model.fields,field_description:pet_care_portal.field_animal__activity_ids
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__activity_ids
 msgid "Activities"
 msgstr ""
 
@@ -38,12 +39,41 @@ msgstr ""
 
 #. module: pet_care_portal
 #: model:ir.model,name:pet_care_portal.model_resource_booking
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Appointment"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__booking_activity_ids
+msgid "Appointment Activities"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Appointment Type"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointments
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home_appointments
+msgid "Appointments"
 msgstr ""
 
 #. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
 msgid "Breed"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__meeting_id
+msgid "Calendar Event"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.coming_and_past_appointments
+msgid "Coming Appointments"
 msgstr ""
 
 #. module: pet_care_portal
@@ -57,7 +87,46 @@ msgid "Date"
 msgstr ""
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Date and Time"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__description
+msgid "Description"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Doctor or Groomer"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Duration"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__name
+msgid "Leave empty to name it after the pet, owner and type."
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Location"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_mail_message
+msgid "Message"
+msgstr ""
+
+#. module: pet_care_portal
 #: model:ir.model.fields,field_description:pet_care_portal.field_animal__message_ids
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__message_ids
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Messages"
 msgstr ""
 
@@ -65,6 +134,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:pet_care_portal.field_animal__microchip_number
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
 msgid "Microchip Number"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__name
+msgid "Name"
 msgstr ""
 
 #. module: pet_care_portal
@@ -88,14 +162,46 @@ msgid "No Forms for Pet Owners"
 msgstr ""
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_time
+msgid "No time chosen yet"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Not recorded"
+msgstr ""
+
+#. module: pet_care_portal
 #. odoo-python
 #: code:addons/pet_care_portal/models/no_owner_forms.py:0
 msgid "Only staff can use this form."
 msgstr ""
 
 #. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__sale_order_id
+msgid "Order Reference"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__user_id
+msgid "Organizer"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__partner_ids
+msgid "Owner"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.coming_and_past_appointments
+msgid "Past Appointments"
+msgstr ""
+
+#. module: pet_care_portal
 #: model:ir.model,name:pet_care_portal.model_animal
 #: model:ir.model.fields,field_description:pet_care_portal.field_pet_vaccination__pet_id
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Pet"
 msgstr ""
 
@@ -107,8 +213,53 @@ msgid "Pets"
 msgstr ""
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Please Note"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Quantity"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__partner_id
+msgid "Requester"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__sale_order_line_id
+msgid "Sale order line"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__sale_order_state
+msgid "Sale order state"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__sale_order_id
+msgid "Sales order of this appointment."
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home_appointments
+msgid "See when to come and what was done"
+msgstr ""
+
+#. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home
 msgid "See your pets and their vaccinations"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Service"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Services Performed"
 msgstr ""
 
 #. module: pet_care_portal
@@ -122,8 +273,38 @@ msgid "Species"
 msgstr ""
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Status"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__sale_order_state
+msgid "Status of the sales order."
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__categ_ids
+msgid "Tags"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.coming_and_past_appointments
+msgid "There are no coming appointments."
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.coming_and_past_appointments
+msgid "There are no past appointments."
+msgstr ""
+
+#. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pets
 msgid "There are no pets in your account."
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "There are no services on record."
 msgstr ""
 
 #. module: pet_care_portal
@@ -144,18 +325,47 @@ msgid "Vaccinations"
 msgstr ""
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Visit Outcome"
+msgstr ""
+
+#. module: pet_care_portal
 #: model:ir.model.fields,field_description:pet_care_portal.field_animal__website_message_ids
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__website_message_ids
 msgid "Website Messages"
 msgstr ""
 
 #. module: pet_care_portal
 #: model:ir.model.fields,help:pet_care_portal.field_animal__website_message_ids
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__website_message_ids
 msgid "Website communication history"
 msgstr ""
 
 #. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
 msgid "Weight"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__meeting_id
+msgid "Where this appointment is in the calendar."
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__partner_ids
+msgid "Who is responsible for the pet and is reminded of the appointment."
+msgstr ""
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__user_id
+msgid "Who made this appointment. Emails to the owner are sent in their name."
+msgstr ""
+
+#. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/resource_booking.py:0
+msgid "Write your message on the page of the appointment."
 msgstr ""
 
 #. module: pet_care_portal

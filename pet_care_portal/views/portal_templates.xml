@@ -12,12 +12,30 @@
         </div>
     </template>
 
+    <template id="portal_my_home_appointments" inherit_id="resource_booking.portal_my_home">
+        <xpath
+            expr="//t[@t-set='url'][contains(@t-value, '/my/bookings')]/preceding-sibling::t[@t-set='title'][1]"
+            position="replace"
+        >
+            <t t-set="title">Appointments</t>
+            <t t-set="text">See when to come and what was done</t>
+        </xpath>
+    </template>
+
     <template id="portal_breadcrumbs" inherit_id="portal.portal_breadcrumbs">
         <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
             <li t-if="page_name == 'pets'" class="breadcrumb-item active">Pets</li>
             <t t-if="page_name == 'pet'">
                 <li class="breadcrumb-item"><a href="/my/pets">Pets</a></li>
                 <li class="breadcrumb-item active" t-out="pet.name" />
+            </t>
+            <li
+                t-if="page_name == 'appointments'"
+                class="breadcrumb-item active"
+            >Appointments</li>
+            <t t-if="page_name == 'appointment'">
+                <li class="breadcrumb-item"><a href="/my/bookings">Appointments</a></li>
+                <li class="breadcrumb-item active" t-out="appointment.type_id.name" />
             </t>
         </xpath>
     </template>
@@ -126,6 +144,153 @@
                         <td><span t-field="vaccination.next_due_date" /></td>
                     </tr>
                 </tbody>
+            </t>
+            <t t-call="pet_care_portal.coming_and_past_appointments">
+                <t t-set="hide_pet" t-value="True" />
+            </t>
+        </t>
+    </template>
+
+    <!-- In the time zone of the business, which can differ from the owner's -->
+    <template id="appointment_time" name="Time of an Appointment">
+        <t t-if="appointment.start">
+            <t t-set="tz" t-value="appointment.type_id.resource_calendar_id.tz" />
+            <span
+                t-field="appointment.start"
+                t-options="{'widget': 'datetime', 'tz_name': tz, 'hide_seconds': True}"
+            />
+            <span class="text-muted">(<t t-out="tz" />)</span>
+        </t>
+        <span t-else="" class="text-muted">No time chosen yet</span>
+    </template>
+
+    <template id="appointments_table" name="Table of Appointments">
+        <t t-call="portal.portal_table">
+            <thead>
+                <tr>
+                    <th>Date and Time</th>
+                    <th t-if="not hide_pet">Pet</th>
+                    <th>Appointment Type</th>
+                    <th>Doctor or Groomer</th>
+                    <th t-if="is_past">Visit Outcome</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="appointments" t-as="appointment">
+                    <td>
+                        <a t-attf-href="/my/bookings/#{appointment.id}">
+                            <t t-call="pet_care_portal.appointment_time" />
+                        </a>
+                    </td>
+                    <td t-if="not hide_pet" t-out="appointment.pet_id.name" />
+                    <td t-out="appointment.type_id.name" />
+                    <td t-out="appointment._get_staff_names()" />
+                    <td t-if="is_past"><span t-field="appointment.outcome" /></td>
+                </tr>
+            </tbody>
+        </t>
+    </template>
+
+    <template id="coming_and_past_appointments" name="Coming and Past Appointments">
+        <h4 class="mt-4">Coming Appointments</h4>
+        <p t-if="not coming" class="text-muted">There are no coming appointments.</p>
+        <t t-else="" t-call="pet_care_portal.appointments_table">
+            <t t-set="appointments" t-value="coming" />
+            <!-- The pages are those of the past ones -->
+            <t t-set="pager" t-value="False" />
+        </t>
+        <h4 class="mt-4">Past Appointments</h4>
+        <p t-if="not past" class="text-muted">There are no past appointments.</p>
+        <t t-else="" t-call="pet_care_portal.appointments_table">
+            <t t-set="appointments" t-value="past" />
+            <t t-set="is_past" t-value="True" />
+        </t>
+    </template>
+
+    <template id="portal_my_appointments" name="My Appointments">
+        <t t-call="portal.portal_layout">
+            <h3>Appointments</h3>
+            <t t-call="pet_care_portal.coming_and_past_appointments" />
+        </t>
+    </template>
+
+    <template id="portal_my_appointment" name="My Appointment">
+        <t t-call="portal.portal_layout">
+            <t t-set="pet" t-value="appointment.pet_id" />
+            <t t-set="canceled" t-value="appointment.state == 'canceled'" />
+            <h3>Appointment</h3>
+            <dl class="row">
+                <dt class="col-sm-4">Pet</dt>
+                <dd class="col-sm-8" t-out="pet.name" />
+                <dt class="col-sm-4">Appointment Type</dt>
+                <dd class="col-sm-8" t-out="appointment.type_id.name" />
+                <!-- Canceling takes the time off -->
+                <t t-if="appointment.start or not canceled">
+                    <dt class="col-sm-4">Date and Time</dt>
+                    <dd class="col-sm-8">
+                        <t t-call="pet_care_portal.appointment_time" />
+                    </dd>
+                </t>
+                <t t-set="staff_names" t-value="appointment._get_staff_names()" />
+                <t t-if="staff_names">
+                    <dt class="col-sm-4">Doctor or Groomer</dt>
+                    <dd class="col-sm-8" t-out="staff_names" />
+                </t>
+                <dt class="col-sm-4">Duration</dt>
+                <dd class="col-sm-8">
+                    <span
+                        t-field="appointment.duration"
+                        t-options="{'widget': 'duration', 'unit': 'hour', 'round': 'minute'}"
+                    />
+                </dd>
+                <t t-if="appointment.location">
+                    <dt class="col-sm-4">Location</dt>
+                    <dd class="col-sm-8" t-out="appointment.location" />
+                </t>
+                <t t-if="appointment.requester_advice and not appointment.has_started">
+                    <dt class="col-sm-4">Please Note</dt>
+                    <dd class="col-sm-8">
+                        <span t-field="appointment.requester_advice" />
+                    </dd>
+                </t>
+                <t t-if="canceled or not appointment.has_started">
+                    <dt class="col-sm-4">Status</dt>
+                    <dd class="col-sm-8"><span t-field="appointment.state" /></dd>
+                </t>
+                <t t-if="appointment.has_started">
+                    <dt class="col-sm-4">Visit Outcome</dt>
+                    <dd class="col-sm-8">
+                        <span t-if="appointment.outcome" t-field="appointment.outcome" />
+                        <span t-else="" class="text-muted">Not recorded</span>
+                    </dd>
+                </t>
+            </dl>
+            <t t-if="appointment.has_started">
+                <h4 class="mt-4">Services Performed</h4>
+                <p t-if="not appointment.service_ids" class="text-muted">
+                    There are no services on record.
+                </p>
+                <!-- No prices: orders and invoices have them -->
+                <t t-else="" t-call="portal.portal_table">
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th class="text-end">Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="appointment.service_ids" t-as="service">
+                            <td
+                                t-out="service.product_id.with_context(display_default_code=False).display_name"
+                            />
+                            <td class="text-end"><span t-field="service.quantity" /></td>
+                        </tr>
+                    </tbody>
+                </t>
+            </t>
+            <h4 class="mt-4 mb-3">Messages</h4>
+            <t t-call="portal.message_thread">
+                <t t-set="object" t-value="appointment" />
             </t>
         </t>
     </template>
