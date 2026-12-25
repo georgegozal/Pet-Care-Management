@@ -9,10 +9,13 @@ An Odoo 18.0 Community app for a business that treats and grooms animals, and bi
 - Sales orders, invoices and payments for the services performed
 
 <p align="center">
+  <img src="docs/images/pets.png" alt="The pets, each with its photo and owner" width="270">
   <img src="docs/images/pet.png" alt="A pet with its owner, health details and vaccinations" width="270">
   <img src="docs/images/appointment.png" alt="An appointment that was done and billed" width="270">
   <img src="docs/images/invoice.png" alt="A paid invoice with ENPAV and VAT" width="270">
 </p>
+
+Pet photos: [credits](docs/images/CREDITS.md).
 
 ## Modules
 
