@@ -1,0 +1,190 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pet_care_l10n_it
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 13:13+0000\n"
+"PO-Revision-Date: 2026-12-25 13:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pet_care_l10n_it
+#: model:ir.model,name:pet_care_l10n_it.model_account_chart_template
+msgid "Account Chart Template"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model.fields,help:pet_care_l10n_it.field_account_move_line__l10n_it_vat_rate
+msgid "As Sistema Tessera Sanitaria asks for it: without ENPAV."
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model,name:pet_care_l10n_it.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model,name:pet_care_l10n_it.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model_terms:ir.ui.view,arch_db:pet_care_l10n_it.view_res_config_settings_form
+msgid "Contribution on every veterinary service, included in its price"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model.fields,help:pet_care_l10n_it.field_res_company__l10n_it_enpav_tax_id
+#: model:ir.model.fields,help:pet_care_l10n_it.field_res_config_settings__l10n_it_enpav_tax_id
+msgid ""
+"Contribution to the veterinarians' pension fund, on every veterinary "
+"service."
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model_terms:ir.ui.view,arch_db:pet_care_l10n_it.view_res_config_settings_form
+msgid "ENPAV"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model.fields,field_description:pet_care_l10n_it.field_res_config_settings__l10n_it_enpav_rate
+msgid "ENPAV Rate"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model.fields,field_description:pet_care_l10n_it.field_res_company__l10n_it_enpav_tax_id
+#: model:ir.model.fields,field_description:pet_care_l10n_it.field_res_config_settings__l10n_it_enpav_tax_id
+msgid "ENPAV Tax"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model_terms:ir.ui.view,arch_db:pet_care_l10n_it.view_res_config_settings_form
+msgid "Italian Taxes"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model,name:pet_care_l10n_it.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model,name:pet_care_l10n_it.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model.fields,help:pet_care_l10n_it.field_product_product__is_veterinary
+#: model:ir.model.fields,help:pet_care_l10n_it.field_product_template__is_veterinary
+msgid ""
+"Only a doctor can perform it. The ENPAV contribution is added to its taxes, "
+"and is included in its price."
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model,name:pet_care_l10n_it.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model,name:pet_care_l10n_it.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model_terms:ir.ui.view,arch_db:pet_care_l10n_it.view_res_config_settings_form
+msgid ""
+"Replaces the VAT on every service that has the current one. Also the default"
+" for new products."
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model.fields,help:pet_care_l10n_it.field_account_bank_statement_line__is_private_veterinary
+#: model:ir.model.fields,help:pet_care_l10n_it.field_account_move__is_private_veterinary
+msgid "Reported to Sistema Tessera Sanitaria, so it cannot be sent to SdI."
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model,name:pet_care_l10n_it.model_sale_advance_payment_inv
+msgid "Sales Advance Payment Invoice"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model,name:pet_care_l10n_it.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model,name:pet_care_l10n_it.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#. odoo-python
+#: code:addons/pet_care_l10n_it/models/res_company.py:0
+msgid "The ENPAV rate must be between 0 and 100%."
+msgstr ""
+
+#. module: pet_care_l10n_it
+#. odoo-python
+#: code:addons/pet_care_l10n_it/models/account_move.py:0
+msgid ""
+"The invoice to %(owner)s mixes veterinary services with others. In Italy, veterinary services to private owners are reported to Sistema Tessera Sanitaria and cannot go through SdI, but the rest must. Put these on a separate invoice:\n"
+"\n"
+"- %(others)s"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#. odoo-python
+#: code:addons/pet_care_l10n_it/models/sale_order.py:0
+msgid ""
+"These veterinary services have no ENPAV on the order, so a down payment for them could go to SdI by mistake. Delete their lines and add them again first:\n"
+"\n"
+"- %s"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model.fields,field_description:pet_care_l10n_it.field_account_move_line__l10n_it_vat_rate
+msgid "VAT Rate or Exemption"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model_terms:ir.ui.view,arch_db:pet_care_l10n_it.view_res_config_settings_form
+msgid "VAT on Services"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model.fields,field_description:pet_care_l10n_it.field_account_bank_statement_line__is_private_veterinary
+#: model:ir.model.fields,field_description:pet_care_l10n_it.field_account_move__is_private_veterinary
+msgid "Veterinary Invoice to a Private Owner"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model:ir.model.fields,field_description:pet_care_l10n_it.field_product_product__is_veterinary
+#: model:ir.model.fields,field_description:pet_care_l10n_it.field_product_template__is_veterinary
+msgid "Veterinary Service"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model_terms:ir.ui.view,arch_db:pet_care_l10n_it.view_product_template_search
+msgid "Veterinary Services"
+msgstr ""
+
+#. module: pet_care_l10n_it
+#. odoo-python
+#: code:addons/pet_care_l10n_it/models/account_move.py:0
+msgid ""
+"Veterinary invoices to private owners cannot be sent to SdI. Report them to "
+"Sistema Tessera Sanitaria instead."
+msgstr ""
+
+#. module: pet_care_l10n_it
+#: model_terms:ir.ui.view,arch_db:pet_care_l10n_it.view_account_invoice_filter
+msgid "Veterinary to Private Owners"
+msgstr ""

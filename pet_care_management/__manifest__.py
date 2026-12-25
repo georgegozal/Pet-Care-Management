@@ -31,4 +31,5 @@
         "report/pet_appointments_report.xml",
     ],
     "application": True,
+    "post_init_hook": "_post_init",
 }

@@ -1,6 +1,6 @@
 # Setup guide
 
-How to install Pet Care Management on Odoo 18.0 Community. Later features add their own manual steps here.
+How to install Pet Care Management on Odoo 18.0 Community and set it up, from an empty database to the first paid invoice. Do the steps in order: later ones need the earlier ones. The administrator can also do the steps of a manager. Before you use it for real, go through the [questions for the accountant](#17-ask-your-accountant-before-going-live).
 
 The [configuration and user guide](user-guide.md) has the configuration in short steps, how to work with the app every day, a test and solutions to common problems. This guide has the installation and the details.
 
@@ -66,117 +66,49 @@ odoo-bin -c /path/to/odoo.conf -d pet_care -i pet_care_l10n_it --without-demo=al
 
 The modules it depends on are installed with it. Leave out `--without-demo=all` if you want Odoo's sample data to try things out. There is no upgrade path from the Odoo 17.0 version: use a new database.
 
-## 5. Give staff their roles
+Start Odoo, without `-i`:
 
-Each role brings the standard Odoo and OCA access it needs. A user can have more than one role.
+```sh
+odoo-bin -c /path/to/odoo.conf -d pet_care
+```
 
-| Role | Access it brings |
-| --- | --- |
-| Doctor | Registering, editing and archiving pets, their health details, and appointments with the services performed |
-| Groomer | Viewing pets, and appointments with the services performed |
-| Receptionist | Registering, editing and archiving pets, appointments, contacts, sales orders, invoices and payments |
-| Manager | Everything a receptionist has, deleting pets, reading medical notes, and the configuration of species, breeds and vaccination types, appointment types, sales and invoicing |
+Open `http://localhost:8069` and log in as the administrator, with `admin` as both email and password. **Change the password first**: under **My Profile > Account Security**, use **Change Password**.
 
-**Do this first.** By default, Odoo makes every new user an administrator of Sales and Invoicing, and a role does not take that away. A doctor created this way could issue invoices.
+## 5. Company details and languages
 
-1. Go to **Settings > General Settings > Permissions**, untick **Default Access Rights** and save. New users now start with basic access only.
-2. Go to **Settings > Users & Companies > Users** and create the user.
-3. On the **Access Rights** tab, choose the user's roles under **Pet Care Management** and save. Odoo fills in the access that each role needs.
+As the administrator:
 
-For users created before step 1, check that **Sales** and **Invoicing** are empty for doctors and groomers.
+1. Go to **Settings > Users & Companies > Companies** and open your company. Set its name, **Country**, address, **Tax ID** and **Email**. Reminders are sent from this address, unless the outgoing mail server only accepts another one.
+2. In Italy, fill in the **Codice Fiscale** and **Tax System** too. Invoices sent to SdI need them.
+3. For staff or owners who use Italian, go to **Settings > General Settings > Languages**, choose **Add Languages** and add **Italian / Italiano**.
 
-The administrator gets the Manager role when the module is installed.
+Each user chooses their own **Language** under **My Profile > Preferences**. An owner gets emails and printed appointments in the **Language** on their contact. A new contact has the language of the user who creates it.
 
-Only managers can delete a pet. Internal users without a role can only view pets, like groomers, but see no health details.
+Names that you enter yourself, such as appointment types, stay as you typed them. So does the name of the product category **Pet Services**, which Odoo cannot translate: rename it if you like.
 
-Only doctors can change health details. Who can read them depends on the role:
+If the database already had Italian and an earlier version of this app, some screens keep the old words. Use **Add Languages** for Italian again, with **Overwrite Existing Terms** ticked. This guide uses the English names of the screens.
 
-| Health detail | Doctor | Manager | Receptionist | Groomer |
-| --- | --- | --- | --- | --- |
-| Allergies and handling notes | Yes | Yes | Yes | Yes |
-| Microchip number and vaccinations | Yes | Yes | Yes | No |
-| Medical notes | Yes | Yes | No | No |
+## 6. Choose the accounting data
 
-A manager who also treats pets, including the administrator, needs the Doctor role as well.
+As the administrator, go to **Invoicing > Configuration > Settings**. Under **Fiscal Localization**, choose the package of your country, for Italy **Italy**, and save. Do this before the first invoice: it cannot be changed afterwards.
 
-Doctors and groomers see and edit only their own appointments, also in the Calendar app. Receptionists and managers see and edit everyone's.
+This creates the chart of accounts, the taxes, and the cash and bank journals. For Italy, it also creates the ENPAV tax.
 
-Only the administrator can change staff working schedules, because Odoo keeps those to users with **Administration: Settings**.
+## 7. Set your services and prices
 
-## 6. Check species and breeds
-
-Every pet needs a species and a breed, and only managers can add them. The module comes with birds, cats and dogs, but breeds only for dogs.
-
-1. As a manager, go to **Pets > Configuration > Species** and add any other species you handle.
-2. Go to **Pets > Configuration > Breeds** and add the breeds that are missing. Add one such as "Mixed" or "Unknown" for each species, so that receptionists can register pets whose breed is not known.
-
-## 7. Add vaccination types
-
-Every vaccination needs a type. Only managers can add them, and the module comes with none.
-
-As a manager, go to **Pets > Configuration > Vaccination Types** and add the ones you give, such as "Rabies".
-
-The next due date is suggested as one year after the vaccination. Doctors change it on the vaccination when a vaccine lasts longer or shorter.
-
-## 8. Set up vaccination reminders
-
-Pet owners get one email before each vaccination is due. Nothing is sent for archived pets, for owners without a valid email address, or when a newer vaccination of the same type is recorded. The vaccination on the pet shows when its reminder was sent. Changing the due date after that does not send another one.
-
-Only the administrator can do these steps.
-
-1. Go to **Settings > Users & Companies > Companies**, open your company and fill in its **Email**. Reminders are sent from this address, unless the outgoing mail server only accepts another one.
-2. Go to **Settings > General Settings**, tick **Use Custom Email Servers** under **Emails** and save. Open **Outgoing Email Servers** there, add your server and use **Test Connection**. Do this before the first reminders are due: emails that failed are not sent again by themselves. Retry them from **Settings > Technical > Email > Emails**, in developer mode.
-3. In **Settings**, open the **Pets** section and set how many days before the due date the email is sent. The default is 14. Save.
-
-The reminders are prepared once a day, at 07:00 UTC. To change the time or stop them, turn on [developer mode](https://www.odoo.com/documentation/18.0/applications/general/developer_mode.html) and open **Pets: Send Vaccination Reminders** in **Settings > Technical > Automation > Scheduled Actions**. To change the text, open **Pets: Vaccination Reminder** in **Settings > Technical > Email > Email Templates**.
-
-## 9. Set up appointments
-
-An appointment is only accepted when the doctor or groomer is working and free. Do these steps in order.
-
-1. As the administrator, go to **Appointments > Configuration > Working Schedules** and create one schedule with the opening hours and one for each doctor or groomer with different hours. Check the **Timezone** of each one: a wrong one shifts every appointment.
-2. As a manager, go to **Appointments > Configuration > Resources** and create one for each doctor and groomer. Set **Type** to **Human**, choose their **User**, which decides whose appointments they see, and their **Working Time**.
-3. Go to **Appointments > Combinations** and create one for each doctor and groomer, with their resource in it. Add a second resource only if something else, such as a room, must be free at the same time. Keep to one combination per person: the reporting groups appointments by combination.
-4. Go to **Appointments > Types** and create one for each kind of visit, such as "Check-up". Set its **Duration**, choose the opening hours as its **Availability Calendar**, and add the combinations of everyone who does it.
-
-Appointments made by staff are confirmed straight away. The **Modifications Deadline** of a type only limits owners: staff can always reschedule or cancel.
-
-Owners get an email reminder one day before the appointment. New types have it under **Default reminders** as **Email - 1 Days**. Add it yourself to types that existed before, and change or remove it there. The doctor or groomer gets the same email. Nothing is sent to owners without an email address, or for appointments booked less than a day ahead. The emails need the outgoing mail server from step 8.
-
-## 10. Set up visit outcomes and printed appointments
-
-Once an appointment has started, **Done** and **No-show** appear on it. Doctors and groomers use them on their own appointments, receptionists and managers on everyone's. Correct or clear a wrong one in the **Visit Outcome** field. An appointment with an outcome cannot be moved to the future or canceled until the outcome is cleared. The filter **Outcome Not Recorded** in **Appointments** finds those that were forgotten.
-
-**Appointments > Reporting** shows the results as a graph, pivot or list. Doctors and groomers see only their own appointments there.
-
-Receptionists and managers print a pet's appointments for its owner from the pet: **Print > Appointments**. Canceled and archived appointments are left out, there and in the reporting. Do these steps before printing the first one:
-
-1. As the administrator, go to **Settings > General Settings > Companies**, choose **Configure Document Layout** and set your logo, address and contact details. They are printed on every page.
-2. Every user who prints sets their own **Timezone** under **My Profile > Preferences**. The times are printed in it.
-
-## 11. Set up services and payments
-
-Doctors and groomers record the **Services Performed** on their appointments, without prices. A receptionist or manager then uses **Create Sales Order** on the appointment. To bill several appointments together, select them in the list of **Appointments**, where the filter **To Bill** finds those still without an order: each owner gets one order. Once an order exists, **Open Sales Order** takes its place, and services are changed on the order. If the order is canceled, its appointments can be billed again. If it was already invoiced, cancel its invoice first, or credit it and use **Set to Quotation** on the order.
-
-From the order, use **Confirm**, then **Create Invoice**. Confirm the invoice and use **Pay** on it.
-
-Do these steps in order:
-
-1. As the administrator, go to **Invoicing > Configuration > Settings**. Under **Fiscal Localization**, choose the package of your country, for Italy **Italy**, and save. Do this before the first invoice: it cannot be changed afterwards.
-2. As a manager, go to **Sales > Products > Products**. The module comes with sample services in the category **Pet Services**. **Their prices are placeholders**: set your own **Sales Price** and **Sales Taxes** on each one, and add the services that are missing with **Product Type** set to **Service**. Archive the samples you do not offer: deleted ones come back when the module is updated.
-3. Go to **Invoicing > Configuration > Journals**. **Cash** and **Bank** come with the accounting data. For card payments, add one called "Card" with the type **Bank**. Receptionists choose the journal when they register a payment, so that is how you see later how an owner paid.
+As a manager, go to **Sales > Products > Products**. The module comes with sample services in the category **Pet Services**. **Their prices are placeholders**: set your own **Sales Price** and **Sales Taxes** on each one, and add the services that are missing with **Product Type** set to **Service**. Archive the samples you do not offer: deleted ones come back when the module is updated.
 
 A new price only applies to new orders. Existing ones keep theirs, unless someone changes the quantity on a line that is not invoiced yet.
 
-## 12. Set up Italian taxes
+## 8. Set the Italian VAT and ENPAV rates
 
-This needs the module `pet_care_l10n_it` and the Italian accounting data from step 11.
+This needs the module `pet_care_l10n_it` and the Italian accounting data from step 6.
 
 The **Sales Price** of a service is what the owner pays, with VAT and ENPAV included. A veterinary service of €40 costs €40: €31.84, plus €0.95 ENPAV and €7.21 VAT. The module makes Odoo's 22%, 10%, 5% and 4% sales VAT included in the price for this. This holds for everything you sell with those taxes, so check the prices of other products too. Quotations, order screens and invoices show the full unit price and total, but the amount of each line is without taxes.
 
 Install the module before you start invoicing. If the database already has orders or invoices with Italian VAT, open orders and credit notes for old invoices would treat their old prices as VAT included.
 
-The ENPAV tax and its rate are set up by themselves when the company gets the Italian accounting data, in step 11. If it already had that data, this happens when the module is installed. Check it in **Settings > Pets > Italian Taxes**. If that section is missing, the current company does not have the Italian accounting data: choose the Italian company at the top right, or do step 11 first.
+The ENPAV tax and its rate are set up by themselves when the company gets the Italian accounting data, in step 6. If it already had that data, this happens when the module is installed. Check it in **Settings > Pets > Italian Taxes**. If that section is missing, the current company does not have the Italian accounting data: choose the Italian company at the top right, or do step 6 first.
 
 1. As a manager, go to **Sales > Products > Products** and open each service. Tick **Veterinary Service** if only a doctor can perform it. ENPAV is then added to its **Sales Taxes** when you save, and removed when you untick it. The samples "Examination" and "Vaccination" are already ticked. The filter **Veterinary Services** shows them all.
 2. Check that each service has the right VAT in **Sales Taxes**. The samples have 22%. Services you added before choosing the Italian accounting data may have none.
@@ -199,9 +131,99 @@ Existing invoices keep the old rates, also drafts, and so do credit notes for th
 
 Record an owner's **Codice Fiscale** on their contact, near the **Tags**. Odoo refuses one that is not valid.
 
-## 13. Set up electronic invoicing and Sistema Tessera Sanitaria
+## 9. Set up cash, bank and card journals
 
-This needs the module `pet_care_l10n_it` and the taxes from step 12.
+As a manager, go to **Invoicing > Configuration > Journals**. **Cash** and **Bank** come with the accounting data. For card payments, add one called "Card" with the type **Bank**. Receptionists choose the journal when they register a payment, so that is how you see later how an owner paid.
+
+## 10. Give staff their roles
+
+Each role brings the standard Odoo and OCA access it needs. A user can have more than one role.
+
+| Role | Access it brings |
+| --- | --- |
+| Doctor | Registering, editing and archiving pets, their health details, and appointments with the services performed |
+| Groomer | Viewing pets, and appointments with the services performed |
+| Receptionist | Registering, editing and archiving pets, appointments, contacts, sales orders, invoices and payments |
+| Manager | Everything a receptionist has, deleting pets, reading medical notes, and the configuration of species, breeds and vaccination types, appointment types, sales and invoicing |
+
+**Do this first.** By default, Odoo makes every new user an administrator of Sales and Invoicing, and a role does not take that away. A doctor created this way could issue invoices.
+
+1. Go to **Settings > General Settings > Permissions**, untick **Default Access Rights** and save. New users now start with basic access only.
+2. Go to **Settings > Users & Companies > Users** and create the user.
+3. On the **Access Rights** tab, choose the user's roles under **Pet Care Management** and save. Odoo fills in the access that each role needs.
+4. Give the user a password: in the list of users, select them and use **Actions > Change Password**. Odoo's invitation email only arrives once the mail server of step 13 is set up.
+
+For users created before you unticked it, check that **Sales** and **Invoicing** are empty for doctors and groomers.
+
+The administrator gets the Manager role when the module is installed.
+
+Only managers can delete a pet. Internal users without a role can only view pets, like groomers, but see no health details.
+
+Only doctors can change health details. Who can read them depends on the role:
+
+| Health detail | Doctor | Manager | Receptionist | Groomer |
+| --- | --- | --- | --- | --- |
+| Allergies and handling notes | Yes | Yes | Yes | Yes |
+| Microchip number and vaccinations | Yes | Yes | Yes | No |
+| Medical notes | Yes | Yes | No | No |
+
+A manager who also treats pets, including the administrator, needs the Doctor role as well.
+
+Doctors and groomers see and edit only their own appointments, also in the Calendar app. Receptionists and managers see and edit everyone's.
+
+Only the administrator can change staff working schedules, because Odoo keeps those to users with **Administration: Settings**.
+
+## 11. Set up working schedules and appointments
+
+An appointment is only accepted when the doctor or groomer is working and free. Do these steps in order.
+
+1. As the administrator, go to **Appointments > Configuration > Working Schedules** and create one schedule with the opening hours and one for each doctor or groomer with different hours. Check the **Timezone** of each one: a wrong one shifts every appointment.
+2. As a manager, go to **Appointments > Configuration > Resources** and create one for each doctor and groomer. Set **Type** to **Human**, choose their **User**, which decides whose appointments they see, and their **Working Time**.
+3. Go to **Appointments > Combinations** and create one for each doctor and groomer, with their resource in it. Add a second resource only if something else, such as a room, must be free at the same time. Keep to one combination per person: the reporting groups appointments by combination.
+4. Go to **Appointments > Types** and create one for each kind of visit, such as "Check-up". Set its **Duration**, choose the opening hours as its **Availability Calendar**, and add the combinations of everyone who does it.
+
+Appointments made by staff are confirmed straight away. The **Modifications Deadline** of a type only limits owners: staff can always reschedule or cancel.
+
+Owners get an email reminder one day before the appointment. New types have it under **Default reminders** as **Email - 1 Days**. Add it yourself to types that existed before, and change or remove it there. The doctor or groomer gets the same email. Nothing is sent to owners without an email address, or for appointments booked less than a day ahead. The emails need the outgoing mail server from step 13.
+
+## 12. Add species, breeds and vaccination types
+
+Every pet needs a species and a breed, and only managers can add them. The module comes with birds, cats and dogs, but breeds only for dogs.
+
+1. As a manager, go to **Pets > Configuration > Species** and add any other species you handle.
+2. Go to **Pets > Configuration > Breeds** and add the breeds that are missing. Add one such as "Mixed" or "Unknown" for each species, so that receptionists can register pets whose breed is not known.
+
+Every vaccination needs a type. Only managers can add them, and the module comes with none.
+
+As a manager, go to **Pets > Configuration > Vaccination Types** and add the ones you give, such as "Rabies".
+
+The next due date is suggested as one year after the vaccination. Doctors change it on the vaccination when a vaccine lasts longer or shorter.
+
+## 13. Set up email and vaccination reminders
+
+Pet owners get one email before each vaccination is due. Nothing is sent for archived pets, for owners without a valid email address, or when a newer vaccination of the same type is recorded. The vaccination on the pet shows when its reminder was sent. Changing the due date after that does not send another one.
+
+Only the administrator can do these steps.
+
+1. Go to **Settings > General Settings**, tick **Use Custom Email Servers** under **Emails** and save. Open **Outgoing Email Servers** there, add your server and use **Test Connection**. Do this before the first reminders are due: emails that failed are not sent again by themselves. Retry them from **Settings > Technical > Email > Emails**, in developer mode.
+2. In **Settings**, open the **Pets** section and set how many days before the due date the email is sent. The default is 14. Save.
+
+The reminders are prepared once a day, at 07:00 UTC. To change the time or stop them, turn on [developer mode](https://www.odoo.com/documentation/18.0/applications/general/developer_mode.html) and open **Pets: Send Vaccination Reminders** in **Settings > Technical > Automation > Scheduled Actions**. To change the text, open **Pets: Vaccination Reminder** in **Settings > Technical > Email > Email Templates**.
+
+## 14. Set up visit outcomes and printed appointments
+
+Once an appointment has started, **Done** and **No-show** appear on it. Doctors and groomers use them on their own appointments, receptionists and managers on everyone's. Correct or clear a wrong one in the **Visit Outcome** field. An appointment with an outcome cannot be moved to the future or canceled until the outcome is cleared. The filter **Outcome Not Recorded** in **Appointments** finds those that were forgotten.
+
+**Appointments > Reporting** shows the results as a graph, pivot or list. Doctors and groomers see only their own appointments there.
+
+Receptionists and managers print a pet's appointments for its owner from the pet: **Print > Appointments**. Canceled and archived appointments are left out, there and in the reporting. Do these steps before printing the first one:
+
+1. As the administrator, go to **Settings > General Settings > Companies**, choose **Configure Document Layout** and set your logo, address and contact details. They are printed on every page.
+2. Every user who prints sets their own **Timezone** under **My Profile > Preferences**. The times are printed in it.
+
+## 15. Set up electronic invoicing and Sistema Tessera Sanitaria
+
+This needs the module `pet_care_l10n_it` and the taxes from step 8.
 
 **Ask your accountant to confirm this rule before you send the first invoice.** The module follows it as we understand it from the sources below:
 
@@ -223,7 +245,7 @@ An order with both kinds of service for a private owner gives two invoices, also
 
 As the administrator:
 
-1. Go to **Settings > Users & Companies > Companies** and open your company. Fill in its address, **Tax ID**, **Codice Fiscale** and **Tax System**.
+1. Check that your company has its address, **Tax ID**, **Codice Fiscale** and **Tax System** from step 5.
 2. Go to **Invoicing > Configuration > Settings**, section **Italian Electronic Invoicing**. Leave the mode on **Demo** first, tick **Allow Odoo to process invoices** and save. Sending is then only simulated.
 3. Confirm a grooming invoice, use **Send** and check that **Send to Tax Agency** is offered. It is not offered on a veterinary invoice to a private owner: **Send** then only gives the invoice to the owner.
 4. When all is well, choose **Official**, tick **Allow Odoo to process invoices** again and save. **This cannot be undone.** Odoo sends the invoices through its own server, so also ask your accountant whether you must register Odoo's recipient code with the Agenzia delle Entrate to receive vendor bills.
@@ -250,6 +272,38 @@ Before you hand it over:
 
 If a wrong invoice was already reported, tell the accountant before you credit it.
 
+## 16. Make the first paid invoice
+
+This checks that everything works together. Use a test database: a confirmed invoice stays in the books.
+
+1. As a receptionist, go to **Sales > Orders > Customers** and create an owner as an **Individual**, with an address.
+2. Go to **Pets > Pets** and create a pet with that owner, a species and a breed.
+3. Go to **Appointments > Appointments** and create one for the pet, with a doctor, that starts a few minutes from now. It must be within the working hours. Save: it is **Confirmed**.
+4. As that doctor, open the appointment and add **Examination** and **Bath and Brush** under **Services Performed**. Once it has started, use **Done**.
+5. As the receptionist, open the appointment and use **Create Sales Order**, then **Confirm** on the order.
+6. Use **Create Invoice**, keep **Regular invoice** and create it. In Italy you get two invoices, one for each service.
+7. Open each invoice, use **Confirm**, then **Pay**. Choose the journal and use **Create Payment**. The invoice shows **Paid**.
+
+With the sample prices the invoices are €40 and €30. The [configuration and user guide](user-guide.md#part-3-test-everything) has more tests, for each role.
+
+### How billing works
+
+Doctors and groomers record the **Services Performed** on their appointments, without prices. A receptionist or manager then uses **Create Sales Order** on the appointment. To bill several appointments together, select them in the list of **Appointments**, where the filter **To Bill** finds those still without an order: each owner gets one order. Once an order exists, **Open Sales Order** takes its place, and services are changed on the order. If the order is canceled, its appointments can be billed again. If it was already invoiced, cancel its invoice first, or credit it and use **Set to Quotation** on the order.
+
+## 17. Ask your accountant before going live
+
+For Italy. The module follows the rules as we understand them, and is not tax advice. Have an accountant confirm each point before the first real invoice:
+
+1. **SdI**: do veterinary invoices to private owners stay out of SdI, and do invoices to companies go through it? See [step 15](#15-set-up-electronic-invoicing-and-sistema-tessera-sanitaria).
+2. **Grooming**: do invoices for grooming and other services to private owners go through SdI, and is their VAT 22%?
+3. **Veterinary VAT**: is it 22% on every veterinary service you offer?
+4. **ENPAV**: which rate applies now, and when does it change?
+5. **Till receipts**: is it enough to invoice every sale, or do you also need a till that sends receipts (*scontrino*, *documento commerciale*) to the Agenzia delle Entrate? The module makes invoices only, no till receipts.
+6. **Tax regime**: does the business charge VAT? The module is not made for the **forfettario** regime.
+7. **Stamp duty**: does any of your invoices need it (*marca da bollo*)? The module adds none by itself.
+8. **SdI registration**: must you register Odoo's recipient code with the Agenzia delle Entrate to receive vendor bills?
+9. **Sistema Tessera Sanitaria**: who reports, by which date, and how are credit notes, partial payments and payments in cash reported?
+
 ## Changing the default ENPAV rate
 
 For developers. The rate that new databases start with is in `pet_care_l10n_it/models/account_chart_template.py`, in `_get_it_pet_care_account_tax`:
@@ -259,7 +313,21 @@ For developers. The rate that new databases start with is in `pet_care_l10n_it/m
     **enpav_rate_values(3.0),
 ```
 
-Change it there when the law changes, together with the amounts in `pet_care_l10n_it/tests/test_taxes.py` and in step 12. Companies that already have the tax keep their rate, also when the module is updated: change it in their settings.
+Change it there when the law changes, together with the amounts in `pet_care_l10n_it/tests/test_taxes.py` and in step 8. Companies that already have the tax keep their rate, also when the module is updated: change it in their settings.
+
+## Translating
+
+For developers. The Italian of each module is in two files:
+
+- `i18n/it.po` has the texts of the module itself. After changing a text, export the template again and add the translation:
+
+  ```sh
+  odoo-bin -c /path/to/odoo.conf -d pet_care --modules=pet_care_management --i18n-export=/path/to/Pet-Care-Management/pet_care_management/i18n/pet_care_management.pot
+  ```
+
+- `i18n_extra/it.po` has the records of other modules that we rename, such as the menu **Appointments**, and is kept by hand. Odoo does not export those, and without them the Italian of the other module shows instead of ours.
+
+The tests fail when a text has no Italian translation, or when another module's translation replaces it.
 
 ## Running the tests
 

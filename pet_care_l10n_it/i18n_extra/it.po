@@ -1,0 +1,29 @@
+# Italian for records of other modules that we rename.
+# Kept by hand: Odoo does not export these with our module. Without them, the
+# translation of the other module shows instead of ours.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 13:13+0000\n"
+"PO-Revision-Date: 2026-12-25 13:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pet_care_l10n_it
+#: model:ir.module.module,summary:base.module_pet_care_l10n_it
+msgid ""
+"Italian VAT, ENPAV and separate veterinary invoices for a pet care business"
+msgstr ""
+"IVA italiana, ENPAV e fatture veterinarie separate per un'attività di cura "
+"degli animali"
+
+#. module: pet_care_l10n_it
+#: model:ir.module.module,shortdesc:base.module_pet_care_l10n_it
+msgid "Pet Care Management - Italy"
+msgstr "Gestione animali domestici - Italia"

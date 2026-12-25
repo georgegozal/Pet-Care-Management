@@ -1,4 +1,46 @@
 from odoo.tests import TransactionCase, new_test_user
+from odoo.tools.misc import file_open
+from odoo.tools.translate import (
+    TranslationFileReader,
+    TranslationModuleReader,
+    get_po_paths,
+)
+
+# The same in Italian.
+SAME_IN_ITALIAN = {"ENPAV", "ID"}
+
+
+def activate_italian(env):
+    """Add Italian the way the setup guide says, unless it was there already."""
+    if "it_IT" in dict(env["res.lang"].get_installed()):
+        return
+    env["base.language.install"].create(
+        {"lang_ids": [(6, 0, env.ref("base.lang_it").ids)]}
+    ).lang_install()
+
+
+def untranslated(env, module):
+    """The texts of the module that a user does not see in our Italian.
+
+    Either they have no translation, or the one of another module replaces it.
+    What our files leave empty, such as "Sales Order", is up to Odoo.
+    """
+    ours = {}
+    for path in get_po_paths(module, "it_IT"):
+        with file_open(path, "rb") as po:
+            for row in TranslationFileReader(po):
+                ours[row["src"]] = row["value"]
+
+    def is_ours(source, value):
+        return value and (not ours.get(source) or value == ours[source])
+
+    return {
+        (source, value)
+        for _module, _type, _name, _id, source, value, _comments in (
+            TranslationModuleReader(env.cr, modules=[module], lang="it_IT")
+        )
+        if source not in SAME_IN_ITALIAN and not is_ours(source, value)
+    }
 
 
 class PetCareCase(TransactionCase):

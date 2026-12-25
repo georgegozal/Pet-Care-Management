@@ -51,6 +51,7 @@ The module must already be installed. That is a technical task, in steps 1 to 4 
 3. Set the **Country**, address, **Tax ID** and **Email**. Reminders are sent from this address.
 4. In Italy, fill in the **Codice Fiscale** and **Tax System** too.
 5. Save.
+6. To use the app in Italian, go to **Settings > General Settings > Languages**, choose **Add Languages** and add **Italian / Italiano**. Each user then chooses their **Language** under **My Profile > Preferences**.
 
 ## 2. Accounting data
 
@@ -202,7 +203,7 @@ The receptionist chooses one of these for each payment. That is how you see late
 
 Italy only. Leave **Fattura Elettronica mode** on **Demo** in **Invoicing > Configuration > Settings** until the accountant has confirmed the rules. In that mode nothing is really sent. **Official cannot be undone.**
 
-To simulate sending, tick **Allow Odoo to process invoices** there and save. The steps for going live are in [step 13 of the setup guide](setup-guide.md#13-set-up-electronic-invoicing-and-sistema-tessera-sanitaria).
+To simulate sending, tick **Allow Odoo to process invoices** there and save. The steps for going live are in [step 15 of the setup guide](setup-guide.md#15-set-up-electronic-invoicing-and-sistema-tessera-sanitaria).
 
 ---
 
@@ -214,7 +215,7 @@ Receptionist or manager.
 
 1. Go to **Sales > Orders > Customers** and create a contact. You can also do it while registering the pet: type the name in **Owner** and choose **Create and edit**.
 2. At the top, choose **Individual** for a private person, or **Company** for a business such as a kennel. In Italy this decides how they are invoiced.
-3. Fill in the name, address, phone and **Email**. Without an email address they get no reminders.
+3. Fill in the name, address, phone and **Email**. Without an email address they get no reminders. With more than one language, check their **Language**: emails and printed appointments use it.
 4. In Italy, fill in the **Codice Fiscale** of a private person, or the **Tax ID** of a company.
 5. Save.
 
@@ -341,7 +342,7 @@ Italy only. Veterinary invoices to private owners are reported by hand, by **16 
 3. Select all, then **Actions > Export**, and choose the template **Sistema Tessera Sanitaria**.
 4. Give the file to the accountant.
 
-Which invoices to include, and what to check first, is in [step 13 of the setup guide](setup-guide.md#report-to-sistema-tessera-sanitaria).
+Which invoices to include, and what to check first, is in [step 15 of the setup guide](setup-guide.md#report-to-sistema-tessera-sanitaria).
 
 ## When a tax rate changes
 
@@ -448,9 +449,4 @@ Go to **Invoicing > Customers > Invoices** and create an invoice for the private
 
 # Ask the accountant
 
-For Italy, have the accountant confirm these before the first real invoice:
-
-- that veterinary invoices to private owners stay out of SdI
-- the VAT on grooming, and that its invoices go through SdI
-- the ENPAV rate and the VAT on veterinary services
-- that the clinic charges VAT. The module is not made for the **forfettario** tax regime.
+For Italy, go through the [questions for the accountant](setup-guide.md#17-ask-your-accountant-before-going-live) before the first real invoice.

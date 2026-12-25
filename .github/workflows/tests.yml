@@ -12,8 +12,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The first must also work without the second.
-        module: [pet_care_management, pet_care_l10n_it]
+        include:
+          # The first must also work without the second.
+          - module: pet_care_management
+            tags: /pet_care_management
+          - module: pet_care_l10n_it
+            tags: /pet_care_management,/pet_care_l10n_it
+          # Italian is there before our modules, instead of added afterwards.
+          - module: pet_care_l10n_it
+            tags: /pet_care_management:TestItalian,/pet_care_l10n_it:TestItalian
+            options: --load-language=it_IT
     services:
       postgres:
         image: postgres:16-alpine
@@ -49,7 +57,7 @@ jobs:
             -e HOST=localhost -e USER=odoo -e PASSWORD=odoo odoo-test \
             odoo -d test --without-demo=all \
             --addons-path=/repo,/repo/oca/partner-contact,/repo/oca/calendar,/repo/oca/sale-workflow,/repo/oca/web \
-            -i ${{ matrix.module }} --test-tags /pet_care_management,/pet_care_l10n_it \
+            -i ${{ matrix.module }} --test-tags ${{ matrix.tags }} ${{ matrix.options }} \
             --stop-after-init 2>&1 | tee odoo.log
       - name: Check that our code logs no warnings
         run: |
