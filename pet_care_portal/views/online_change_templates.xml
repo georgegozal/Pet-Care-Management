@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Until when it can be changed. Nothing for visits, or for staff. -->
+    <template id="appointment_changes" name="Move or Cancel an Appointment">
+        <t t-if="is_owner and appointment._is_still_to_come()">
+            <t t-set="refusal" t-value="appointment._get_online_change_refusal()" />
+            <p t-if="refusal" class="alert alert-info" t-out="refusal" />
+            <t t-else="">
+                <t t-set="tz" t-value="appointment.type_id.resource_calendar_id.tz" />
+                <p>
+                    You can move or cancel this appointment until
+                    <span
+                        t-out="appointment._get_online_deadline()"
+                        t-options="{'widget': 'datetime', 'tz_name': tz, 'hide_seconds': True}"
+                    />
+                    <span class="text-muted">(<t t-out="tz" />)</span>
+                </p>
+                <p>
+                    <a
+                        t-attf-href="/my/bookings/#{appointment.id}/move"
+                        class="btn btn-primary"
+                    >Move Appointment</a>
+                    <a
+                        t-attf-href="/my/bookings/#{appointment.id}/cancel"
+                        class="btn btn-secondary"
+                    >Cancel Appointment</a>
+                </p>
+            </t>
+        </t>
+    </template>
+
+    <template id="appointment_to_change" name="Appointment to Move or Cancel">
+        <dl class="row">
+            <dt class="col-sm-4">Pet</dt>
+            <dd class="col-sm-8" t-out="appointment.pet_id.name" />
+            <dt class="col-sm-4">Appointment Type</dt>
+            <dd class="col-sm-8" t-out="appointment.type_id.name" />
+            <dt class="col-sm-4">Date and Time</dt>
+            <dd class="col-sm-8">
+                <t t-call="pet_care_portal.appointment_time" />
+            </dd>
+            <t t-set="staff_names" t-value="appointment._get_staff_names()" />
+            <t t-if="staff_names">
+                <dt class="col-sm-4">Doctor or Groomer</dt>
+                <dd class="col-sm-8" t-out="staff_names" />
+            </t>
+        </dl>
+    </template>
+
+    <template id="portal_move_appointment" name="Move an Appointment">
+        <t t-call="portal.portal_layout">
+            <h3>Move Appointment</h3>
+            <p t-if="error" class="alert alert-danger" role="alert" t-out="error" />
+            <t t-call="pet_care_portal.appointment_to_change" />
+            <h4 class="mt-4">New Date and Time</h4>
+            <p t-if="not days" class="alert alert-info">
+                There are no free times. Please call us to move this appointment.
+            </p>
+            <t t-else="">
+                <p t-if="appointment.combination_auto_assign">
+                    If they are not free at the new time, someone else will take the appointment.
+                </p>
+                <t t-call="pet_care_portal.online_week_links" />
+                <form t-attf-action="/my/bookings/#{appointment.id}/move" method="post">
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        t-att-value="request.csrf_token()"
+                    />
+                    <t t-call="pet_care_portal.online_free_times" />
+                    <button type="submit" class="btn btn-primary">Move Appointment</button>
+                </form>
+            </t>
+        </t>
+    </template>
+
+    <!-- A form, so that opening a link alone cancels nothing -->
+    <template id="portal_cancel_appointment" name="Cancel an Appointment">
+        <t t-call="portal.portal_layout">
+            <h3>Cancel Appointment</h3>
+            <t t-call="pet_care_portal.appointment_to_change" />
+            <p>Do you want to cancel this appointment?</p>
+            <form t-attf-action="/my/bookings/#{appointment.id}/cancel" method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
+                <button type="submit" class="btn btn-danger">Cancel Appointment</button>
+                <a
+                    t-attf-href="/my/bookings/#{appointment.id}"
+                    class="btn btn-secondary"
+                >Keep Appointment</a>
+            </form>
+        </t>
+    </template>
+</odoo>

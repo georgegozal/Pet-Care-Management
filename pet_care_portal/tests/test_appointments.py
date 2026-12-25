@@ -203,6 +203,8 @@ class TestAppointments(PortalAppointmentCase):
             "/my/bookings",
             self._url(self.past),
             self._url(self.coming),
+            f"{self._url(self.coming)}/move",
+            f"{self._url(self.coming)}/cancel",
             f"/my/pets/{self.pet.id}",
         ):
             with self.subTest(url=url):

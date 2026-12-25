@@ -94,60 +94,13 @@
             There are no free times. Choose someone else, or call us.
         </p>
         <t t-else="">
-            <p class="text-muted">Time zone: <t t-out="tz" /></p>
-            <div class="d-flex justify-content-between mb-3">
-                <a
-                    t-if="previous_week"
-                    rel="prev"
-                    class="btn btn-secondary"
-                    t-att-href="get_url(week=previous_week)"
-                >Earlier</a>
-                <a
-                    t-if="next_week"
-                    rel="next"
-                    class="btn btn-secondary ms-auto"
-                    t-att-href="get_url(week=next_week)"
-                >Later</a>
-            </div>
+            <t t-call="pet_care_portal.online_week_links" />
             <form action="/my/bookings/new" method="post">
                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
                 <input type="hidden" name="pet_id" t-att-value="pet.id" />
                 <input type="hidden" name="type_id" t-att-value="type.id" />
                 <input type="hidden" name="combination_id" t-att-value="person.id or ''" />
-                <!-- To come back to when the time is refused -->
-                <input type="hidden" name="week" t-att-value="week" />
-                <fieldset t-foreach="days" t-as="starts" class="mb-3">
-                    <legend class="h6">
-                        <span
-                            t-out="starts[0]"
-                            t-options="{'widget': 'datetime', 'format': 'EEEE', 'tz_name': tz}"
-                        />
-                        <span
-                            t-out="starts[0]"
-                            t-options="{'widget': 'datetime', 'date_only': True, 'tz_name': tz}"
-                        />
-                    </legend>
-                    <div class="d-flex flex-wrap gap-2">
-                        <t t-foreach="starts" t-as="start">
-                            <div>
-                                <input
-                                    type="radio"
-                                    name="start"
-                                    class="btn-check"
-                                    required="required"
-                                    t-att-value="start"
-                                    t-attf-id="start_#{start.timestamp()}"
-                                />
-                                <label
-                                    class="btn btn-outline-primary"
-                                    t-attf-for="start_#{start.timestamp()}"
-                                    t-out="start"
-                                    t-options="{'widget': 'datetime', 'time_only': True, 'hide_seconds': True, 'tz_name': tz}"
-                                />
-                            </div>
-                        </t>
-                    </div>
-                </fieldset>
+                <t t-call="pet_care_portal.online_free_times" />
                 <div class="mb-3">
                     <label for="note" class="form-label">Note (optional)</label>
                     <textarea
@@ -166,5 +119,60 @@
                 <button type="submit" class="btn btn-primary">Make Appointment</button>
             </form>
         </t>
+    </template>
+
+    <template id="online_week_links" name="Time Zone and Other Weeks">
+        <p class="text-muted">Time zone: <t t-out="tz" /></p>
+        <div class="d-flex justify-content-between mb-3">
+            <a
+                t-if="previous_week"
+                rel="prev"
+                class="btn btn-secondary"
+                t-att-href="get_url(week=previous_week)"
+            >Earlier</a>
+            <a
+                t-if="next_week"
+                rel="next"
+                class="btn btn-secondary ms-auto"
+                t-att-href="get_url(week=next_week)"
+            >Later</a>
+        </div>
+    </template>
+
+    <template id="online_free_times" name="Free Times of a Week">
+        <!-- To come back to when the time is refused -->
+        <input type="hidden" name="week" t-att-value="week" />
+        <fieldset t-foreach="days" t-as="starts" class="mb-3">
+            <legend class="h6">
+                <span
+                    t-out="starts[0]"
+                    t-options="{'widget': 'datetime', 'format': 'EEEE', 'tz_name': tz}"
+                />
+                <span
+                    t-out="starts[0]"
+                    t-options="{'widget': 'datetime', 'date_only': True, 'tz_name': tz}"
+                />
+            </legend>
+            <div class="d-flex flex-wrap gap-2">
+                <t t-foreach="starts" t-as="start">
+                    <div>
+                        <input
+                            type="radio"
+                            name="start"
+                            class="btn-check"
+                            required="required"
+                            t-att-value="start"
+                            t-attf-id="start_#{start.timestamp()}"
+                        />
+                        <label
+                            class="btn btn-outline-primary"
+                            t-attf-for="start_#{start.timestamp()}"
+                            t-out="start"
+                            t-options="{'widget': 'datetime', 'time_only': True, 'hide_seconds': True, 'tz_name': tz}"
+                        />
+                    </div>
+                </t>
+            </div>
+        </fieldset>
     </template>
 </odoo>

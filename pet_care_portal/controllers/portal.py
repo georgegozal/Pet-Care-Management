@@ -115,7 +115,11 @@ class CustomerPortal(portal.CustomerPortal):
             {
                 "page_name": "appointment",
                 "appointment": appointment,
+                # Staff do it in the app.
+                "is_owner": request.env.user._is_portal(),
                 "just_confirmed": kwargs.get("confirmed"),
+                "just_moved": kwargs.get("moved"),
+                "just_canceled": kwargs.get("canceled"),
             }
         )
         return request.render("pet_care_portal.portal_my_appointment", values)
@@ -155,6 +159,12 @@ class CustomerPortal(portal.CustomerPortal):
             return self._show_online_choices(choices, error=error.args[0])
         return request.redirect(f"/my/bookings/{appointment.id}?confirmed=1")
 
+    def _parse_start(self, choices):
+        try:
+            return fields.Datetime.to_datetime(choices.get("start"))
+        except ValueError:
+            return None
+
     def _make_online_appointment(self, choices):
         """The form as the browser sent it: the model checks what is in it."""
 
@@ -162,15 +172,11 @@ class CustomerPortal(portal.CustomerPortal):
             value = choices.get(name) or ""
             return int(value) if value.isdecimal() else 0
 
-        try:
-            start = fields.Datetime.to_datetime(choices.get("start"))
-        except ValueError:
-            start = None
         return request.env["resource.booking"]._make_online_appointment(
             to_id("pet_id"),
             to_id("type_id"),
             to_id("combination_id") if choices.get("combination_id") else None,
-            start,
+            self._parse_start(choices),
             (choices.get("note") or "").strip()[:NOTE_LENGTH],
         )
 
@@ -220,19 +226,23 @@ class CustomerPortal(portal.CustomerPortal):
                     "person": person,
                     "get_url": lambda **changes: "/my/bookings/new?"
                     + url_encode({**keep, **changes}),
-                    **self._get_week(type_, person, choices.get("week")),
+                    **self._get_week(
+                        type_._get_online_times(person),
+                        type_.resource_calendar_id.tz,
+                        choices.get("week"),
+                    ),
                 }
             )
         return request.render("pet_care_portal.portal_make_appointment", values)
 
-    def _get_week(self, type_, person, week):
+    def _get_week(self, times, tz_name, week):
         """One week of free times by day, and the weeks before and after it.
 
         Weeks without free times are left out.
         """
-        tz = pytz.timezone(type_.resource_calendar_id.tz)
+        tz = pytz.timezone(tz_name)
         weeks = {}
-        for start in type_._get_online_times(person):
+        for start in times:
             day = pytz.utc.localize(start).astimezone(tz).date()
             monday = str(fields.Date.start_of(day, "week"))
             weeks.setdefault(monday, {}).setdefault(day, []).append(start)
@@ -246,8 +256,70 @@ class CustomerPortal(portal.CustomerPortal):
             "next_week": mondays[place + 1] if place + 1 < len(mondays) else None,
         }
 
-    # Owners cannot change appointments online. The OCA module lets anyone with
-    # the link do so, also after the deadline or the visit.
+    def _get_appointment_to_change(self, booking_id):
+        """The appointment in sudo, if the logged-in owner can still change it.
+
+        Otherwise its own page says why not.
+        """
+        if not request.env.user._is_portal():
+            return None
+        try:
+            appointment = self._document_check_access("resource.booking", booking_id)
+        except (AccessError, MissingError):
+            return None
+        return None if appointment._get_online_change_refusal() else appointment
+
+    @route(
+        "/my/bookings/<int:booking_id>/move", type="http", auth="user", website=True
+    )
+    def portal_move_appointment(self, booking_id, **choices):
+        page = f"/my/bookings/{booking_id}"
+        appointment = self._get_appointment_to_change(booking_id)
+        if not appointment:
+            return request.redirect(page)
+        error = None
+        if request.httprequest.method == "POST":
+            try:
+                # What fails half-way leaves the appointment as it was. As the owner,
+                # so that the model checks again whose it is.
+                with request.env.cr.savepoint():
+                    appointment.with_env(request.env)._move_online(
+                        self._parse_start(choices)
+                    )
+                return request.redirect(f"{page}?moved=1")
+            except UserError as refused:
+                error = refused.args[0]
+        values = self._prepare_portal_layout_values()
+        values.update(
+            {
+                "page_name": "move_appointment",
+                "appointment": appointment,
+                "error": error,
+                "get_url": lambda **changes: f"{page}/move?" + url_encode(changes),
+                **self._get_week(
+                    appointment._get_online_move_times(),
+                    appointment.type_id.resource_calendar_id.tz,
+                    choices.get("week"),
+                ),
+            }
+        )
+        return request.render("pet_care_portal.portal_move_appointment", values)
+
+    # The OCA module lets anyone with the link change an appointment by only opening
+    # an address, also after the deadline or the visit. Ours need a login and a form.
+
+    @route(auth="user")
+    def portal_booking_cancel(self, booking_id, **kwargs):
+        page = f"/my/bookings/{booking_id}"
+        appointment = self._get_appointment_to_change(booking_id)
+        if not appointment:
+            return request.redirect(page)
+        if request.httprequest.method == "POST":
+            appointment.with_env(request.env)._cancel_online()
+            return request.redirect(f"{page}?canceled=1")
+        values = self._prepare_portal_layout_values()
+        values.update({"page_name": "cancel_appointment", "appointment": appointment})
+        return request.render("pet_care_portal.portal_cancel_appointment", values)
 
     @route()
     def portal_booking_schedule(self, booking_id, **kwargs):
@@ -255,8 +327,4 @@ class CustomerPortal(portal.CustomerPortal):
 
     @route()
     def portal_booking_confirm(self, booking_id, **kwargs):
-        return request.redirect(f"/my/bookings/{booking_id}")
-
-    @route()
-    def portal_booking_cancel(self, booking_id, **kwargs):
         return request.redirect(f"/my/bookings/{booking_id}")

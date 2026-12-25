@@ -85,6 +85,24 @@ class TestItalian(PortalAppointmentCase):
                 self.assertIn(detail, text)
         self.assertNotIn("prenotazion", text.lower())
 
+    def test_owner_moves_and_cancels_in_italian(self):
+        url = self._url(self.coming)
+        for page, detail in (
+            (
+                url,
+                "Puoi spostare o annullare questo appuntamento fino al "
+                "09/01/2030 14:00 (Europe/Rome)",
+            ),
+            (f"{url}/move", "Nuova data e ora"),
+            (f"{url}/cancel", "Vuoi annullare questo appuntamento?"),
+        ):
+            with self.subTest(page=page):
+                text = self._text(page, self.owner_user)
+                self.assertIn(detail, text)
+                self.assertNotIn("prenotazion", text.lower())
+        with freeze_time("2030-01-09 13:00:01"):
+            self.assertIn("Chiamaci.", self._text(url, self.owner_user))
+
     def test_link_without_access_is_in_italian(self):
         self.other_user.lang = "it_IT"
         text = self._text(self.coming.get_portal_url(), self.other_user)

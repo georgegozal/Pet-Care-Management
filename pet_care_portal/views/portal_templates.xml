@@ -52,6 +52,20 @@
                 <li class="breadcrumb-item"><a href="/my/bookings">Appointments</a></li>
                 <li class="breadcrumb-item active" t-out="appointment.type_id.name" />
             </t>
+            <t t-if="page_name in ('move_appointment', 'cancel_appointment')">
+                <li class="breadcrumb-item"><a href="/my/bookings">Appointments</a></li>
+                <li class="breadcrumb-item">
+                    <a
+                        t-attf-href="/my/bookings/#{appointment.id}"
+                        t-out="appointment.type_id.name"
+                    />
+                </li>
+                <li
+                    t-if="page_name == 'move_appointment'"
+                    class="breadcrumb-item active"
+                >Move Appointment</li>
+                <li t-else="" class="breadcrumb-item active">Cancel Appointment</li>
+            </t>
         </xpath>
     </template>
 
@@ -265,6 +279,16 @@
                 class="alert alert-success"
                 role="status"
             >Your appointment is confirmed.</p>
+            <p
+                t-if="just_moved and appointment.state == 'confirmed' and not appointment.has_started"
+                class="alert alert-success"
+                role="status"
+            >Your appointment was moved.</p>
+            <p
+                t-if="just_canceled and canceled"
+                class="alert alert-success"
+                role="status"
+            >Your appointment is canceled.</p>
             <dl class="row">
                 <dt class="col-sm-4">Pet</dt>
                 <dd class="col-sm-8" t-out="pet.name" />
@@ -311,6 +335,7 @@
                     </dd>
                 </t>
             </dl>
+            <t t-call="pet_care_portal.appointment_changes" />
             <t t-if="appointment.has_started">
                 <h4 class="mt-4">Services Performed</h4>
                 <p t-if="not appointment.service_ids" class="text-muted">

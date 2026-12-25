@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from psycopg2.extensions import AsIs
 
 from odoo import Command, _, api, fields, models
@@ -85,14 +87,9 @@ class ResourceBooking(models.Model):
         _refuse_at_the_same_moment(self.env.user.commercial_partner_id)
         if refusal := type_._get_online_refusal():
             raise UserError(refusal)
-        free = type_._get_online_times(person).get(start)
-        if not free:
-            raise UserError(
-                _("This time is not free any more. Please choose another one.")
-            )
-        # In the order that the manager chose for this type.
-        in_order = type_.with_context(using_portal=True)._get_combinations_priorized()
-        combination = next(one for one in in_order if one in free)
+        combination = type_._choose_online_combination(
+            type_._get_online_times(person).get(start)
+        )
         # Sudo: owners only have read access. They do not follow it either, like
         # those that staff make.
         appointment = (
@@ -115,6 +112,76 @@ class ResourceBooking(models.Model):
             )
         )
         return appointment.with_env(self.env)
+
+    def _get_online_deadline(self):
+        """Until when its owner can move or cancel it, in UTC."""
+        self.ensure_one()
+        return self.start - timedelta(hours=self.type_id.modifications_deadline)
+
+    def _is_still_to_come(self):
+        self.ensure_one()
+        return bool(
+            self.active and self.start and not self.has_started and not self.outcome
+        )
+
+    def _get_online_change_refusal(self):
+        """Why its owner cannot move or cancel it any more, if so."""
+        self.ensure_one()
+        if not self._is_still_to_come():
+            return _("This appointment cannot be moved or canceled any more.")
+        if fields.Datetime.now() > self._get_online_deadline():
+            return _(
+                "It is too late to move or cancel this appointment online. "
+                "Please call us."
+            )
+        return None
+
+    def _check_online_change(self):
+        """Refuse a change by whoever is logged in, unless it is theirs to make.
+
+        Returns the appointment in sudo: owners only have read access.
+        """
+        if not self.env.user._is_portal() or not self.sudo(False).has_access("read"):
+            raise AccessError(_("Only the owner of the pet can do this online."))
+        appointment = self.sudo()
+        if refusal := appointment._get_online_change_refusal():
+            raise UserError(refusal)
+        return appointment.with_context(
+            tz=appointment.type_id.resource_calendar_id.tz
+        )
+
+    def _get_online_move_times(self):
+        """When its owner can move it to, in UTC, with who is free then.
+
+        It stays with the doctor or groomer that was chosen for it, if there is one.
+        """
+        self.ensure_one()
+        person = None if self.combination_auto_assign else self.combination_id
+        times = self.type_id._get_online_times(person, appointment=self)
+        times.pop(self.start, None)
+        return times
+
+    def _move_online(self, start):
+        """Move it as the logged-in owner, or explain why not.
+
+        The time comes from the browser, so it is not trusted.
+        """
+        appointment = self._check_online_change()
+        if start == appointment.start:
+            # The form was sent twice.
+            return
+        combination = appointment.type_id._choose_online_combination(
+            appointment._get_online_move_times().get(start),
+            preferred=appointment.combination_id,
+        )
+        appointment.write({"start": start, "combination_id": combination.id})
+        if appointment.state != "confirmed":
+            # Whoever chooses a time also agrees with it.
+            appointment.action_confirm()
+
+    def _cancel_online(self):
+        """Cancel it as the logged-in owner, or explain why not."""
+        self._check_online_change().action_cancel()
 
     def _replace_attendees(self, previous):
         res = super()._replace_attendees(previous)

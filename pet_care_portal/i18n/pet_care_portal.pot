@@ -57,6 +57,7 @@ msgstr ""
 #. module: pet_care_portal
 #: model:ir.model,name:pet_care_portal.model_resource_booking_type
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_to_change
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_pet_and_type
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
@@ -98,6 +99,13 @@ msgid "Calendar Event"
 msgstr ""
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_changes
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_cancel_appointment
+msgid "Cancel Appointment"
+msgstr ""
+
+#. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home
 msgid "Choose a time that suits you"
 msgstr ""
@@ -134,6 +142,7 @@ msgstr ""
 
 #. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_to_change
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
@@ -146,6 +155,12 @@ msgid "Description"
 msgstr ""
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_cancel_appointment
+msgid "Do you want to cancel this appointment?"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_to_change
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
@@ -159,7 +174,7 @@ msgid "Duration"
 msgstr ""
 
 #. module: pet_care_portal
-#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_week_links
 msgid "Earlier"
 msgstr ""
 
@@ -179,7 +194,23 @@ msgid "How many coming online appointments a pet owner can have"
 msgstr ""
 
 #. module: pet_care_portal
-#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_move_appointment
+msgid "If they are not free at the new time, someone else will take the appointment."
+msgstr ""
+
+#. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/resource_booking.py:0
+msgid "It is too late to move or cancel this appointment online. Please call us."
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_cancel_appointment
+msgid "Keep Appointment"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_week_links
 msgid "Later"
 msgstr ""
 
@@ -235,6 +266,13 @@ msgid "Microchip Number"
 msgstr ""
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_changes
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_move_appointment
+msgid "Move Appointment"
+msgstr ""
+
+#. module: pet_care_portal
 #: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__name
 msgid "Name"
 msgstr ""
@@ -242,6 +280,11 @@ msgstr ""
 #. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
 msgid "Neutered"
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_move_appointment
+msgid "New Date and Time"
 msgstr ""
 
 #. module: pet_care_portal
@@ -310,6 +353,12 @@ msgid "Only staff can use this form."
 msgstr ""
 
 #. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/resource_booking.py:0
+msgid "Only the owner of the pet can do this online."
+msgstr ""
+
+#. module: pet_care_portal
 #: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__sale_order_id
 msgid "Order Reference"
 msgstr ""
@@ -342,6 +391,7 @@ msgstr ""
 #. module: pet_care_portal
 #: model:ir.model,name:pet_care_portal.model_animal
 #: model:ir.model.fields,field_description:pet_care_portal.field_pet_vaccination__pet_id
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_to_change
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_pet_and_type
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
@@ -467,6 +517,11 @@ msgid "There are no free times. Choose someone else, or call us."
 msgstr ""
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_move_appointment
+msgid "There are no free times. Please call us to move this appointment."
+msgstr ""
+
+#. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.coming_and_past_appointments
 msgid "There are no past appointments."
 msgstr ""
@@ -493,6 +548,12 @@ msgid "There are no vaccinations on record."
 msgstr ""
 
 #. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/resource_booking.py:0
+msgid "This appointment cannot be moved or canceled any more."
+msgstr ""
+
+#. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
 msgid "This appointment does not belong to your account."
 msgstr ""
@@ -505,12 +566,12 @@ msgstr ""
 
 #. module: pet_care_portal
 #. odoo-python
-#: code:addons/pet_care_portal/models/resource_booking.py:0
+#: code:addons/pet_care_portal/models/resource_booking_type.py:0
 msgid "This time is not free any more. Please choose another one."
 msgstr ""
 
 #. module: pet_care_portal
-#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_week_links
 msgid "Time zone:"
 msgstr ""
 
@@ -586,6 +647,11 @@ msgid "Yes"
 msgstr ""
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_changes
+msgid "You can move or cancel this appointment until"
+msgstr ""
+
+#. module: pet_care_portal
 #. odoo-python
 #: code:addons/pet_care_portal/models/resource_booking_type.py:0
 msgid "You have reached the limit of coming online appointments, which is %s. Please call us to make another one."
@@ -593,7 +659,17 @@ msgstr ""
 
 #. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Your appointment is canceled."
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Your appointment is confirmed."
+msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Your appointment was moved."
 msgstr ""
 
 #. module: pet_care_portal

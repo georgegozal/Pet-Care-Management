@@ -7,7 +7,7 @@ from odoo.tests import BaseCase, get_db_name, new_test_user, tagged
 
 @tagged("post_install", "-at_install")
 class TestOnlineAppointmentRace(BaseCase):
-    """Two online appointments are made at the same moment.
+    """Two owners make or move an online appointment at the same moment.
 
     Other tests run in one transaction, in which everyone sees everything at once.
     This one needs several, so it commits, and deletes what it made afterwards.
@@ -120,26 +120,33 @@ class TestOnlineAppointmentRace(BaseCase):
             pet_id, type_id, None, self.start, ""
         )
 
-    def _assert_second_is_refused(self, first, second, message):
+    def _move(self, cr, owner, appointment_id):
+        env = api.Environment(cr, owner[0], {})
+        env["resource.booking"].browse(appointment_id)._move_online(self.start)
+
+    def _assert_second_is_refused(self, first, second, message, change=None):
+        """The second one makes an appointment too, or does this change instead."""
+        change = change or self._make
         tries = []
         with self.registry.cursor() as cr:
 
-            def make_second():
+            def do_second():
                 # From here on, this one only sees what was there already.
                 cr.execute("SELECT 1")
                 tries.append(second)
                 if len(tries) == 1:
                     with self.registry.cursor() as other_cr:
                         self._make(other_cr, *first)
-                self._make(cr, *second)
+                change(cr, *second)
 
             # The same that Odoo does with every request.
             with self.assertRaisesRegex(UserError, message):
-                retrying(make_second, api.Environment(cr, second[0][0], {}))
+                retrying(do_second, api.Environment(cr, second[0][0], {}))
             cr.rollback()
         self.assertEqual(len(tries), 2)
         with self.registry.cursor() as cr:
             made = self._appointments(api.Environment(cr, SUPERUSER_ID, {}))
+            made = made.filtered(lambda one: one.start == self.start)
             self.assertEqual((made.pet_id.id, made.type_id.id), (first[0][1], first[1]))
 
     def test_only_one_of_two_owners_gets_the_last_free_time(self):
@@ -148,6 +155,27 @@ class TestOnlineAppointmentRace(BaseCase):
         self._assert_second_is_refused(
             (first, one), (second, one), "This time is not free any more"
         )
+
+    def test_moving_to_the_last_free_time_that_someone_else_takes(self):
+        one, _two = self.type_ids
+        first, second = self.owners
+        with self.registry.cursor() as cr:
+            env = api.Environment(cr, second[0], {})
+            later = list(
+                env["resource.booking.type"].sudo().browse(one)._get_online_times()
+            )[-1]
+            moving = env["resource.booking"]._make_online_appointment(
+                second[1], one, None, later, ""
+            )
+        self._assert_second_is_refused(
+            (first, one),
+            (second, moving.id),
+            "This time is not free any more",
+            change=self._move,
+        )
+        with self.registry.cursor() as cr:
+            appointment = moving.with_env(api.Environment(cr, SUPERUSER_ID, {}))
+            self.assertEqual(appointment.start, later)
 
     def test_owner_cannot_pass_the_limit(self):
         self.addCleanup(self._set_limit, self._set_limit(1))

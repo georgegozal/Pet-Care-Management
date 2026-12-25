@@ -16,6 +16,11 @@ class ResourceBookingCombination(models.Model):
         self.ensure_one()
         return self.resource_ids.user_id.filtered("active")[:1]
 
+    def _filter_same_staff(self, person):
+        """Those with the same doctor or groomer, in whichever rooms."""
+        staff = person.resource_ids.user_id
+        return self.filtered(lambda one: one.resource_ids.user_id == staff)
+
     def _is_possible_online(self):
         """Whether someone is there to come to, and nothing that it needs is gone."""
         self.ensure_one()
