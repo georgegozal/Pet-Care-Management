@@ -170,6 +170,8 @@ A new price only applies to new orders. Existing ones keep theirs, unless someon
 
 This needs the module `pet_care_l10n_it` and the Italian accounting data from step 11.
 
+The [Italian configuration guide](italian-configuration-guide.md) has the same in short steps, with a test and solutions to common problems.
+
 The **Sales Price** of a service is what the owner pays, with VAT and ENPAV included. A veterinary service of €40 costs €40: €31.84, plus €0.95 ENPAV and €7.21 VAT. The module makes Odoo's 22%, 10%, 5% and 4% sales VAT included in the price for this. This holds for everything you sell with those taxes, so check the prices of other products too. Quotations, order screens and invoices show the full unit price and total, but the amount of each line is without taxes.
 
 Install the module before you start invoicing. If the database already has orders or invoices with Italian VAT, open orders and credit notes for old invoices would treat their old prices as VAT included.

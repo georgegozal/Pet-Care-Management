@@ -17,7 +17,7 @@ The addon is being rebuilt from its Odoo 17.0 version. It currently provides the
 git clone --recurse-submodules https://github.com/georgegozal/Pet-Care-Management.git
 ```
 
-Then follow the [setup guide](docs/setup-guide.md).
+Then follow the [setup guide](docs/setup-guide.md). For an Italian company, the [Italian configuration guide](docs/italian-configuration-guide.md) explains the taxes and invoices step by step, without technical knowledge.
 
 ## Screenshots
 
