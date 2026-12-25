@@ -2,6 +2,8 @@
 
 How to install Pet Care Management on Odoo 18.0 Community. Later features add their own manual steps here.
 
+The [configuration and user guide](user-guide.md) has the configuration in short steps, how to work with the app every day, a test and solutions to common problems. This guide has the installation and the details.
+
 ## 1. Requirements
 
 - A working Odoo 18.0 Community installation with PostgreSQL. See the [Odoo documentation](https://www.odoo.com/documentation/18.0/administration/on_premise.html).
@@ -169,8 +171,6 @@ A new price only applies to new orders. Existing ones keep theirs, unless someon
 ## 12. Set up Italian taxes
 
 This needs the module `pet_care_l10n_it` and the Italian accounting data from step 11.
-
-The [Italian configuration guide](italian-configuration-guide.md) has the same in short steps, with a test and solutions to common problems.
 
 The **Sales Price** of a service is what the owner pays, with VAT and ENPAV included. A veterinary service of €40 costs €40: €31.84, plus €0.95 ENPAV and €7.21 VAT. The module makes Odoo's 22%, 10%, 5% and 4% sales VAT included in the price for this. This holds for everything you sell with those taxes, so check the prices of other products too. Quotations, order screens and invoices show the full unit price and total, but the amount of each line is without taxes.
 
