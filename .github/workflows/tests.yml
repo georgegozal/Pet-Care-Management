@@ -46,12 +46,12 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - name: Build Odoo image with the Python requirements
-        run: docker build -t odoo-test .
+      - name: Build Odoo image with the Python requirements and Chrome
+        run: docker build --target test -t odoo-test .
       - name: Install the module on a new database and run its tests
         shell: bash
         run: |
-          docker run --rm --network host -v "$PWD:/repo:ro" \
+          docker run --rm --init --network host -v "$PWD:/repo:ro" \
             -e HOST=localhost -e USER=odoo -e PASSWORD=odoo odoo-test \
             odoo -d test --without-demo=all \
             --addons-path=/repo,/repo/oca/partner-contact,/repo/oca/calendar,/repo/oca/sale-workflow,/repo/oca/web \
@@ -60,6 +60,12 @@ jobs:
       - name: Check that our code logs no warnings
         run: |
           if grep -E ' (WARNING|ERROR|CRITICAL) .*pet_care' odoo.log; then
+            exit 1
+          fi
+      # Such as the one in a browser, when Odoo cannot start Chrome.
+      - name: Check that none of our tests were skipped
+        run: |
+          if grep -E 'pet_care.*: skipped ' odoo.log; then
             exit 1
           fi
 

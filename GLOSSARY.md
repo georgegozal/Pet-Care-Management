@@ -32,6 +32,9 @@ _Avoid_: Online booking, web booking
 A kind of appointment, which sets how long it takes, when it is possible and which doctors or groomers it can be with. It is not what gets billed: that is a service.
 _Avoid_: Booking type
 
+**Bookable Online**:
+Said of an appointment type for which owners can make online appointments. A manager decides this for each type.
+
 **Visit Outcome**:
 What happened at an appointment: done or no-show.
 _Avoid_: Appointment state

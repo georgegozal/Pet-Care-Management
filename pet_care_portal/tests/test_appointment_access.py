@@ -18,6 +18,8 @@ STAFF_FIELDS = {
     "sale_order_line_id",
     "sale_order_id",
     "sale_order_state",
+    "is_online",
+    "owner_note",
 }
 
 

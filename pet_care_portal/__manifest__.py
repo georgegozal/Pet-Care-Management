@@ -15,5 +15,13 @@
         "security/portal_access.xml",
         "data/ir_config_parameter_data.xml",
         "views/portal_templates.xml",
+        "views/online_appointment_templates.xml",
+        "views/resource_booking_type_views.xml",
+        "views/resource_booking_views.xml",
     ],
+    "assets": {
+        "web.assets_tests": [
+            "pet_care_portal/static/tests/tours/**/*",
+        ],
+    },
 }

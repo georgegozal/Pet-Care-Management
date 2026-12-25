@@ -39,6 +39,11 @@ msgid "Allergies"
 msgstr "Allergie"
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "Anyone who is free"
+msgstr "Chiunque sia libero"
+
+#. module: pet_care_portal
 #: model:ir.model,name:pet_care_portal.model_resource_booking
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
@@ -51,8 +56,11 @@ msgid "Appointment Activities"
 msgstr "Attività dell'appuntamento"
 
 #. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_resource_booking_type
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_pet_and_type
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Appointment Type"
 msgstr "Tipo di appuntamento"
@@ -63,6 +71,16 @@ msgstr "Tipo di appuntamento"
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home_appointments
 msgid "Appointments"
 msgstr "Appuntamenti"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking_type__bookable_online
+msgid "Bookable Online"
+msgstr "Prenotabile online"
+
+#. module: pet_care_portal
+#: model:ir.model,name:pet_care_portal.model_resource_booking_combination
+msgid "Bookable resource combinations"
+msgstr ""
 
 #. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
@@ -79,6 +97,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__meeting_id
 msgid "Calendar Event"
 msgstr "Evento in calendario"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home
+msgid "Choose a time that suits you"
+msgstr "Scegli l'orario che preferisci"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "Choose another pet or type"
+msgstr "Scegli un altro animale o tipo"
 
 #. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.coming_and_past_appointments
@@ -98,6 +126,7 @@ msgstr "Data"
 #. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Date and Time"
 msgstr "Data e ora"
@@ -109,19 +138,31 @@ msgstr ""
 
 #. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Doctor or Groomer"
 msgstr "Veterinario o toelettatore"
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Duration"
 msgstr "Durata"
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "Earlier"
+msgstr "Prima"
+
+#. module: pet_care_portal
 #: model:ir.model,name:pet_care_portal.model_ir_http
 msgid "HTTP Routing"
 msgstr ""
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "Later"
+msgstr "Dopo"
 
 #. module: pet_care_portal
 #: model:ir.model.fields,help:pet_care_portal.field_resource_booking__name
@@ -137,6 +178,19 @@ msgstr "Luogo"
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
 msgid "Log in"
 msgstr "Accedi"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "Make Appointment"
+msgstr "Conferma l'appuntamento"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.coming_and_past_appointments
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_make_appointment
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_home
+msgid "Make an Appointment"
+msgstr "Prendi un appuntamento"
 
 #. module: pet_care_portal
 #: model:ir.model,name:pet_care_portal.model_mail_message
@@ -192,6 +246,27 @@ msgid "Not recorded"
 msgstr "Non registrato"
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "Note (optional)"
+msgstr "Nota (facoltativa)"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__owner_note
+msgid "Note from the Owner"
+msgstr "Nota del proprietario"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,field_description:pet_care_portal.field_resource_booking__is_online
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.resource_booking_view_search
+msgid "Online Appointment"
+msgstr "Appuntamento online"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.resource_booking_view_search
+msgid "Online Appointments"
+msgstr "Appuntamenti online"
+
+#. module: pet_care_portal
 #. odoo-python
 #: code:addons/pet_care_portal/models/no_owner_forms.py:0
 msgid "Only staff can use this form."
@@ -221,9 +296,16 @@ msgstr "Appuntamenti passati"
 #: model:ir.model,name:pet_care_portal.model_animal
 #: model:ir.model.fields,field_description:pet_care_portal.field_pet_vaccination__pet_id
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointments_table
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_pet_and_type
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Pet"
 msgstr "Animale"
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking_type__bookable_online
+msgid "Pet owners can make appointments of this type themselves, online."
+msgstr "I proprietari possono prendere da soli, online, gli appuntamenti di questo tipo."
 
 #. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_breadcrumbs
@@ -236,6 +318,11 @@ msgstr "Animali"
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
 msgid "Please Note"
 msgstr "Da sapere"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_make_appointment
+msgid "Please call us to make an appointment."
+msgstr "Chiamaci per prendere un appuntamento."
 
 #. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
@@ -288,6 +375,11 @@ msgid "Sex"
 msgstr "Sesso"
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_pet_and_type
+msgid "Show Free Times"
+msgstr "Mostra gli orari liberi"
+
+#. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
 msgid "Species"
 msgstr "Specie"
@@ -308,9 +400,24 @@ msgid "Tags"
 msgstr ""
 
 #. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "Tell us why you come, so that we can prepare."
+msgstr "Scrivici il motivo della visita, così possiamo prepararci."
+
+#. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__is_online
+msgid "The owner made this appointment themselves, online."
+msgstr "Il proprietario ha preso questo appuntamento da solo, online."
+
+#. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.coming_and_past_appointments
 msgid "There are no coming appointments."
 msgstr "Non ci sono prossimi appuntamenti."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "There are no free times. Choose someone else, or call us."
+msgstr "Non ci sono orari liberi. Scegli un'altra persona o chiamaci."
 
 #. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.coming_and_past_appointments
@@ -321,6 +428,12 @@ msgstr "Non ci sono appuntamenti passati."
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pets
 msgid "There are no pets in your account."
 msgstr "Non ci sono animali nel tuo account."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_make_appointment
+msgid ""
+"There are no pets in your account. Please call us to make an appointment."
+msgstr "Non ci sono animali nel tuo account. Chiamaci per prendere un appuntamento."
 
 #. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
@@ -336,6 +449,23 @@ msgstr "Non ci sono vaccinazioni registrate."
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.appointment_basics
 msgid "This appointment does not belong to your account."
 msgstr "Questo appuntamento non appartiene al tuo account."
+
+#. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/resource_booking.py:0
+msgid "This choice is not possible. Please choose again."
+msgstr "Questa scelta non è possibile. Scegli di nuovo."
+
+#. module: pet_care_portal
+#. odoo-python
+#: code:addons/pet_care_portal/models/resource_booking.py:0
+msgid "This time is not free any more. Please choose another one."
+msgstr "Questo orario non è più libero. Scegline un altro."
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.online_appointment_time
+msgid "Time zone:"
+msgstr "Fuso orario:"
 
 #. module: pet_care_portal
 #: model:ir.model,name:pet_care_portal.model_pet_vaccination
@@ -373,6 +503,11 @@ msgid "Weight"
 msgstr "Peso"
 
 #. module: pet_care_portal
+#: model:ir.model.fields,help:pet_care_portal.field_resource_booking__owner_note
+msgid "What the owner wrote when they made this appointment online."
+msgstr "Che cosa ha scritto il proprietario quando ha preso questo appuntamento online."
+
+#. module: pet_care_portal
 #: model:ir.model.fields,help:pet_care_portal.field_resource_booking__meeting_id
 msgid "Where this appointment is in the calendar."
 msgstr "Dove si trova questo appuntamento nel calendario."
@@ -397,6 +532,11 @@ msgstr "Scrivi il messaggio nella pagina dell'appuntamento."
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
 msgid "Yes"
 msgstr "Sì"
+
+#. module: pet_care_portal
+#: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_appointment
+msgid "Your appointment is confirmed."
+msgstr "Il tuo appuntamento è confermato."
 
 #. module: pet_care_portal
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet

@@ -1,5 +1,5 @@
-from odoo import _, api, fields, models
-from odoo.exceptions import AccessError
+from odoo import Command, _, api, fields, models
+from odoo.exceptions import AccessError, UserError
 
 
 class ResourceBooking(models.Model):
@@ -21,6 +21,22 @@ class ResourceBooking(models.Model):
     sale_order_id = fields.Many2one(groups="base.group_user")
     sale_order_state = fields.Selection(groups="base.group_user")
 
+    # The note is from whoever had the pet at the time.
+    is_online = fields.Boolean(
+        string="Online Appointment",
+        readonly=True,
+        copy=False,
+        groups="base.group_user",
+        help="The owner made this appointment themselves, online.",
+    )
+    owner_note = fields.Text(
+        string="Note from the Owner",
+        readonly=True,
+        copy=False,
+        groups="base.group_user",
+        help="What the owner wrote when they made this appointment online.",
+    )
+
     # Same as for pets: joined automatically, a search on these fields would not
     # check access to what is in them.
     message_ids = fields.One2many(groups="base.group_user", auto_join=False)
@@ -29,6 +45,96 @@ class ResourceBooking(models.Model):
 
     # Owners write on the page of the appointment, without any other access to it.
     _mail_post_access = "read"
+
+    @api.model
+    def _make_online_appointment(self, pet_id, type_id, combination_id, start, note):
+        """Make an appointment as the logged-in owner, or explain why not.
+
+        Nothing here is trusted: all of it comes from the browser. Without a
+        ``combination_id`` it is with anyone who is free.
+        """
+        pets = self.env["animal"]
+        if self.env.user._is_portal():
+            pets = pets.search([])
+        pet = pets.filtered(lambda one: one.id == pet_id)
+        types = self.env["resource.booking.type"]._get_bookable_online_sudo()
+        type_ = types.filtered(lambda one: one.id == type_id)
+        person = self.env["resource.booking.combination"]
+        if type_ and combination_id is not None:
+            person = type_._get_online_combinations().filtered(
+                lambda one: one.id == combination_id
+            )
+        if not pet or not type_ or (combination_id is not None and not person):
+            raise UserError(_("This choice is not possible. Please choose again."))
+        free = type_._get_online_times(person).get(start)
+        if not free:
+            raise UserError(
+                _("This time is not free any more. Please choose another one.")
+            )
+        # In the order that the manager chose for this type.
+        in_order = type_.with_context(using_portal=True)._get_combinations_priorized()
+        combination = next(one for one in in_order if one in free)
+        # Sudo: owners only have read access. They do not follow it either, like
+        # those that staff make.
+        appointment = (
+            self.sudo()
+            .with_context(
+                mail_create_nosubscribe=True, tz=type_.resource_calendar_id.tz
+            )
+            .create(
+                {
+                    "pet_id": pet.id,
+                    "type_id": type_.id,
+                    "categ_ids": [Command.set(type_.categ_ids.ids)],
+                    "start": start,
+                    "combination_id": combination.id,
+                    "combination_auto_assign": combination_id is None,
+                    "user_id": combination._get_online_user().id,
+                    "is_online": True,
+                    "owner_note": note,
+                }
+            )
+        )
+        return appointment.with_env(self.env)
+
+    def _replace_attendees(self, previous):
+        res = super()._replace_attendees(previous)
+        # No one of the staff made it, so whoever it is with stays its organizer.
+        appointment = self.sudo()
+        if (
+            appointment.is_online
+            and appointment.meeting_id
+            and appointment._get_attendees() != previous
+        ):
+            user = appointment.combination_id._get_online_user()
+            if user and user != appointment.meeting_id.user_id:
+                appointment.meeting_id.user_id = user
+        return res
+
+    @api.constrains("combination_id", "meeting_id", "type_id")
+    def _check_scheduling(self):
+        """Also keep two people from taking the same time at the same moment.
+
+        Neither sees the appointment of the other while both are being made. This
+        makes both change the same doctor or groomer, which the database refuses
+        to the second one. Odoo then tries that one again, and it sees the first.
+        """
+        # In the time zone in which the times are offered, whoever is logged in:
+        # events of a whole day are on another time in another time zone.
+        for tz, appointments in self.grouped(
+            lambda one: one.sudo().type_id.resource_calendar_id.tz
+        ).items():
+            super(
+                ResourceBooking, appointments.with_context(tz=tz)
+            )._check_scheduling()
+        now = fields.Datetime.now()
+        coming = self.filtered(lambda one: one.meeting_id and one.stop >= now)
+        if resources := coming.sudo().combination_id.resource_ids:
+            self.env.cr.execute(
+                "UPDATE resource_resource SET write_date = write_date WHERE id IN %s",
+                [tuple(resources.ids)],
+                log_exceptions=False,
+            )
 
     def _get_name_for_owners(self):
         """Without the previous owner of the pet, or a name that staff chose."""
@@ -54,10 +160,7 @@ class ResourceBooking(models.Model):
     def _get_staff_names(self):
         """Who the appointment is with, also when they left since then."""
         self.ensure_one()
-        resources = self.combination_id.with_context(active_test=False).resource_ids
-        return ", ".join(
-            resources.filtered(lambda one: one.resource_type == "user").mapped("name")
-        )
+        return self.combination_id._get_staff_names()
 
     @api.model
     def _get_thread_with_access(self, thread_id, mode="read", **kwargs):

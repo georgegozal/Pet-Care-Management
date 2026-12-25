@@ -67,6 +67,24 @@ class TestItalian(PortalAppointmentCase):
                 with self.subTest(url=url, detail=detail):
                     self.assertIn(detail, text)
 
+    def test_owner_makes_an_appointment_in_italian(self):
+        self.check_up.bookable_online = True
+        page = "/my/bookings/new"
+        self.assertIn("Mostra gli orari liberi", self._text(page, self.owner_user))
+        text = self._text(
+            f"{page}?pet_id={self.pet.id}&type_id={self.check_up.id}", self.owner_user
+        )
+        for detail in (
+            "Prendi un appuntamento",
+            "Chiunque sia libero",
+            "Fuso orario: Europe/Rome",
+            "giovedì 10/01/2030 13:00 13:30",
+            "Nota (facoltativa)",
+        ):
+            with self.subTest(detail=detail):
+                self.assertIn(detail, text)
+        self.assertNotIn("prenotazion", text.lower())
+
     def test_link_without_access_is_in_italian(self):
         self.other_user.lang = "it_IT"
         text = self._text(self.coming.get_portal_url(), self.other_user)

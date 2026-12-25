@@ -1,11 +1,15 @@
+import pytz
 from werkzeug.urls import url_encode
 
 from odoo import fields
-from odoo.exceptions import AccessError, MissingError
+from odoo.exceptions import AccessError, MissingError, UserError
 from odoo.http import request, route
 
 from odoo.addons.portal.controllers.portal import pager as portal_pager
 from odoo.addons.resource_booking.controllers import portal
+
+# In characters. More belongs in a message.
+NOTE_LENGTH = 500
 
 
 class CustomerPortal(portal.CustomerPortal):
@@ -29,6 +33,10 @@ class CustomerPortal(portal.CustomerPortal):
             return appointments.search([])
         return appointments
 
+    def _can_make_appointments(self):
+        types = request.env["resource.booking.type"]
+        return bool(self._get_portal_pets() and types._get_bookable_online_sudo())
+
     def _split_coming_and_past_sudo(self, appointments):
         """Both in sudo: owners cannot read appointment types and staff."""
         now = fields.Datetime.now()
@@ -42,6 +50,10 @@ class CustomerPortal(portal.CustomerPortal):
             values["pet_count"] = len(self._get_portal_pets())
         if "booking_count" in counters:
             values["booking_count"] = len(self._get_portal_appointments())
+        if not counters:
+            # The page itself. Odoo hides what it counts while there is none, so
+            # the first appointment needs a card of its own.
+            values["can_make_appointments"] = self._can_make_appointments()
         return values
 
     @route("/my/pets", type="http", auth="user", website=True)
@@ -60,7 +72,15 @@ class CustomerPortal(portal.CustomerPortal):
             self._get_portal_appointments().filtered(lambda one: one.pet_id == pet)
         )
         values = self._prepare_portal_layout_values()
-        values.update({"page_name": "pet", "pet": pet, "coming": coming, "past": past})
+        values.update(
+            {
+                "page_name": "pet",
+                "pet": pet,
+                "coming": coming,
+                "past": past,
+                "can_make_appointments": self._can_make_appointments(),
+            }
+        )
         return request.render("pet_care_portal.portal_my_pet", values)
 
     # The pages below have the addresses of the OCA module, because links in
@@ -79,6 +99,7 @@ class CustomerPortal(portal.CustomerPortal):
                 "coming": coming,
                 "past": past[pager["offset"] :][: self._items_per_page],
                 "pager": pager,
+                "can_make_appointments": self._can_make_appointments(),
             }
         )
         return request.render("pet_care_portal.portal_my_appointments", values)
@@ -90,7 +111,13 @@ class CustomerPortal(portal.CustomerPortal):
         except (AccessError, MissingError):
             return self._show_only_basics(booking_id, access_token)
         values = self._prepare_portal_layout_values()
-        values.update({"page_name": "appointment", "appointment": appointment})
+        values.update(
+            {
+                "page_name": "appointment",
+                "appointment": appointment,
+                "just_confirmed": kwargs.get("confirmed"),
+            }
+        )
         return request.render("pet_care_portal.portal_my_appointment", values)
 
     def _show_only_basics(self, booking_id, access_token):
@@ -113,6 +140,104 @@ class CustomerPortal(portal.CustomerPortal):
             "no_breadcrumbs": True,
         }
         return request.render("pet_care_portal.appointment_basics", values)
+
+    @route("/my/bookings/new", type="http", auth="user", website=True)
+    def portal_make_appointment(self, **choices):
+        if not request.env.user._is_portal():
+            return request.redirect("/my/bookings")
+        if request.httprequest.method != "POST":
+            return self._show_online_choices(choices)
+        try:
+            # What fails half-way leaves nothing behind.
+            with request.env.cr.savepoint():
+                appointment = self._make_online_appointment(choices)
+        except UserError as error:
+            return self._show_online_choices(choices, error=error.args[0])
+        return request.redirect(f"/my/bookings/{appointment.id}?confirmed=1")
+
+    def _make_online_appointment(self, choices):
+        """The form as the browser sent it: the model checks what is in it."""
+
+        def to_id(name):
+            value = choices.get(name) or ""
+            return int(value) if value.isdecimal() else 0
+
+        try:
+            start = fields.Datetime.to_datetime(choices.get("start"))
+        except ValueError:
+            start = None
+        return request.env["resource.booking"]._make_online_appointment(
+            to_id("pet_id"),
+            to_id("type_id"),
+            to_id("combination_id") if choices.get("combination_id") else None,
+            start,
+            (choices.get("note") or "").strip()[:NOTE_LENGTH],
+        )
+
+    def _show_online_choices(self, choices, error=None):
+        """First the pet and the type, then the person and the time.
+
+        Whatever was not offered counts as not chosen.
+        """
+
+        def chosen(name, offered):
+            return offered.filtered(lambda one: str(one.id) == choices.get(name))
+
+        pets = self._get_portal_pets()
+        types = request.env["resource.booking.type"]._get_bookable_online_sudo()
+        pet, type_ = chosen("pet_id", pets), chosen("type_id", types)
+        values = self._prepare_portal_layout_values()
+        values.update(
+            {
+                "page_name": "new_appointment",
+                "pets": pets,
+                "types": types,
+                "pet": pet,
+                "type": type_,
+                "error": error,
+                "note": choices.get("note"),
+                "note_length": NOTE_LENGTH,
+            }
+        )
+        if pet and type_ and not choices.get("change"):
+            people = type_._get_online_people()
+            person = chosen("combination_id", people)
+            keep = {
+                "pet_id": pet.id,
+                "type_id": type_.id,
+                "combination_id": person.id or None,
+            }
+            values.update(
+                {
+                    "people": people,
+                    "person": person,
+                    "get_url": lambda **changes: "/my/bookings/new?"
+                    + url_encode({**keep, **changes}),
+                    **self._get_week(type_, person, choices.get("week")),
+                }
+            )
+        return request.render("pet_care_portal.portal_make_appointment", values)
+
+    def _get_week(self, type_, person, week):
+        """One week of free times by day, and the weeks before and after it.
+
+        Weeks without free times are left out.
+        """
+        tz = pytz.timezone(type_.resource_calendar_id.tz)
+        weeks = {}
+        for start in type_._get_online_times(person):
+            day = pytz.utc.localize(start).astimezone(tz).date()
+            monday = str(fields.Date.start_of(day, "week"))
+            weeks.setdefault(monday, {}).setdefault(day, []).append(start)
+        mondays = list(weeks)
+        place = mondays.index(week) if week in weeks else 0
+        return {
+            "tz": tz.zone,
+            "week": mondays[place] if weeks else None,
+            "days": list(weeks[mondays[place]].values()) if weeks else [],
+            "previous_week": mondays[place - 1] if place else None,
+            "next_week": mondays[place + 1] if place + 1 < len(mondays) else None,
+        }
 
     # Owners cannot change appointments online. The OCA module lets anyone with
     # the link do so, also after the deadline or the visit.

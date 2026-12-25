@@ -194,8 +194,12 @@ class TestAppointments(PortalAppointmentCase):
                         )
 
     def test_no_page_says_booking(self):
+        self.check_up.bookable_online = True
+        new = "/my/bookings/new"
         for url in (
             "/my",
+            new,
+            f"{new}?pet_id={self.pet.id}&type_id={self.check_up.id}",
             "/my/bookings",
             self._url(self.past),
             self._url(self.coming),

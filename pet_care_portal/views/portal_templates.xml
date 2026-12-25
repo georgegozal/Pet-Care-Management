@@ -9,12 +9,23 @@
                 <t t-set="url" t-value="'/my/pets'" />
                 <t t-set="placeholder_count" t-value="'pet_count'" />
             </t>
+            <t t-if="can_make_appointments" t-call="portal.portal_docs_entry">
+                <t
+                    t-set="icon"
+                    t-value="'/resource_booking/static/src/img/portal_icon.svg'"
+                />
+                <t t-set="title">Make an Appointment</t>
+                <t t-set="text">Choose a time that suits you</t>
+                <t t-set="url" t-value="'/my/bookings/new'" />
+                <!-- Not one that is hidden until something is counted -->
+                <t t-set="config_card" t-value="True" />
+            </t>
         </div>
     </template>
 
     <template id="portal_my_home_appointments" inherit_id="resource_booking.portal_my_home">
         <xpath
-            expr="//t[@t-set='url'][contains(@t-value, '/my/bookings')]/preceding-sibling::t[@t-set='title'][1]"
+            expr="//t[@t-set='url'][@t-value=&quot;'/my/bookings'&quot;]/preceding-sibling::t[@t-set='title'][1]"
             position="replace"
         >
             <t t-set="title">Appointments</t>
@@ -33,6 +44,10 @@
                 t-if="page_name == 'appointments'"
                 class="breadcrumb-item active"
             >Appointments</li>
+            <t t-if="page_name == 'new_appointment'">
+                <li class="breadcrumb-item"><a href="/my/bookings">Appointments</a></li>
+                <li class="breadcrumb-item active">Make an Appointment</li>
+            </t>
             <t t-if="page_name == 'appointment'">
                 <li class="breadcrumb-item"><a href="/my/bookings">Appointments</a></li>
                 <li class="breadcrumb-item active" t-out="appointment.type_id.name" />
@@ -193,6 +208,12 @@
 
     <template id="coming_and_past_appointments" name="Coming and Past Appointments">
         <h4 class="mt-4">Coming Appointments</h4>
+        <p t-if="can_make_appointments">
+            <a
+                t-attf-href="/my/bookings/new#{'?pet_id=%s' % pet.id if hide_pet else ''}"
+                class="btn btn-primary"
+            >Make an Appointment</a>
+        </p>
         <p t-if="not coming" class="text-muted">There are no coming appointments.</p>
         <t t-else="" t-call="pet_care_portal.appointments_table">
             <t t-set="appointments" t-value="coming" />
@@ -239,6 +260,11 @@
             <t t-set="pet" t-value="appointment.pet_id" />
             <t t-set="canceled" t-value="appointment.state == 'canceled'" />
             <h3>Appointment</h3>
+            <p
+                t-if="just_confirmed and appointment.state == 'confirmed' and not appointment.has_started"
+                class="alert alert-success"
+                role="status"
+            >Your appointment is confirmed.</p>
             <dl class="row">
                 <dt class="col-sm-4">Pet</dt>
                 <dd class="col-sm-8" t-out="pet.name" />

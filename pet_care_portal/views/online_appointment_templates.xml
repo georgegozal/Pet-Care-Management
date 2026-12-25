@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="portal_make_appointment" name="Make an Appointment">
+        <t t-call="portal.portal_layout">
+            <h3>Make an Appointment</h3>
+            <p t-if="error" class="alert alert-danger" role="alert" t-out="error" />
+            <p t-if="not pets" class="alert alert-info">
+                There are no pets in your account. Please call us to make an appointment.
+            </p>
+            <p t-elif="not types" class="alert alert-info">
+                Please call us to make an appointment.
+            </p>
+            <t t-elif="people" t-call="pet_care_portal.online_appointment_time" />
+            <t t-else="" t-call="pet_care_portal.online_appointment_pet_and_type" />
+        </t>
+    </template>
+
+    <template id="online_appointment_pet_and_type" name="Pet and Appointment Type">
+        <form action="/my/bookings/new" method="get" class="col-lg-6">
+            <div class="mb-3">
+                <label for="pet_id" class="form-label">Pet</label>
+                <select id="pet_id" name="pet_id" class="form-select" required="required">
+                    <option value="" />
+                    <option
+                        t-foreach="pets"
+                        t-as="one"
+                        t-att-value="one.id"
+                        t-att-selected="one == pet or len(pets) == 1"
+                        t-out="one.name"
+                    />
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="type_id" class="form-label">Appointment Type</label>
+                <select id="type_id" name="type_id" class="form-select" required="required">
+                    <option value="" />
+                    <option
+                        t-foreach="types"
+                        t-as="one"
+                        t-att-value="one.id"
+                        t-att-selected="one == type"
+                        t-out="one.name"
+                    />
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Show Free Times</button>
+        </form>
+    </template>
+
+    <!-- Links instead of fields: what the page shows is always what is submitted -->
+    <template id="online_appointment_time" name="Doctor or Groomer and Time">
+        <dl class="row">
+            <dt class="col-sm-4">Pet</dt>
+            <dd class="col-sm-8" t-out="pet.name" />
+            <dt class="col-sm-4">Appointment Type</dt>
+            <dd class="col-sm-8" t-out="type.name" />
+            <dt class="col-sm-4">Duration</dt>
+            <dd class="col-sm-8">
+                <span
+                    t-out="type.duration"
+                    t-options="{'widget': 'duration', 'unit': 'hour', 'round': 'minute'}"
+                />
+            </dd>
+        </dl>
+        <p><a t-att-href="get_url(change=1)">Choose another pet or type</a></p>
+
+        <h4 class="mt-4">Doctor or Groomer</h4>
+        <ul id="who" class="nav nav-pills mb-3">
+            <li class="nav-item">
+                <a
+                    t-att-href="get_url(combination_id=None)"
+                    t-attf-class="nav-link #{'' if person else 'active'}"
+                    t-att-aria-current="None if person else 'true'"
+                >Anyone who is free</a>
+            </li>
+            <li t-foreach="people" t-as="one" class="nav-item">
+                <a
+                    t-att-href="get_url(combination_id=one.id)"
+                    t-attf-class="nav-link #{'active' if one == person else ''}"
+                    t-att-aria-current="'true' if one == person else None"
+                    t-out="one._get_staff_names()"
+                />
+            </li>
+        </ul>
+
+        <h4 class="mt-4">Date and Time</h4>
+        <p t-if="not days" class="alert alert-info">
+            There are no free times. Choose someone else, or call us.
+        </p>
+        <t t-else="">
+            <p class="text-muted">Time zone: <t t-out="tz" /></p>
+            <div class="d-flex justify-content-between mb-3">
+                <a
+                    t-if="previous_week"
+                    rel="prev"
+                    class="btn btn-secondary"
+                    t-att-href="get_url(week=previous_week)"
+                >Earlier</a>
+                <a
+                    t-if="next_week"
+                    rel="next"
+                    class="btn btn-secondary ms-auto"
+                    t-att-href="get_url(week=next_week)"
+                >Later</a>
+            </div>
+            <form action="/my/bookings/new" method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
+                <input type="hidden" name="pet_id" t-att-value="pet.id" />
+                <input type="hidden" name="type_id" t-att-value="type.id" />
+                <input type="hidden" name="combination_id" t-att-value="person.id or ''" />
+                <!-- To come back to when the time is refused -->
+                <input type="hidden" name="week" t-att-value="week" />
+                <fieldset t-foreach="days" t-as="starts" class="mb-3">
+                    <legend class="h6">
+                        <span
+                            t-out="starts[0]"
+                            t-options="{'widget': 'datetime', 'format': 'EEEE', 'tz_name': tz}"
+                        />
+                        <span
+                            t-out="starts[0]"
+                            t-options="{'widget': 'datetime', 'date_only': True, 'tz_name': tz}"
+                        />
+                    </legend>
+                    <div class="d-flex flex-wrap gap-2">
+                        <t t-foreach="starts" t-as="start">
+                            <div>
+                                <input
+                                    type="radio"
+                                    name="start"
+                                    class="btn-check"
+                                    required="required"
+                                    t-att-value="start"
+                                    t-attf-id="start_#{start.timestamp()}"
+                                />
+                                <label
+                                    class="btn btn-outline-primary"
+                                    t-attf-for="start_#{start.timestamp()}"
+                                    t-out="start"
+                                    t-options="{'widget': 'datetime', 'time_only': True, 'hide_seconds': True, 'tz_name': tz}"
+                                />
+                            </div>
+                        </t>
+                    </div>
+                </fieldset>
+                <div class="mb-3">
+                    <label for="note" class="form-label">Note (optional)</label>
+                    <textarea
+                        id="note"
+                        name="note"
+                        class="form-control"
+                        rows="3"
+                        t-att-maxlength="note_length"
+                        aria-describedby="note_help"
+                        t-out="note or ''"
+                    />
+                    <div id="note_help" class="form-text">
+                        Tell us why you come, so that we can prepare.
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Make Appointment</button>
+            </form>
+        </t>
+    </template>
+</odoo>
