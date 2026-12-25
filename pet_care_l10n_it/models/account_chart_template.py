@@ -32,9 +32,10 @@ class AccountChartTemplate(models.AbstractModel):
             # Prices are what the owner pays. Only for these taxes: the setting of
             # the company would also change how vendor bills are entered.
             **{name: {"price_include_override": "tax_included"} for name in SALES_VAT},
-            # Like the pension fund taxes that come with Odoo.
+            # Like the pension fund taxes that come with Odoo. The rate is the one
+            # from 1 January 2027. It becomes 4% in 2030.
             "enpav_v": {
-                **enpav_rate_values(2.0),
+                **enpav_rate_values(3.0),
                 "amount_type": "percent",
                 "type_tax_use": "sale",
                 "sequence": 5,

@@ -170,7 +170,7 @@ A new price only applies to new orders. Existing ones keep theirs, unless someon
 
 This needs the module `pet_care_l10n_it` and the Italian accounting data from step 11.
 
-The **Sales Price** of a service is what the owner pays, with VAT and ENPAV included. A veterinary service of €40 costs €40: €32.15, plus €0.64 ENPAV and €7.21 VAT. The module makes Odoo's 22%, 10%, 5% and 4% sales VAT included in the price for this. This holds for everything you sell with those taxes, so check the prices of other products too. Quotations, order screens and invoices show the full unit price and total, but the amount of each line is without taxes.
+The **Sales Price** of a service is what the owner pays, with VAT and ENPAV included. A veterinary service of €40 costs €40: €31.84, plus €0.95 ENPAV and €7.21 VAT. The module makes Odoo's 22%, 10%, 5% and 4% sales VAT included in the price for this. This holds for everything you sell with those taxes, so check the prices of other products too. Quotations, order screens and invoices show the full unit price and total, but the amount of each line is without taxes.
 
 Install the module before you start invoicing. If the database already has orders or invoices with Italian VAT, open orders and credit notes for old invoices would treat their old prices as VAT included.
 
@@ -182,9 +182,9 @@ Install the module before you start invoicing. If the database already has order
 | --- | --- | --- |
 | VAT on veterinary services | 22%, [the rate according to FNOVI and ENPAV](https://fnovi.it/sites/default/files/Aprile%202026%20-%20IVA%20sulle%20prestazioni%20veterinarie%20-%20FNOVI%20-%20ENPAV_0.pdf) | That it applies to every veterinary service you offer |
 | VAT on grooming and other services | 22% | That it applies to grooming |
-| ENPAV on veterinary services | 2% | See below: **3% from 1 January 2027** |
+| ENPAV on veterinary services | 3% | That your database has this rate: one made with an earlier version of the module keeps 2% until you change it |
 
-**ENPAV changes on 1 January 2027 to 3%, and in 2030 to 4%**, [as ENPAV announced](https://www.enpav.it/attachments/com_content.article/Contributo-Integrativo-Presentazione-Liberi-Professionisti.pdf). The module does not change it by itself. [FNOVI](https://fnovi.it/node/52083) says that invoices issued from that day need the new rate, whenever the visit was. So confirm or delete all draft invoices on the last day of the year, and change the rate before making the first invoice of the new one. When you set up a new database after that day, change it straight away.
+**ENPAV is 3% from 1 January 2027 and becomes 4% in 2030**, [as ENPAV announced](https://www.enpav.it/attachments/com_content.article/Contributo-Integrativo-Presentazione-Liberi-Professionisti.pdf). The module does not change it by itself. [FNOVI](https://fnovi.it/node/52083) says that invoices issued from the day of a change need the new rate, whenever the visit was. So confirm or delete all draft invoices the day before, and change the rate before making the first new invoice. If you start invoicing before 1 January 2027, set 2% first.
 
 To change a rate later, change it in the same place on the day it takes effect. The prices stay the same, so change those too if the owner should pay the difference.
 

@@ -17,9 +17,9 @@ class TestTaxes(ItalianCase):
     def test_veterinary_service_costs_its_price(self):
         invoice = self._invoice(self.examination)
         self.assertEqual(invoice.amount_total, 40)
-        # 40 / 1.02 / 1.22 = 32.14, and VAT is also due on the ENPAV.
-        self.assertEqual(self._taxes(invoice), {2: 0.64, 22: 7.21})
-        self.assertEqual(invoice.amount_untaxed, 32.15)
+        # 40 / 1.03 / 1.22 = 31.83, and VAT is also due on the ENPAV.
+        self.assertEqual(self._taxes(invoice), {3: 0.95, 22: 7.21})
+        self.assertEqual(invoice.amount_untaxed, 31.84)
 
     def test_other_service_costs_its_price(self):
         invoice = self._invoice(self.bath)
@@ -58,7 +58,7 @@ class TestTaxes(ItalianCase):
         self.bath.is_veterinary = True
         invoice = self._invoice(self.bath)
         self.assertEqual(invoice.amount_total, 30)
-        self.assertEqual(self._taxes(invoice).keys(), {2, 22})
+        self.assertEqual(self._taxes(invoice).keys(), {3, 22})
         self.bath.is_veterinary = False
         self.assertEqual(self._taxes(self._invoice(self.bath)).keys(), {22})
 
@@ -88,8 +88,8 @@ class TestTaxes(ItalianCase):
 
     def test_sample_services_have_their_taxes(self):
         for name, rates in (
-            ("examination", [2, 22]),
-            ("vaccination", [2, 22]),
+            ("examination", [3, 22]),
+            ("vaccination", [3, 22]),
             ("bath", [22]),
             ("full_grooming", [22]),
             ("nail_trim", [22]),
@@ -105,17 +105,17 @@ class TestTaxes(ItalianCase):
 
     def test_new_enpav_rate(self):
         before = self._invoice(self.examination)
-        self._change_settings(l10n_it_enpav_rate=3)
+        self._change_settings(l10n_it_enpav_rate=4)
         after = self._invoice(self.examination)
         self.assertEqual(after.amount_total, 40)
-        self.assertEqual(self._taxes(after), {3: 0.95, 22: 7.21})
+        self.assertEqual(self._taxes(after), {4: 1.26, 22: 7.21})
         self.assertEqual(self._taxes(self._invoice(self.bath)), {22: 5.41})
         new = self._new_service("Surgery", 100, is_veterinary=True)
-        self.assertEqual(self._taxes(self._invoice(new)).keys(), {3, 22})
+        self.assertEqual(self._taxes(self._invoice(new)).keys(), {4, 22})
         # A credit note must take back what was invoiced.
         credit = before._reverse_moves()
         credit.action_post()
-        self.assertEqual(self._taxes(credit), {2: 0.64, 22: 7.21})
+        self.assertEqual(self._taxes(credit), {3: 0.95, 22: 7.21})
 
     # ENPAV follows the date of the invoice, not that of the order
 
@@ -133,14 +133,14 @@ class TestTaxes(ItalianCase):
         order = self._sell(self.examination, self.bath)
         locked = self._sell(self.examination)
         locked.action_lock()
-        self._change_settings(l10n_it_enpav_rate=3)
+        self._change_settings(l10n_it_enpav_rate=4)
         for one in (order, locked):
             with self.subTest(locked=one.locked):
                 was_locked = one.locked
                 invoice = one._create_invoices().filtered("is_private_veterinary")
                 invoice.action_post()
                 self.assertEqual(invoice.amount_total, 40)
-                self.assertEqual(self._taxes(invoice), {3: 0.95, 22: 7.21})
+                self.assertEqual(self._taxes(invoice), {4: 1.26, 22: 7.21})
                 self.assertEqual(one.locked, was_locked)
         self.assertEqual(order.amount_total, 70)
 
@@ -148,37 +148,37 @@ class TestTaxes(ItalianCase):
         order = self._sell(self.examination)
         down = self._down_payment(order)
         down.action_post()
-        self._change_settings(l10n_it_enpav_rate=3)
+        self._change_settings(l10n_it_enpav_rate=4)
         final = order._create_invoices(final=True)
         final.action_post()
         self.assertEqual(down.amount_total, 20)
         self.assertEqual(final.amount_total, 20)
         # What was paid is taken off with the rate that it was invoiced with.
-        self.assertEqual(self._taxes(final)[2], -self._taxes(down)[2])
-        self.assertEqual(self._taxes(final)[3], 0.95)
+        self.assertEqual(self._taxes(final)[3], -self._taxes(down)[3])
+        self.assertEqual(self._taxes(final)[4], 1.26)
 
     def test_down_payment_after_the_new_enpav_rate(self):
         order = self._sell(self.examination)
-        self._change_settings(l10n_it_enpav_rate=3)
+        self._change_settings(l10n_it_enpav_rate=4)
         down = self._down_payment(order)
         down.action_post()
-        self.assertEqual(self._taxes(down).keys(), {3, 22})
+        self.assertEqual(self._taxes(down).keys(), {4, 22})
         final = order._create_invoices(final=True)
-        self.assertEqual(self._taxes(final).keys(), {3, 22})
+        self.assertEqual(self._taxes(final).keys(), {4, 22})
         self.assertEqual(final.amount_total, 20)
 
     def test_invoiced_services_keep_their_enpav_rate(self):
         order = self._sell(self.examination)
         order._create_invoices().action_post()
-        self._change_settings(l10n_it_enpav_rate=3)
+        self._change_settings(l10n_it_enpav_rate=4)
         order.order_line.product_uom_qty = 0
         credit = order._create_invoices(final=True)
         self.assertEqual(credit.move_type, "out_refund")
-        self.assertEqual(self._taxes(credit), {2: 0.64, 22: 7.21})
+        self.assertEqual(self._taxes(credit), {3: 0.95, 22: 7.21})
 
     def test_new_enpav_rate_ignores_a_tax_that_is_calculated_differently(self):
         for number, name in enumerate(("Pension fund", "3% ENPAV")):
-            rate = 3 + number
+            rate = 4 + number
             with self.subTest(name=name):
                 # Added in the Taxes menu, with what Odoo fills in there.
                 by_hand = self.env["account.tax"].create(
@@ -197,13 +197,13 @@ class TestTaxes(ItalianCase):
 
     def test_enpav_rate_can_be_changed_back(self):
         enpav = self.company.l10n_it_enpav_tax_id
+        self._change_settings(l10n_it_enpav_rate=4)
         self._change_settings(l10n_it_enpav_rate=3)
-        self._change_settings(l10n_it_enpav_rate=2)
         self.assertEqual(self.company.l10n_it_enpav_tax_id, enpav)
-        self.assertCountEqual(self.examination.taxes_id.mapped("amount"), [2, 22])
+        self.assertCountEqual(self.examination.taxes_id.mapped("amount"), [3, 22])
 
     def test_branches_share_the_enpav_of_their_company(self):
-        self._change_settings(l10n_it_enpav_rate=3)
+        self._change_settings(l10n_it_enpav_rate=4)
         branch = self.env["res.company"].create(
             {"name": "Branch", "parent_id": self.company.id}
         )
@@ -213,12 +213,12 @@ class TestTaxes(ItalianCase):
         new = self._new_service("Surgery", 100, is_veterinary=True)
         for service in (self.examination, new):
             enpav = self._enpav(service)
-            self.assertEqual(enpav.mapped("amount"), [3])
+            self.assertEqual(enpav.mapped("amount"), [4])
         self.env["res.config.settings"].with_company(branch).create(
-            {"l10n_it_enpav_rate": 4}
+            {"l10n_it_enpav_rate": 5}
         ).execute()
         enpav = self._enpav(self.examination)
-        self.assertEqual(enpav.mapped("amount"), [4])
+        self.assertEqual(enpav.mapped("amount"), [5])
 
     def test_enpav_rate_must_make_sense(self):
         for rate in (0, -2, 100):
@@ -230,7 +230,7 @@ class TestTaxes(ItalianCase):
         exempt = self._new_service("Course", 10)
         exempt.taxes_id = False
         self._change_settings(sale_tax_id=reduced.id)
-        for service, rates in ((self.examination, {2, 10}), (self.bath, {10})):
+        for service, rates in ((self.examination, {3, 10}), (self.bath, {10})):
             invoice = self._invoice(service)
             self.assertEqual(invoice.amount_total, service.list_price)
             self.assertEqual(self._taxes(invoice).keys(), rates)
