@@ -7,6 +7,7 @@ An Odoo 18.0 Community app for a business that treats and grooms animals, and bi
 - Email reminders of appointments and of vaccinations that are due
 - Visit outcomes, with an analysis and a printed list of a pet's appointments
 - Sales orders, invoices and payments for the services performed
+- A portal where owners see their pets, appointments and invoices, and make, move and cancel appointments online
 
 <p align="center">
   <img src="docs/images/pets.png" alt="The pets, each with its picture and owner" width="270">
@@ -19,7 +20,8 @@ An Odoo 18.0 Community app for a business that treats and grooms animals, and bi
 
 | Module | What it does |
 | --- | --- |
-| `pet_care_management` | Everything above. Works in any country |
+| `pet_care_management` | Everything above except the portal. Works in any country |
+| `pet_care_portal` | The owner portal, with emails to owners and staff about online changes. A manager chooses which appointment types owners can book online |
 | `pet_care_l10n_it` | For Italy: VAT and ENPAV, separate veterinary invoices to private owners that stay out of SdI, and an export for Sistema Tessera Sanitaria |
 
 The OCA modules they need are included as git submodules in `oca`.
@@ -77,7 +79,7 @@ In Italy, have an accountant answer [these questions](docs/setup-guide.md#17-ask
 
 ## Planned
 
-- **Phase 2**: online booking, website and customer portal
+- **Phase 2**: website, and the guide and demo for the owner portal
 - **Phase 3**: shop, stock, online payment and Point of Sale
 
 See the [open issues](https://github.com/georgegozal/Pet-Care-Management/issues) for what is being worked on. There is no upgrade path from the Odoo 17.0 version.
