@@ -9,6 +9,7 @@ from . import (
     test_online_appointment_tour,
     test_online_appointments,
     test_online_changes,
+    test_online_emails,
     test_online_limits,
     test_pet_access,
     test_pets,

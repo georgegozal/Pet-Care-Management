@@ -686,3 +686,238 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:pet_care_portal.portal_my_pet
 msgid "kg"
 msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,body_html:pet_care_portal.mail_template_online_canceled_staff
+msgid ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p><t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t> canceled an appointment online.</p>\n"
+"    <ul>\n"
+"        <li>Pet: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Appointment type: <strong t-out=\"object.type_id.name or ''\">Check-up</strong></li>\n"
+"        <li>Date and time: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Thursday 10 January 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"staff\">With: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"    </ul>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}/mail/view?model=resource.booking&amp;res_id={{ object.id }}\">View the appointment</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,body_html:pet_care_portal.mail_template_online_made_staff
+msgid ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p><t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t> made an appointment online.</p>\n"
+"    <ul>\n"
+"        <li>Pet: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Appointment type: <strong t-out=\"object.type_id.name or ''\">Check-up</strong></li>\n"
+"        <li>Date and time: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Thursday 10 January 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"staff\">With: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"    </ul>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}/mail/view?model=resource.booking&amp;res_id={{ object.id }}\">View the appointment</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,body_html:pet_care_portal.mail_template_online_moved_staff
+msgid ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p><t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t> moved an appointment online.</p>\n"
+"    <p t-if=\"ctx.get('previous_staff_names')\">It is now with <strong><t t-out=\"staff\">Giulia Bianchi</t></strong> instead of <t t-out=\"ctx['previous_staff_names']\">Marco Verdi</t>.</p>\n"
+"    <ul>\n"
+"        <li>Pet: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Appointment type: <strong t-out=\"object.type_id.name or ''\">Check-up</strong></li>\n"
+"        <li>Date and time: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Thursday 10 January 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"ctx.get('previous_start')\">Before: <t t-out=\"format_datetime(ctx['previous_start'], tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Wednesday 9 January 2030, 10:00</t></li>\n"
+"        <li t-if=\"staff\">With: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"    </ul>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}/mail/view?model=resource.booking&amp;res_id={{ object.id }}\">View the appointment</a></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,body_html:pet_care_portal.mail_template_online_canceled_owner
+msgid ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p>Hello <t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t>,</p>\n"
+"    <p>Your appointment is canceled.</p>\n"
+"    <ul>\n"
+"        <li>Pet: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Appointment type: <strong t-out=\"object.type_id.name or ''\">Check-up</strong></li>\n"
+"        <li>Date and time: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Thursday 10 January 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"staff\">With: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"    </ul>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}{{ object.access_url }}\">View the appointment</a></p>\n"
+"    <p t-out=\"(object.type_id.company_id or user.company_id).name or ''\">Pet Care</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,body_html:pet_care_portal.mail_template_online_made_owner
+msgid ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p>Hello <t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t>,</p>\n"
+"    <p>Your appointment is confirmed.</p>\n"
+"    <ul>\n"
+"        <li>Pet: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Appointment type: <strong t-out=\"object.type_id.name or ''\">Check-up</strong></li>\n"
+"        <li>Date and time: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Thursday 10 January 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"staff\">With: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"        <li t-if=\"object.location\">Where: <t t-out=\"object.location\">Via Roma 1</t></li>\n"
+"    </ul>\n"
+"    <p t-if=\"object.requester_advice\" t-out=\"object.requester_advice\"/>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}{{ object.get_portal_url() }}\">View the appointment</a></p>\n"
+"    <p t-out=\"(object.type_id.company_id or user.company_id).name or ''\">Pet Care</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,body_html:pet_care_portal.mail_template_online_moved_owner
+msgid ""
+"<div>\n"
+"    <t t-set=\"tz\" t-value=\"object.type_id.resource_calendar_id.tz\"/>\n"
+"    <t t-set=\"staff\" t-value=\"object._get_staff_names()\"/>\n"
+"    <p>Hello <t t-out=\"object.pet_id.owner_id.name or ''\">Anna Rossi</t>,</p>\n"
+"    <p>Your appointment was moved.</p>\n"
+"    <p t-if=\"ctx.get('previous_staff_names')\">It is now with <strong><t t-out=\"staff\">Giulia Bianchi</t></strong> instead of <t t-out=\"ctx['previous_staff_names']\">Marco Verdi</t>.</p>\n"
+"    <ul>\n"
+"        <li>Pet: <strong t-out=\"object.pet_id.name or ''\">Rex</strong></li>\n"
+"        <li>Appointment type: <strong t-out=\"object.type_id.name or ''\">Check-up</strong></li>\n"
+"        <li>Date and time: <strong t-out=\"format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Thursday 10 January 2030, 14:00</strong> (<t t-out=\"tz\">Europe/Rome</t>)</li>\n"
+"        <li t-if=\"ctx.get('previous_start')\">Before: <t t-out=\"format_datetime(ctx['previous_start'], tz=tz, dt_format='EEEE d MMMM y, HH:mm')\">Wednesday 9 January 2030, 10:00</t></li>\n"
+"        <li t-if=\"staff\">With: <t t-out=\"staff\">Giulia Bianchi</t></li>\n"
+"        <li t-if=\"object.location\">Where: <t t-out=\"object.location\">Via Roma 1</t></li>\n"
+"    </ul>\n"
+"    <p t-if=\"object.requester_advice\" t-out=\"object.requester_advice\"/>\n"
+"    <p><a t-attf-href=\"{{ object.get_base_url() }}{{ object.get_portal_url() }}\">View the appointment</a></p>\n"
+"    <p t-out=\"(object.type_id.company_id or user.company_id).name or ''\">Pet Care</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,name:pet_care_portal.mail_template_online_canceled_staff
+msgid "Appointments: Canceled Online, to the Doctor or Groomer"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,name:pet_care_portal.mail_template_online_canceled_owner
+msgid "Appointments: Canceled Online, to the Owner"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,name:pet_care_portal.mail_template_online_made_staff
+msgid "Appointments: Made Online, to the Doctor or Groomer"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,name:pet_care_portal.mail_template_online_made_owner
+msgid "Appointments: Made Online, to the Owner"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,name:pet_care_portal.mail_template_online_moved_staff
+msgid "Appointments: Moved Online, to the Doctor or Groomer"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,name:pet_care_portal.mail_template_online_moved_owner
+msgid "Appointments: Moved Online, to the Owner"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,description:pet_care_portal.mail_template_online_canceled_staff
+msgid ""
+"Sent to the doctor or groomer when a pet owner canceled an appointment "
+"online"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,description:pet_care_portal.mail_template_online_made_staff
+msgid ""
+"Sent to the doctor or groomer when a pet owner made an appointment online"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,description:pet_care_portal.mail_template_online_moved_staff
+msgid ""
+"Sent to the doctor or groomer when a pet owner moved an appointment online, "
+"also to the one who had it before"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,description:pet_care_portal.mail_template_online_canceled_owner
+msgid "Sent to the pet owner when they canceled an appointment online"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,description:pet_care_portal.mail_template_online_made_owner
+msgid "Sent to the pet owner when they made an appointment online"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,description:pet_care_portal.mail_template_online_moved_owner
+msgid "Sent to the pet owner when they moved an appointment online"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,subject:pet_care_portal.mail_template_online_moved_staff
+msgid ""
+"{{ object.pet_id.name }}: appointment moved to {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }}"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,subject:pet_care_portal.mail_template_online_canceled_staff
+msgid ""
+"{{ object.pet_id.name }}: appointment on {{ format_datetime(object.start, "
+"tz=object.type_id.resource_calendar_id.tz, dt_format='d MMMM y, HH:mm') }} "
+"canceled"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,subject:pet_care_portal.mail_template_online_made_staff
+msgid ""
+"{{ object.pet_id.name }}: new online appointment on {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }}"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,subject:pet_care_portal.mail_template_online_made_owner
+msgid ""
+"{{ object.pet_id.name }}: your appointment on {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }}"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,subject:pet_care_portal.mail_template_online_canceled_owner
+msgid ""
+"{{ object.pet_id.name }}: your appointment on {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }} is canceled"
+msgstr ""
+
+#. module: pet_care_portal
+#: model:mail.template,subject:pet_care_portal.mail_template_online_moved_owner
+msgid ""
+"{{ object.pet_id.name }}: your appointment was moved to {{ "
+"format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, "
+"dt_format='d MMMM y, HH:mm') }}"
+msgstr ""

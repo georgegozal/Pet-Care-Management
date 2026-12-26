@@ -97,6 +97,7 @@ class ResourceBooking(models.Model):
             .with_context(
                 mail_create_nosubscribe=True, tz=type_.resource_calendar_id.tz
             )
+            ._without_emails_of_odoo()
             .create(
                 {
                     "pet_id": pet.id,
@@ -111,7 +112,54 @@ class ResourceBooking(models.Model):
                 }
             )
         )
+        appointment._email_about_online_change("made")
         return appointment.with_env(self.env)
+
+    def _without_emails_of_odoo(self):
+        """For an online change, about which we send our own emails."""
+        # Also those who do not take appointments any more.
+        previous = self.with_context(active_test=False)._get_attendees()
+        return self.with_context(
+            is_online_change=True,
+            previous_attendee_ids=previous.ids,
+            mail_auto_subscribe_no_notify=True,
+        )
+
+    def _get_staff_to_email(self):
+        """The doctor or groomer it is with, unless they left."""
+        resources = self.combination_id.with_context(active_test=False).resource_ids
+        return resources.user_id.filtered("active").partner_id
+
+    def _email_about_online_change(self, change, previous_staff=None, **context):
+        """Tell the owner and the doctor or groomer, each in their own language.
+
+        ``previous_staff`` is who had it before: they are told too, also when they
+        no longer have it. The rest is for the templates.
+        """
+        self.ensure_one()
+        owner = self.pet_id.owner_id
+        staff = self._get_staff_to_email()
+        if previous_staff:
+            staff |= previous_staff
+        mails = self.env["mail.mail"]
+        for name, partners in (("owner", owner), ("staff", staff - owner)):
+            template = self.env.ref(
+                f"pet_care_portal.mail_template_online_{change}_{name}",
+                raise_if_not_found=False,
+            )
+            if not template:
+                continue
+            # With the logo and address of the company that the email is from.
+            template = template.with_company(self.type_id._get_online_company())
+            for partner in partners.filtered("email_normalized"):
+                mails |= mails.browse(
+                    template.with_context(lang=partner.lang, **context).send_mail(
+                        self.id,
+                        email_values={"recipient_ids": [Command.link(partner.id)]},
+                    )
+                )
+        # Not for a change that fails after all.
+        mails.send_after_commit()
 
     def _get_online_deadline(self):
         """Until when its owner can move or cancel it, in UTC."""
@@ -166,7 +214,7 @@ class ResourceBooking(models.Model):
 
         The time comes from the browser, so it is not trusted.
         """
-        appointment = self._check_online_change()
+        appointment = self._check_online_change()._without_emails_of_odoo()
         if start == appointment.start:
             # The form was sent twice.
             return
@@ -174,14 +222,27 @@ class ResourceBooking(models.Model):
             appointment._get_online_move_times().get(start),
             preferred=appointment.combination_id,
         )
+        previous_start = appointment.start
+        previous_staff_names = appointment._get_staff_names()
+        previous_staff = appointment._get_staff_to_email()
         appointment.write({"start": start, "combination_id": combination.id})
         if appointment.state != "confirmed":
             # Whoever chooses a time also agrees with it.
             appointment.action_confirm()
+        is_same_staff = previous_staff_names == appointment._get_staff_names()
+        appointment._email_about_online_change(
+            "moved",
+            previous_staff=previous_staff,
+            previous_start=previous_start,
+            previous_staff_names=None if is_same_staff else previous_staff_names,
+        )
 
     def _cancel_online(self):
         """Cancel it as the logged-in owner, or explain why not."""
-        self._check_online_change().action_cancel()
+        appointment = self._check_online_change()._without_emails_of_odoo()
+        # First, because canceling removes the time.
+        appointment._email_about_online_change("canceled")
+        appointment.action_cancel()
 
     def _replace_attendees(self, previous):
         res = super()._replace_attendees(previous)

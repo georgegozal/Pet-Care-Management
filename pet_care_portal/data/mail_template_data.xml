@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- To whom and in which language is decided in the code, for each of them.
+         A template that is deleted is not sent. -->
+    <record id="mail_template_online_made_owner" model="mail.template">
+        <field name="name">Appointments: Made Online, to the Owner</field>
+        <field name="model_id" ref="resource_booking.model_resource_booking" />
+        <field name="description">Sent to the pet owner when they made an appointment online</field>
+        <field name="subject">{{ object.pet_id.name }}: your appointment on {{ format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, dt_format='d MMMM y, HH:mm') }}</field>
+        <field name="email_from">{{ (object.type_id.company_id or user.company_id).email_formatted }}</field>
+        <field name="email_layout_xmlid">mail.mail_notification_light</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+<div>
+    <t t-set="tz" t-value="object.type_id.resource_calendar_id.tz"/>
+    <t t-set="staff" t-value="object._get_staff_names()"/>
+    <p>Hello <t t-out="object.pet_id.owner_id.name or ''">Anna Rossi</t>,</p>
+    <p>Your appointment is confirmed.</p>
+    <ul>
+        <li>Pet: <strong t-out="object.pet_id.name or ''">Rex</strong></li>
+        <li>Appointment type: <strong t-out="object.type_id.name or ''">Check-up</strong></li>
+        <li>Date and time: <strong t-out="format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')">Thursday 10 January 2030, 14:00</strong> (<t t-out="tz">Europe/Rome</t>)</li>
+        <li t-if="staff">With: <t t-out="staff">Giulia Bianchi</t></li>
+        <li t-if="object.location">Where: <t t-out="object.location">Via Roma 1</t></li>
+    </ul>
+    <p t-if="object.requester_advice" t-out="object.requester_advice"/>
+    <p><a t-attf-href="{{ object.get_base_url() }}{{ object.get_portal_url() }}">View the appointment</a></p>
+    <p t-out="(object.type_id.company_id or user.company_id).name or ''">Pet Care</p>
+</div>
+        </field>
+    </record>
+    <record id="mail_template_online_moved_owner" model="mail.template">
+        <field name="name">Appointments: Moved Online, to the Owner</field>
+        <field name="model_id" ref="resource_booking.model_resource_booking" />
+        <field name="description">Sent to the pet owner when they moved an appointment online</field>
+        <field name="subject">{{ object.pet_id.name }}: your appointment was moved to {{ format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, dt_format='d MMMM y, HH:mm') }}</field>
+        <field name="email_from">{{ (object.type_id.company_id or user.company_id).email_formatted }}</field>
+        <field name="email_layout_xmlid">mail.mail_notification_light</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+<div>
+    <t t-set="tz" t-value="object.type_id.resource_calendar_id.tz"/>
+    <t t-set="staff" t-value="object._get_staff_names()"/>
+    <p>Hello <t t-out="object.pet_id.owner_id.name or ''">Anna Rossi</t>,</p>
+    <p>Your appointment was moved.</p>
+    <p t-if="ctx.get('previous_staff_names')">It is now with <strong><t t-out="staff">Giulia Bianchi</t></strong> instead of <t t-out="ctx['previous_staff_names']">Marco Verdi</t>.</p>
+    <ul>
+        <li>Pet: <strong t-out="object.pet_id.name or ''">Rex</strong></li>
+        <li>Appointment type: <strong t-out="object.type_id.name or ''">Check-up</strong></li>
+        <li>Date and time: <strong t-out="format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')">Thursday 10 January 2030, 14:00</strong> (<t t-out="tz">Europe/Rome</t>)</li>
+        <li t-if="ctx.get('previous_start')">Before: <t t-out="format_datetime(ctx['previous_start'], tz=tz, dt_format='EEEE d MMMM y, HH:mm')">Wednesday 9 January 2030, 10:00</t></li>
+        <li t-if="staff">With: <t t-out="staff">Giulia Bianchi</t></li>
+        <li t-if="object.location">Where: <t t-out="object.location">Via Roma 1</t></li>
+    </ul>
+    <p t-if="object.requester_advice" t-out="object.requester_advice"/>
+    <p><a t-attf-href="{{ object.get_base_url() }}{{ object.get_portal_url() }}">View the appointment</a></p>
+    <p t-out="(object.type_id.company_id or user.company_id).name or ''">Pet Care</p>
+</div>
+        </field>
+    </record>
+    <record id="mail_template_online_canceled_owner" model="mail.template">
+        <field name="name">Appointments: Canceled Online, to the Owner</field>
+        <field name="model_id" ref="resource_booking.model_resource_booking" />
+        <field name="description">Sent to the pet owner when they canceled an appointment online</field>
+        <field name="subject">{{ object.pet_id.name }}: your appointment on {{ format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, dt_format='d MMMM y, HH:mm') }} is canceled</field>
+        <field name="email_from">{{ (object.type_id.company_id or user.company_id).email_formatted }}</field>
+        <field name="email_layout_xmlid">mail.mail_notification_light</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+<div>
+    <t t-set="tz" t-value="object.type_id.resource_calendar_id.tz"/>
+    <t t-set="staff" t-value="object._get_staff_names()"/>
+    <p>Hello <t t-out="object.pet_id.owner_id.name or ''">Anna Rossi</t>,</p>
+    <p>Your appointment is canceled.</p>
+    <ul>
+        <li>Pet: <strong t-out="object.pet_id.name or ''">Rex</strong></li>
+        <li>Appointment type: <strong t-out="object.type_id.name or ''">Check-up</strong></li>
+        <li>Date and time: <strong t-out="format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')">Thursday 10 January 2030, 14:00</strong> (<t t-out="tz">Europe/Rome</t>)</li>
+        <li t-if="staff">With: <t t-out="staff">Giulia Bianchi</t></li>
+    </ul>
+    <p><a t-attf-href="{{ object.get_base_url() }}{{ object.access_url }}">View the appointment</a></p>
+    <p t-out="(object.type_id.company_id or user.company_id).name or ''">Pet Care</p>
+</div>
+        </field>
+    </record>
+    <record id="mail_template_online_made_staff" model="mail.template">
+        <field name="name">Appointments: Made Online, to the Doctor or Groomer</field>
+        <field name="model_id" ref="resource_booking.model_resource_booking" />
+        <field name="description">Sent to the doctor or groomer when a pet owner made an appointment online</field>
+        <field name="subject">{{ object.pet_id.name }}: new online appointment on {{ format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, dt_format='d MMMM y, HH:mm') }}</field>
+        <field name="email_from">{{ (object.type_id.company_id or user.company_id).email_formatted }}</field>
+        <field name="email_layout_xmlid">mail.mail_notification_light</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+<div>
+    <t t-set="tz" t-value="object.type_id.resource_calendar_id.tz"/>
+    <t t-set="staff" t-value="object._get_staff_names()"/>
+    <p><t t-out="object.pet_id.owner_id.name or ''">Anna Rossi</t> made an appointment online.</p>
+    <ul>
+        <li>Pet: <strong t-out="object.pet_id.name or ''">Rex</strong></li>
+        <li>Appointment type: <strong t-out="object.type_id.name or ''">Check-up</strong></li>
+        <li>Date and time: <strong t-out="format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')">Thursday 10 January 2030, 14:00</strong> (<t t-out="tz">Europe/Rome</t>)</li>
+        <li t-if="staff">With: <t t-out="staff">Giulia Bianchi</t></li>
+    </ul>
+    <p><a t-attf-href="{{ object.get_base_url() }}/mail/view?model=resource.booking&amp;res_id={{ object.id }}">View the appointment</a></p>
+</div>
+        </field>
+    </record>
+    <record id="mail_template_online_moved_staff" model="mail.template">
+        <field name="name">Appointments: Moved Online, to the Doctor or Groomer</field>
+        <field name="model_id" ref="resource_booking.model_resource_booking" />
+        <field name="description">Sent to the doctor or groomer when a pet owner moved an appointment online, also to the one who had it before</field>
+        <field name="subject">{{ object.pet_id.name }}: appointment moved to {{ format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, dt_format='d MMMM y, HH:mm') }}</field>
+        <field name="email_from">{{ (object.type_id.company_id or user.company_id).email_formatted }}</field>
+        <field name="email_layout_xmlid">mail.mail_notification_light</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+<div>
+    <t t-set="tz" t-value="object.type_id.resource_calendar_id.tz"/>
+    <t t-set="staff" t-value="object._get_staff_names()"/>
+    <p><t t-out="object.pet_id.owner_id.name or ''">Anna Rossi</t> moved an appointment online.</p>
+    <p t-if="ctx.get('previous_staff_names')">It is now with <strong><t t-out="staff">Giulia Bianchi</t></strong> instead of <t t-out="ctx['previous_staff_names']">Marco Verdi</t>.</p>
+    <ul>
+        <li>Pet: <strong t-out="object.pet_id.name or ''">Rex</strong></li>
+        <li>Appointment type: <strong t-out="object.type_id.name or ''">Check-up</strong></li>
+        <li>Date and time: <strong t-out="format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')">Thursday 10 January 2030, 14:00</strong> (<t t-out="tz">Europe/Rome</t>)</li>
+        <li t-if="ctx.get('previous_start')">Before: <t t-out="format_datetime(ctx['previous_start'], tz=tz, dt_format='EEEE d MMMM y, HH:mm')">Wednesday 9 January 2030, 10:00</t></li>
+        <li t-if="staff">With: <t t-out="staff">Giulia Bianchi</t></li>
+    </ul>
+    <p><a t-attf-href="{{ object.get_base_url() }}/mail/view?model=resource.booking&amp;res_id={{ object.id }}">View the appointment</a></p>
+</div>
+        </field>
+    </record>
+    <record id="mail_template_online_canceled_staff" model="mail.template">
+        <field name="name">Appointments: Canceled Online, to the Doctor or Groomer</field>
+        <field name="model_id" ref="resource_booking.model_resource_booking" />
+        <field name="description">Sent to the doctor or groomer when a pet owner canceled an appointment online</field>
+        <field name="subject">{{ object.pet_id.name }}: appointment on {{ format_datetime(object.start, tz=object.type_id.resource_calendar_id.tz, dt_format='d MMMM y, HH:mm') }} canceled</field>
+        <field name="email_from">{{ (object.type_id.company_id or user.company_id).email_formatted }}</field>
+        <field name="email_layout_xmlid">mail.mail_notification_light</field>
+        <field name="auto_delete" eval="True" />
+        <field name="body_html" type="html">
+<div>
+    <t t-set="tz" t-value="object.type_id.resource_calendar_id.tz"/>
+    <t t-set="staff" t-value="object._get_staff_names()"/>
+    <p><t t-out="object.pet_id.owner_id.name or ''">Anna Rossi</t> canceled an appointment online.</p>
+    <ul>
+        <li>Pet: <strong t-out="object.pet_id.name or ''">Rex</strong></li>
+        <li>Appointment type: <strong t-out="object.type_id.name or ''">Check-up</strong></li>
+        <li>Date and time: <strong t-out="format_datetime(object.start, tz=tz, dt_format='EEEE d MMMM y, HH:mm')">Thursday 10 January 2030, 14:00</strong> (<t t-out="tz">Europe/Rome</t>)</li>
+        <li t-if="staff">With: <t t-out="staff">Giulia Bianchi</t></li>
+    </ul>
+    <p><a t-attf-href="{{ object.get_base_url() }}/mail/view?model=resource.booking&amp;res_id={{ object.id }}">View the appointment</a></p>
+</div>
+        </field>
+    </record>
+</odoo>

@@ -14,6 +14,7 @@
         "security/ir.model.access.csv",
         "security/portal_access.xml",
         "data/ir_config_parameter_data.xml",
+        "data/mail_template_data.xml",
         "views/portal_templates.xml",
         "views/online_appointment_templates.xml",
         "views/online_change_templates.xml",
