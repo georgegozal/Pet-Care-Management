@@ -46,6 +46,10 @@
         <field name="name">Canary</field>
         <field name="species_id" ref="animal.bird" />
     </record>
+    <record id="demo_breed_miniature_poodle" model="animal.breed">
+        <field name="name">Miniature Poodle</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
     <record id="demo_breed_siamese" model="animal.breed">
         <field name="name">Siamese</field>
         <field name="species_id" ref="animal.cat" />
@@ -115,18 +119,18 @@
         <field name="birth_date" eval="DateTime.today() - relativedelta(months=9)" />
         <field name="allergies">Shampoo with tea tree oil</field>
     </record>
-    <record id="demo_pet_otto" model="animal">
-        <field name="name">Otto</field>
+    <record id="demo_pet_biscotto" model="animal">
+        <field name="name">Biscotto</field>
         <field
             name="image"
             type="base64"
-            file="pet_care_management/demo/images/otto.png"
+            file="pet_care_management/demo/images/biscotto.png"
         />
         <field name="owner_id" ref="demo_owner_kennel" />
         <field name="species_id" ref="animal.dog" />
-        <field name="breed_id" ref="animal.dachshund" />
+        <field name="breed_id" ref="demo_breed_miniature_poodle" />
         <field name="gender">male</field>
-        <field name="weight">8.5</field>
+        <field name="weight">6</field>
         <field name="birth_date" eval="DateTime.today() - relativedelta(years=3, months=5)" />
         <field name="microchip_number">380260000000044</field>
     </record>
@@ -156,16 +160,16 @@
         <field name="name">Cat Flu and Panleukopenia</field>
     </record>
 
-    <!-- The next one is due a year later: Otto's soon, Lilla's at her coming
+    <!-- The next one is due a year later: Biscotto's soon, Lilla's at her coming
          appointment. Micio had his at the appointment of last week. -->
-    <record id="demo_vaccination_otto_rabies" model="pet.vaccination">
-        <field name="pet_id" ref="demo_pet_otto" />
+    <record id="demo_vaccination_biscotto_rabies" model="pet.vaccination">
+        <field name="pet_id" ref="demo_pet_biscotto" />
         <field name="type_id" ref="demo_vaccination_type_rabies" />
         <field name="doctor_id" ref="demo_user_doctor" />
         <field name="date" eval="DateTime.today() - relativedelta(years=1, days=-20)" />
     </record>
-    <record id="demo_vaccination_otto_distemper" model="pet.vaccination">
-        <field name="pet_id" ref="demo_pet_otto" />
+    <record id="demo_vaccination_biscotto_distemper" model="pet.vaccination">
+        <field name="pet_id" ref="demo_pet_biscotto" />
         <field name="type_id" ref="demo_vaccination_type_distemper" />
         <field name="doctor_id" ref="demo_user_doctor" />
         <field name="date" eval="DateTime.today() - relativedelta(months=5)" />

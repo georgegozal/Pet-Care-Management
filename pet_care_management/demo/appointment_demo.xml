@@ -66,8 +66,8 @@
         <field name="outcome">done</field>
     </record>
 
-    <record id="demo_appointment_otto_check_up" model="resource.booking">
-        <field name="pet_id" ref="demo_pet_otto" />
+    <record id="demo_appointment_biscotto_check_up" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_biscotto" />
         <field name="type_id" ref="demo_type_check_up" />
         <field name="combination_auto_assign" eval="False" />
         <field name="combination_id" ref="demo_combination_doctor" />
@@ -179,8 +179,8 @@
         />
     </record>
 
-    <record id="demo_appointment_otto_grooming" model="resource.booking">
-        <field name="pet_id" ref="demo_pet_otto" />
+    <record id="demo_appointment_biscotto_grooming" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_biscotto" />
         <field name="type_id" ref="demo_type_grooming" />
         <field name="combination_auto_assign" eval="False" />
         <field name="combination_id" ref="demo_combination_groomer" />
