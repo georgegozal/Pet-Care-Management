@@ -3,6 +3,7 @@ from . import (
     test_appointment_access,
     test_appointment_links,
     test_appointments,
+    test_demo,
     test_invoices,
     test_italian,
     test_online_appointment_race,

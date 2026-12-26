@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- A pet owner who can log in. The password is the same as the login. -->
+    <record
+        id="demo_user_owner"
+        model="res.users"
+        context="{'no_reset_password': True}"
+    >
+        <field name="partner_id" ref="pet_care_management.demo_owner_giulia" />
+        <field name="login">demo_owner</field>
+        <field name="password">demo_owner</field>
+        <field name="tz">Europe/Rome</field>
+        <field name="company_id" ref="pet_care_management.demo_company" />
+        <field
+            name="company_ids"
+            eval="[Command.set([ref('pet_care_management.demo_company')])]"
+        />
+        <field name="groups_id" eval="[Command.set([ref('base.group_portal')])]" />
+    </record>
+
+    <!-- Everything but surgery, which still needs a call. -->
+    <record
+        id="pet_care_management.demo_type_check_up"
+        model="resource.booking.type"
+    >
+        <field name="bookable_online" eval="True" />
+    </record>
+    <record
+        id="pet_care_management.demo_type_vaccination"
+        model="resource.booking.type"
+    >
+        <field name="bookable_online" eval="True" />
+    </record>
+    <record
+        id="pet_care_management.demo_type_grooming"
+        model="resource.booking.type"
+    >
+        <field name="bookable_online" eval="True" />
+    </record>
+
+    <!-- As if Giulia made it herself, so its organizer is the doctor. The dates
+         work like those of the other appointments: see appointment_demo.xml of pet_care_management. -->
+    <record
+        id="demo_appointment_titti_online"
+        model="resource.booking"
+        context="{'no_mail_to_attendees': True, 'tracking_disable': True}"
+    >
+        <field name="pet_id" ref="pet_care_management.demo_pet_titti" />
+        <field name="type_id" ref="pet_care_management.demo_type_check_up" />
+        <field name="combination_auto_assign" eval="False" />
+        <field
+            name="combination_id"
+            ref="pet_care_management.demo_combination_doctor"
+        />
+        <field name="user_id" ref="pet_care_management.demo_user_doctor" />
+        <field
+            name="start"
+            eval="DateTime.today().replace(minute=0, second=0, microsecond=0) + relativedelta(days=1, weekday=2, hour=9)"
+        />
+        <field name="is_online" eval="True" />
+        <field name="owner_note">She has been eating less since last week.</field>
+    </record>
+</odoo>

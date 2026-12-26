@@ -4,6 +4,9 @@ from odoo.modules.registry import Registry
 from odoo.service.model import retrying
 from odoo.tests import BaseCase, get_db_name, new_test_user, tagged
 
+# Also in a database that was made with another language.
+ENGLISH = {"lang": "en_US"}
+
 
 @tagged("post_install", "-at_install")
 class TestOnlineAppointmentRace(BaseCase):
@@ -115,13 +118,13 @@ class TestOnlineAppointmentRace(BaseCase):
 
     def _make(self, cr, owner, type_id):
         user_id, pet_id = owner
-        env = api.Environment(cr, user_id, {})
+        env = api.Environment(cr, user_id, ENGLISH)
         return env["resource.booking"]._make_online_appointment(
             pet_id, type_id, None, self.start, ""
         )
 
     def _move(self, cr, owner, appointment_id):
-        env = api.Environment(cr, owner[0], {})
+        env = api.Environment(cr, owner[0], ENGLISH)
         env["resource.booking"].browse(appointment_id)._move_online(self.start)
 
     def _assert_second_is_refused(self, first, second, message, change=None):

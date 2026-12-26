@@ -12,7 +12,25 @@ STAFF_NOTES = {
 }
 
 
-class PortalCase(HttpCase, PetCareCase):
+class PortalPageCase(HttpCase):
+    """Reads pages of the portal, as users whose password is their login."""
+
+    def _open(self, url, user=None):
+        """The page that this user, or a visitor without login, ends up on."""
+        self.authenticate(user and user.login, user and user.login)
+        response = self.url_open(url)
+        self.assertEqual(response.status_code, 200)
+        return response
+
+    def _text(self, url, user=None):
+        """What the page says, without the layout around it."""
+        page = html.fromstring(self._open(url, user).text)
+        content = page.xpath("//div[@id='wrap']")
+        self.assertTrue(content, "This is not a page of the portal")
+        return " ".join(content[0].text_content().split())
+
+
+class PortalCase(PortalPageCase, PetCareCase):
     """Owners with an account: a private one, another one, and two at a kennel."""
 
     @classmethod
@@ -46,20 +64,6 @@ class PortalCase(HttpCase, PetCareCase):
         if parent:
             user.partner_id.parent_id = parent
         return user
-
-    def _open(self, url, user=None):
-        """The page that this user, or a visitor without login, ends up on."""
-        self.authenticate(user and user.login, user and user.login)
-        response = self.url_open(url)
-        self.assertEqual(response.status_code, 200)
-        return response
-
-    def _text(self, url, user=None):
-        """What the page says, without the layout around it."""
-        page = html.fromstring(self._open(url, user).text)
-        content = page.xpath("//div[@id='wrap']")
-        self.assertTrue(content, "This is not a page of the portal")
-        return " ".join(content[0].text_content().split())
 
 
 class PortalAppointmentCase(PortalCase, AppointmentCase):

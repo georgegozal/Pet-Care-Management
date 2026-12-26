@@ -22,6 +22,9 @@
         "views/resource_booking_type_views.xml",
         "views/resource_booking_views.xml",
     ],
+    "demo": [
+        "demo/portal_demo.xml",
+    ],
     "assets": {
         "web.assets_tests": [
             "pet_care_portal/static/tests/tours/**/*",

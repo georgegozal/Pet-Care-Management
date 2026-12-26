@@ -27,6 +27,16 @@ def activate_italian(env):
     ).lang_install()
 
 
+def use_english(env):
+    """Let everyone read English, which most tests expect.
+
+    Odoo gives everyone the language that the database was made with.
+    """
+    env["res.lang"]._activate_lang("en_US")
+    env["ir.default"].set("res.partner", "lang", "en_US")
+    env["res.partner"].with_context(active_test=False).search([]).lang = "en_US"
+
+
 def untranslated(env, module):
     """The texts of the module that a user does not see in our Italian.
 
@@ -55,6 +65,7 @@ class PetCareCase(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        use_english(cls.env)
         cls.doctor = cls._new_staff("doctor")
         cls.groomer = cls._new_staff("groomer")
         cls.receptionist = cls._new_staff("receptionist")

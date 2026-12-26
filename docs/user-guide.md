@@ -16,6 +16,8 @@ The module must already be installed. That is a technical task, in steps 1 to 4 
 3. The doctor or groomer sees the pet, records the **services performed** and marks the visit as **done**.
 4. The receptionist makes the **sales order** and the **invoice**, and records the **payment**.
 
+With the module **Pet Care Management - Owner Portal**, owners can have an account. They then see their pets online, and make, move and cancel appointments themselves.
+
 | Role | Does |
 | --- | --- |
 | **Receptionist** | Owners, pets, appointments of everyone, invoices and payments |
@@ -43,6 +45,7 @@ The module must already be installed. That is a technical task, in steps 1 to 4 
 | [10. Payment methods](#10-payment-methods) | Administrator | Payments |
 | [11. Printed documents](#11-printed-documents) | Administrator | Printing |
 | [12. Electronic invoicing](#12-electronic-invoicing) | Administrator | Italy only |
+| [13. Online appointments](#13-online-appointments) | Administrator, manager | Owner portal only |
 
 ## 1. Company
 
@@ -205,6 +208,27 @@ Italy only. Leave **Fattura Elettronica mode** on **Demo** in **Invoicing > Conf
 
 To simulate sending, tick **Allow Odoo to process invoices** there and save. The steps for going live are in [step 15 of the setup guide](setup-guide.md#15-set-up-electronic-invoicing-and-sistema-tessera-sanitaria).
 
+## 13. Online appointments
+
+Only with the module **Pet Care Management - Owner Portal**. Until you do this, owners with an account only see their data and cannot make appointments. They can already move and cancel those that staff made.
+
+**What owners can book** (manager)
+
+1. Go to **Appointments > Types** and open a type.
+2. Tick **Bookable Online**, and save. Leave it off for what needs a call first, such as surgery.
+3. Check the **Modifications Deadline**. With 24:00, owners can make, move and cancel an appointment until 24 hours before it.
+
+**The limits** (administrator)
+
+Go to **Settings > Pets**, section **Online Appointments**:
+
+| Field | Meaning | Default |
+| --- | --- | --- |
+| **How Far Ahead** | Until how many days ahead owners can make an appointment | 60 |
+| **Limit per Owner** | How many coming online appointments an owner can have at a time | 5 |
+
+The invitations need the outgoing mail server of [step 4](#4-emails), and an address that owners can open from home. That is in [step 17 of the setup guide](setup-guide.md#17-set-up-the-owner-portal).
+
 ---
 
 # Part 2: Daily work
@@ -220,6 +244,32 @@ Receptionist or manager.
 5. Save.
 
 The button **Pets** on the contact shows all their pets.
+
+## Give an owner an account
+
+Receptionist or manager. Only with the owner portal. Owners cannot sign up by themselves.
+
+1. Open the contact of the owner and check the **Email**. Each account needs an address of its own.
+2. Use **Actions > Grant portal access**.
+3. Use **Grant Access** next to the name. The owner gets an email with a link to choose a password. It works for 6 days.
+
+| To do | How |
+| --- | --- |
+| The link is too old, or the email got lost | The same action, then **Re-Invite** |
+| The owner may not log in any more | The same action, then **Revoke Access**. The contact and the pets stay |
+| Several people of a company, such as a kennel, need an account | Create a contact for each person, with the kennel as their company, and invite those. They all see all pets of the kennel. Emails about its appointments go to the contact that is the **Owner** of the pet, so give the kennel an **Email** too |
+
+### What owners see and can change
+
+| | Owners see | Owners can change |
+| --- | --- | --- |
+| **Contact** | Their own | Their contact details, such as address and phone number |
+| **Pets** | Photo, species, breed, sex, neutered or not, age, weight, microchip number, allergies and vaccinations | Nothing |
+| **Coming appointments** | Type, time, and who it is with | Make, move and cancel them until the deadline, also those that staff made. Write messages on them |
+| **Past appointments** | Also the outcome and the services performed, without prices | Only write messages |
+| **Orders and invoices** | Their own, to download, and whether they are paid | Only accept or reject a quotation that you sent them |
+
+**Owners never see medical notes, handling notes or internal notes.** They only see what belongs to them. If a pet gets a new owner, the previous one no longer sees it. Archived pets are not shown.
 
 ## Register a pet
 
@@ -271,6 +321,19 @@ An owner with two pets needs two appointments.
 | Give it to someone else | Untick **Auto-assigned**, change **Doctor or Groomer** and save |
 | Take it out of the calendar until there is a new time | **Unschedule**. Later use **Schedule** to choose a time |
 | Cancel it | **Cancel** |
+
+## Follow online appointments
+
+Only with the owner portal. An online appointment is confirmed straight away, by the same rules for working hours and free time as yours. Nobody has to approve it.
+
+1. Go to **Appointments > Appointments**, switch from the calendar to the list at the top right, and use the filter **Online Appointments**. It finds those that owners made themselves, also when staff moved them later.
+2. Open one. **Note from the Owner** says why they come, if they wrote something.
+
+- When an owner makes, moves or cancels an appointment online, the owner and the doctor or groomer both get an email.
+- Canceled appointments are archived, so the filter and the reporting leave them out.
+- After the deadline the owner is told to call. Staff can still move or cancel it.
+- To write to the owner, use **Send message** on the appointment. The owner reads it on the page of the appointment, and can answer there. **Log note** is only for staff.
+- To see how many appointments were made online, go to **Appointments > Reporting** and group by **Online Appointment**.
 
 ## Treat or groom the pet
 
@@ -378,6 +441,19 @@ Use a test database. Log in as each role, not only as administrator: that is how
 | 10 | Receptionist | Confirm the invoices and use **Pay** | They are paid |
 | 11 | Manager | Open **Appointments > Reporting** | The visit is counted as Done |
 
+## Extra tests for the owner portal
+
+Use an email address of your own for the owner, and a private window to log in as them.
+
+| | Log in as | Do | Check |
+| --- | --- | --- | --- |
+| 1 | Receptionist | Use **Grant portal access** on the owner of the dog | The invitation arrives |
+| 2 | Owner | Follow the link and choose a password | The dog is under **Pets**, without medical notes or handling notes |
+| 3 | Owner | Use **Make an Appointment** | Only the types that are **Bookable Online** are offered |
+| 4 | Owner | Choose a time of a day after tomorrow and add a note | It is confirmed, and two emails are sent: to the owner and to the doctor |
+| 5 | Receptionist | Use the filter **Online Appointments** in the list of appointments | The appointment is there, with the note |
+| 6 | Owner | Move the appointment, then cancel it | Both work, with an email each time |
+
 ## Extra tests for Italy
 
 The amounts are for the sample prices.
@@ -423,6 +499,18 @@ Go to **Invoicing > Customers > Invoices** and create an invoice for the private
 | Health details cannot be changed | Only doctors can | Give the user the **Doctor** role too |
 | The owner got no email | No email address, no outgoing server, or booked less than a day ahead | Check the contact and [step 4](#4-emails) |
 
+## Owner portal
+
+| What you see | Why | What to do |
+| --- | --- | --- |
+| **Grant Access** is not offered | The email address is missing, not valid, or used by another user | Correct it on the contact |
+| The invitation did not arrive | No outgoing server, or a wrong address | Check [step 4](#4-emails), then **Re-Invite** |
+| The link in an email does not open | It leads to an address that only works inside the business | See [step 17 of the setup guide](setup-guide.md#17-set-up-the-owner-portal) |
+| The owner sees no pets | The account is on another contact than the pets | Check **Owner** on the pet, and the company of the contact |
+| **Make an Appointment** is missing | The owner has no pet, or no type can be booked online with someone who has a user | Check **Bookable Online**, the combinations of the type, and the **User** on their resource |
+| There are no free times | Nobody works or is free between the deadline and the last day that owners can book | Check the working schedules, the **Modifications Deadline** and **How Far Ahead** |
+| The owner reached the limit | They have too many coming online appointments | Make the appointment for them, or raise **Limit per Owner** |
+
 ## Billing
 
 | What you see | Why | What to do |
@@ -449,4 +537,4 @@ Go to **Invoicing > Customers > Invoices** and create an invoice for the private
 
 # Ask the accountant
 
-For Italy, go through the [questions for the accountant](setup-guide.md#17-ask-your-accountant-before-going-live) before the first real invoice.
+For Italy, go through the [questions for the accountant](setup-guide.md#18-ask-your-accountant-before-going-live) before the first real invoice.

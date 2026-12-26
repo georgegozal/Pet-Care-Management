@@ -2,7 +2,7 @@
 
 Only want to try the app? [Start the demo](../README.md#try-it) instead: it needs none of these steps.
 
-How to install Pet Care Management on Odoo 18.0 Community and set it up, from an empty database to the first paid invoice. Do the steps in order: later ones need the earlier ones. The administrator can also do the steps of a manager. Before you use it for real, go through the [questions for the accountant](#17-ask-your-accountant-before-going-live).
+How to install Pet Care Management on Odoo 18.0 Community and set it up, from an empty database to the first paid invoice and the first online appointment. Do the steps in order: later ones need the earlier ones. The administrator can also do the steps of a manager. Before you use it for real, go through the [questions for the accountant](#18-ask-your-accountant-before-going-live).
 
 The [configuration and user guide](user-guide.md) has the configuration in short steps, how to work with the app every day, a test and solutions to common problems. This guide has the installation and the details.
 
@@ -61,10 +61,15 @@ addons_path =
 Create a new database with the module:
 
 ```sh
-odoo-bin -c /path/to/odoo.conf -d pet_care -i pet_care_l10n_it --without-demo=all
+odoo-bin -c /path/to/odoo.conf -d pet_care -i pet_care_l10n_it,pet_care_portal --without-demo=all
 ```
 
-`pet_care_l10n_it` adds the Italian taxes and installs `pet_care_management` with it. Outside Italy, use `-i pet_care_management` instead.
+| Module | Leave it out |
+| --- | --- |
+| `pet_care_l10n_it` | Outside Italy. It adds the Italian taxes |
+| `pet_care_portal` | If owners do not get an account. It can be added later, in the same way |
+
+`pet_care_management` is installed with either of them. Without both, use `-i pet_care_management`.
 
 The modules it depends on are installed with it. Keep `--without-demo=all`: without it, the database gets Odoo's sample data and our [demo](../README.md#try-it), with users whose passwords everyone knows. There is no upgrade path from the Odoo 17.0 version: use a new database.
 
@@ -184,7 +189,7 @@ An appointment is only accepted when the doctor or groomer is working and free. 
 3. Go to **Appointments > Combinations** and create one for each doctor and groomer, with their resource in it. Add a second resource only if something else, such as a room, must be free at the same time. Keep to one combination per person: the reporting groups appointments by combination.
 4. Go to **Appointments > Types** and create one for each kind of visit, such as "Check-up". Set its **Duration**, choose the opening hours as its **Availability Calendar**, and add the combinations of everyone who does it.
 
-Appointments made by staff are confirmed straight away. The **Modifications Deadline** of a type only limits owners: staff can always reschedule or cancel.
+Appointments made by staff are confirmed straight away. The **Modifications Deadline** of a type only limits owners: staff can always reschedule or cancel. Which types owners can book online is set in [step 17](#17-set-up-the-owner-portal).
 
 Owners get an email reminder one day before the appointment. New types have it under **Default reminders** as **Email - 1 Days**. Add it yourself to types that existed before, and change or remove it there. The doctor or groomer gets the same email. Nothing is sent to owners without an email address, or for appointments booked less than a day ahead. The emails need the outgoing mail server from step 13.
 
@@ -292,7 +297,55 @@ With the sample prices the invoices are €40 and €30. The [configuration and 
 
 Doctors and groomers record the **Services Performed** on their appointments, without prices. A receptionist or manager then uses **Create Sales Order** on the appointment. To bill several appointments together, select them in the list of **Appointments**, where the filter **To Bill** finds those still without an order: each owner gets one order. Once an order exists, **Open Sales Order** takes its place, and services are changed on the order. If the order is canceled, its appointments can be billed again. If it was already invoiced, cancel its invoice first, or credit it and use **Set to Quotation** on the order.
 
-## 17. Ask your accountant before going live
+## 17. Set up the owner portal
+
+This needs the module `pet_care_portal`. Owners with an account see their pets, appointments and invoices, and make, move and cancel appointments themselves. Nothing can be made online until you do these steps. They need the staff, working hours and appointment types of step 11 and the outgoing mail server of step 13.
+
+### Make it reachable
+
+The emails link to the address in **Settings > Technical > Parameters > System Parameters**, under `web.base.url`, in developer mode. Owners must be able to open it from home, so for real use it has to be a public address with HTTPS. How to do that is in the [Odoo documentation](https://www.odoo.com/documentation/18.0/administration/on_premise/deploy.html).
+
+Odoo changes it to the address at which an administrator last logged in. To prevent that, add a parameter `web.base.url.freeze` with the value `True`.
+
+For the test at the end of this step, `http://localhost:8069` is enough: open the links on the same computer.
+
+### Choose what can be booked online
+
+As a manager, go to **Appointments > Types** and open each type that owners can book:
+
+1. Tick **Bookable Online**. It is off by default, so that a type such as surgery still needs a call.
+2. Check the **Modifications Deadline**. With 24:00, owners can make, move and cancel an appointment until 24 hours before it. After that they have to call.
+3. Check under **Resource combinations** that everyone who does it is there, and that their resource has a **User**. Owners cannot choose someone without one.
+
+Owners see the name of the type, its **Location** and its **Requester Advice**, so check those too.
+
+### Set the limits
+
+As the administrator, go to **Settings > Pets > Online Appointments**:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **How Far Ahead** | 60 days | Until when owners can make an appointment |
+| **Limit per Owner** | 5 | How many coming online appointments an owner can have. The accounts of a company, such as a kennel, count together. Appointments made by staff do not count |
+
+### Invite the first owner
+
+There is no way to sign up without an invitation. The module sets this when it is installed: leave **Customer Account** in **Settings > General Settings** on **On invitation**.
+
+Use your own email address for this first one, so that you can follow the whole way:
+
+1. As a receptionist, go to **Sales > Orders > Customers** and open an owner with a pet, such as the one from step 16. Set the **Email** to an address of yours that no other user has.
+2. Use **Actions > Grant portal access**, and **Grant Access** next to the name. Odoo sends the invitation.
+3. Log out, or open a private window. Open the link in the email within 6 days, and choose a password.
+4. You see the pages of the owner. Use **Make an Appointment**, choose the pet and the type, and use **Show Free Times**.
+5. Choose a time and use **Make Appointment**. It says **Your appointment is confirmed.**, and the owner gets an email. So does the doctor or groomer.
+6. As the receptionist, go to **Appointments > Appointments**, switch from the calendar to the list at the top right, and use the filter **Online Appointments**. The new one is there.
+
+If **Make an Appointment** is missing or there are no free times, see [when something is wrong](user-guide.md#owner-portal). What owners see, and how to work with it every day, is in the [configuration and user guide](user-guide.md#give-an-owner-an-account).
+
+To change the text of the emails about online changes, open **Appointments: Made Online, to the Owner** and the others like it in **Settings > Technical > Email > Email Templates**, in developer mode.
+
+## 18. Ask your accountant before going live
 
 For Italy. The module follows the rules as we understand them, and is not tax advice. Have an accountant confirm each point before the first real invoice:
 
@@ -334,10 +387,10 @@ The tests fail when a text has no Italian translation, or when another module's 
 ## Running the tests
 
 ```sh
-odoo-bin -c /path/to/odoo.conf -d pet_care_test -i pet_care_l10n_it --test-tags /pet_care_management,/pet_care_l10n_it --without-demo=all --stop-after-init
+odoo-bin -c /path/to/odoo.conf -d pet_care_test -i pet_care_l10n_it,pet_care_portal --test-tags /pet_care_management,/pet_care_l10n_it,/pet_care_portal --without-demo=all --stop-after-init
 ```
 
-Use a new database, without demo data: the tests of `pet_care_l10n_it` load the Italian accounting data. To check that `pet_care_management` works on its own, install and test only that one.
+Use a new database, without demo data: the tests of `pet_care_l10n_it` load the Italian accounting data. To check that `pet_care_management` works on its own, install and test only that one. One test of the portal uses a browser and is skipped without Google Chrome.
 
 The demo data has its own tests, which only run when you ask for them. Start the demo from scratch, because they expect the appointments to lie around today, and then:
 

@@ -16,6 +16,14 @@ An Odoo 18.0 Community app for a business that treats and grooms animals, and bi
   <img src="docs/images/invoice.png" alt="A paid invoice with ENPAV and VAT" width="270">
 </p>
 
+What a pet owner sees after logging in:
+
+<p align="center">
+  <img src="docs/images/portal-pet.png" alt="The page of a pet with its details, vaccinations and appointments" width="270">
+  <img src="docs/images/portal-free-times.png" alt="Choosing a doctor and a free time for an online appointment" width="270">
+  <img src="docs/images/portal-appointment.png" alt="A confirmed appointment that can still be moved or canceled" width="270">
+</p>
+
 ## Modules
 
 | Module | What it does |
@@ -57,8 +65,11 @@ The first start takes a few minutes. When it says `Starting the demo`, open <htt
 | Receptionist | `demo_receptionist` |
 | Manager | `demo_manager` |
 | Administrator | `admin` |
+| Pet owner | `demo_owner` |
 
 Happy Paws is a small Italian business with owners, pets, appointments from last week and for the coming days, and paid and unpaid invoices. One visit is still to bill: log in as the receptionist, and use the filter **To Bill** in **Appointments**. The other contacts and products are Odoo's own sample data.
+
+To see what a pet owner sees, log in as `demo_owner`, in a private window if you want to stay logged in as staff. This is Giulia Rossi, who has a cat and a canary. She can make an appointment online for everything but surgery. The receptionist finds it in the list of **Appointments** with the filter **Online Appointments**.
 
 - **Stop** it with Ctrl+C. What you changed is still there the next time.
 - **Start over**, with appointments around today again: `docker compose down --volumes`, and then `docker compose up`. This deletes what you changed in the demo.
@@ -73,13 +84,13 @@ The demo is only for trying things out, because everyone knows its passwords. It
 git clone --recurse-submodules https://github.com/georgegozal/Pet-Care-Management.git
 ```
 
-Then follow the [setup guide](docs/setup-guide.md), from an empty database to the first paid invoice. For daily work, and to configure the app without technical knowledge, there is the [configuration and user guide](docs/user-guide.md).
+Then follow the [setup guide](docs/setup-guide.md), from an empty database to the first paid invoice and the first online appointment. For daily work, and to configure the app without technical knowledge, there is the [configuration and user guide](docs/user-guide.md).
 
-In Italy, have an accountant answer [these questions](docs/setup-guide.md#17-ask-your-accountant-before-going-live) before going live.
+In Italy, have an accountant answer [these questions](docs/setup-guide.md#18-ask-your-accountant-before-going-live) before going live.
 
 ## Planned
 
-- **Phase 2**: website, and the guide and demo for the owner portal
+- **Phase 2**: website
 - **Phase 3**: shop, stock, online payment and Point of Sale
 
 See the [open issues](https://github.com/georgegozal/Pet-Care-Management/issues) for what is being worked on. There is no upgrade path from the Odoo 17.0 version.
