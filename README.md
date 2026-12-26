@@ -34,6 +34,17 @@ What a pet owner sees after logging in:
 
 The OCA modules they need are included as git submodules in `oca`.
 
+## Pro modules
+
+More modules build on this app. They are not in this repository, and neither is their code. [Contact me](https://georgegozal.github.io) if you are interested.
+
+- **Grooming record**: before and after photos for each grooming appointment, and notes on coat and style for the next time. Owners see the photos on their page, never the notes
+
+<p align="center">
+  <img src="docs/images/pro-grooming-record.png" alt="A groomer's record of a poodle: notes on coat and style, with before and after photos" width="400">
+  <img src="docs/images/pro-grooming-photos.png" alt="The owner's page of a grooming appointment, with the before and after photos" width="400">
+</p>
+
 ## Roles
 
 - **Doctor**: treats pets
