@@ -4,6 +4,11 @@
          out of it. It has no accounting data here: that depends on the country. -->
     <record id="demo_company" model="res.company">
         <field name="name">Happy Paws</field>
+        <field
+            name="logo"
+            type="base64"
+            file="pet_care_management/demo/images/happy_paws.png"
+        />
         <field name="street">Via Torino 12</field>
         <field name="zip">20123</field>
         <field name="city">Milano</field>

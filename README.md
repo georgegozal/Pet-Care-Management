@@ -88,10 +88,7 @@ Then follow the [setup guide](docs/setup-guide.md), from an empty database to th
 
 In Italy, have an accountant answer [these questions](docs/setup-guide.md#18-ask-your-accountant-before-going-live) before going live.
 
-## Planned
-
-- **Phase 2**: website
-- **Phase 3**: shop, stock, online payment and Point of Sale
+## Status
 
 See the [open issues](https://github.com/georgegozal/Pet-Care-Management/issues) for what is being worked on. There is no upgrade path from the Odoo 17.0 version.
 

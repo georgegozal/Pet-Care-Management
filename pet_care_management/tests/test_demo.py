@@ -38,6 +38,9 @@ class TestDemo(TransactionCase):
                     ["receptionist", "manager"] if role == "manager" else [role],
                 )
 
+    def test_the_business_has_a_logo_of_its_own(self):
+        self.assertFalse(self._as("manager").company.uses_default_logo)
+
     def test_there_are_private_owners_and_a_company(self):
         owners = self._as("receptionist")["animal"].search([]).owner_id
         self.assertIn(True, owners.mapped("is_company"))
