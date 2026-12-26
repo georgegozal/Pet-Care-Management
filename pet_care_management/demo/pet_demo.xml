@@ -42,29 +42,40 @@
         <field name="email">info@cascinaverde.example.com</field>
     </record>
 
-    <record id="demo_breed_european_shorthair" model="animal.breed">
-        <field name="name">European Shorthair</field>
+    <record id="demo_breed_canary" model="animal.breed">
+        <field name="name">Canary</field>
+        <field name="species_id" ref="animal.bird" />
+    </record>
+    <record id="demo_breed_siamese" model="animal.breed">
+        <field name="name">Siamese</field>
         <field name="species_id" ref="animal.cat" />
     </record>
 
-    <record id="demo_pet_luna" model="animal">
-        <field name="name">Luna</field>
+    <record id="demo_pet_titti" model="animal">
+        <field name="name">Titti</field>
+        <field
+            name="image"
+            type="base64"
+            file="pet_care_management/demo/images/titti.png"
+        />
         <field name="owner_id" ref="demo_owner_giulia" />
-        <field name="species_id" ref="animal.dog" />
-        <field name="breed_id" ref="animal.labrador" />
+        <field name="species_id" ref="animal.bird" />
+        <field name="breed_id" ref="demo_breed_canary" />
         <field name="gender">female</field>
-        <field name="neutered" eval="True" />
-        <field name="weight">27.5</field>
+        <field name="weight">0.02</field>
         <field name="birth_date" eval="DateTime.today() - relativedelta(years=4, months=2)" />
-        <field name="microchip_number">380260000000011</field>
-        <field name="allergies">Chicken</field>
-        <field name="medical_notes">Mild hip dysplasia. Check the weight at every visit.</field>
+        <field name="medical_notes">Her nails grow too long. Check them at every visit.</field>
     </record>
     <record id="demo_pet_micio" model="animal">
         <field name="name">Micio</field>
+        <field
+            name="image"
+            type="base64"
+            file="pet_care_management/demo/images/micio.png"
+        />
         <field name="owner_id" ref="demo_owner_giulia" />
         <field name="species_id" ref="animal.cat" />
-        <field name="breed_id" ref="demo_breed_european_shorthair" />
+        <field name="breed_id" ref="demo_breed_siamese" />
         <field name="gender">male</field>
         <field name="neutered" eval="True" />
         <field name="weight">4.8</field>
@@ -72,8 +83,13 @@
         <field name="microchip_number">380260000000022</field>
         <field name="handling_notes">Scratches when held by the paws. Use a towel.</field>
     </record>
-    <record id="demo_pet_rocky" model="animal">
-        <field name="name">Rocky</field>
+    <record id="demo_pet_rex" model="animal">
+        <field name="name">Rex</field>
+        <field
+            name="image"
+            type="base64"
+            file="pet_care_management/demo/images/rex.png"
+        />
         <field name="owner_id" ref="demo_owner_marco" />
         <field name="species_id" ref="animal.dog" />
         <field name="breed_id" ref="animal.german_shepard" />
@@ -84,33 +100,48 @@
         <field name="handling_notes">Nervous around other dogs. Needs a muzzle.</field>
         <field name="medical_notes">Recurring ear infections, last treated in spring.</field>
     </record>
-    <record id="demo_pet_bella" model="animal">
-        <field name="name">Bella</field>
+    <record id="demo_pet_ciro" model="animal">
+        <field name="name">Ciro</field>
+        <field
+            name="image"
+            type="base64"
+            file="pet_care_management/demo/images/ciro.png"
+        />
         <field name="owner_id" ref="demo_owner_elena" />
         <field name="species_id" ref="animal.dog" />
-        <field name="breed_id" ref="animal.yorkshire_terrier" />
-        <field name="gender">female</field>
-        <field name="weight">3.1</field>
+        <field name="breed_id" ref="animal.french_bulldog" />
+        <field name="gender">male</field>
+        <field name="weight">9.5</field>
         <field name="birth_date" eval="DateTime.today() - relativedelta(months=9)" />
         <field name="allergies">Shampoo with tea tree oil</field>
     </record>
-    <record id="demo_pet_argo" model="animal">
-        <field name="name">Argo</field>
+    <record id="demo_pet_otto" model="animal">
+        <field name="name">Otto</field>
+        <field
+            name="image"
+            type="base64"
+            file="pet_care_management/demo/images/otto.png"
+        />
         <field name="owner_id" ref="demo_owner_kennel" />
         <field name="species_id" ref="animal.dog" />
-        <field name="breed_id" ref="animal.siberian_husky" />
+        <field name="breed_id" ref="animal.dachshund" />
         <field name="gender">male</field>
-        <field name="weight">24</field>
+        <field name="weight">8.5</field>
         <field name="birth_date" eval="DateTime.today() - relativedelta(years=3, months=5)" />
         <field name="microchip_number">380260000000044</field>
     </record>
-    <record id="demo_pet_kira" model="animal">
-        <field name="name">Kira</field>
+    <record id="demo_pet_lilla" model="animal">
+        <field name="name">Lilla</field>
+        <field
+            name="image"
+            type="base64"
+            file="pet_care_management/demo/images/lilla.png"
+        />
         <field name="owner_id" ref="demo_owner_kennel" />
         <field name="species_id" ref="animal.dog" />
-        <field name="breed_id" ref="animal.siberian_husky" />
+        <field name="breed_id" ref="animal.beagle" />
         <field name="gender">female</field>
-        <field name="weight">19.5</field>
+        <field name="weight">11</field>
         <field name="birth_date" eval="DateTime.today() - relativedelta(years=1, months=11)" />
         <field name="microchip_number">380260000000055</field>
     </record>
@@ -125,22 +156,22 @@
         <field name="name">Cat Flu and Panleukopenia</field>
     </record>
 
-    <!-- The next one is due a year later: Luna's soon, Kira's at her coming
+    <!-- The next one is due a year later: Otto's soon, Lilla's at her coming
          appointment. Micio had his at the appointment of last week. -->
-    <record id="demo_vaccination_luna_rabies" model="pet.vaccination">
-        <field name="pet_id" ref="demo_pet_luna" />
+    <record id="demo_vaccination_otto_rabies" model="pet.vaccination">
+        <field name="pet_id" ref="demo_pet_otto" />
         <field name="type_id" ref="demo_vaccination_type_rabies" />
         <field name="doctor_id" ref="demo_user_doctor" />
         <field name="date" eval="DateTime.today() - relativedelta(years=1, days=-20)" />
     </record>
-    <record id="demo_vaccination_luna_distemper" model="pet.vaccination">
-        <field name="pet_id" ref="demo_pet_luna" />
+    <record id="demo_vaccination_otto_distemper" model="pet.vaccination">
+        <field name="pet_id" ref="demo_pet_otto" />
         <field name="type_id" ref="demo_vaccination_type_distemper" />
         <field name="doctor_id" ref="demo_user_doctor" />
         <field name="date" eval="DateTime.today() - relativedelta(months=5)" />
     </record>
-    <record id="demo_vaccination_rocky_rabies" model="pet.vaccination">
-        <field name="pet_id" ref="demo_pet_rocky" />
+    <record id="demo_vaccination_rex_rabies" model="pet.vaccination">
+        <field name="pet_id" ref="demo_pet_rex" />
         <field name="type_id" ref="demo_vaccination_type_rabies" />
         <field name="doctor_id" ref="demo_user_doctor" />
         <field name="date" eval="DateTime.today() - relativedelta(months=8)" />
@@ -151,8 +182,8 @@
         <field name="doctor_id" ref="demo_user_doctor" />
         <field name="date" eval="DateTime.today() + relativedelta(days=-7, weekday=3)" />
     </record>
-    <record id="demo_vaccination_kira_rabies" model="pet.vaccination">
-        <field name="pet_id" ref="demo_pet_kira" />
+    <record id="demo_vaccination_lilla_rabies" model="pet.vaccination">
+        <field name="pet_id" ref="demo_pet_lilla" />
         <field name="type_id" ref="demo_vaccination_type_rabies" />
         <field name="doctor_id" ref="demo_user_doctor" />
         <field name="date" eval="DateTime.today() - relativedelta(years=1, days=-10)" />

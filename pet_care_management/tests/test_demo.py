@@ -43,6 +43,11 @@ class TestDemo(TransactionCase):
         self.assertIn(True, owners.mapped("is_company"))
         self.assertGreater(len(owners.filtered(lambda one: not one.is_company)), 1)
 
+    def test_every_pet_has_a_picture(self):
+        pets = self._as("receptionist")["animal"].search([])
+        self.assertTrue(pets)
+        self.assertFalse(pets.filtered(lambda one: not one.image).mapped("name"))
+
     def test_pets_have_health_details_and_vaccinations(self):
         pets = self._as("doctor")["animal"].search([])
         for name in (

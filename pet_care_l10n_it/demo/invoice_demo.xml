@@ -12,10 +12,10 @@
     >
         <value
             eval="[
-            ref('pet_care_management.demo_appointment_luna_check_up'),
-            ref('pet_care_management.demo_appointment_rocky_check_up'),
-            ref('pet_care_management.demo_appointment_bella_grooming'),
-            ref('pet_care_management.demo_appointment_argo_check_up'),
+            ref('pet_care_management.demo_appointment_titti_check_up'),
+            ref('pet_care_management.demo_appointment_rex_check_up'),
+            ref('pet_care_management.demo_appointment_ciro_grooming'),
+            ref('pet_care_management.demo_appointment_otto_check_up'),
         ]"
         />
     </function>

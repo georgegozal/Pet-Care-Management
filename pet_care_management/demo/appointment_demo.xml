@@ -8,8 +8,8 @@
 <odoo context="{'no_mail_to_attendees': True, 'tracking_disable': True}">
 
     <!-- Past -->
-    <record id="demo_appointment_luna_check_up" model="resource.booking">
-        <field name="pet_id" ref="demo_pet_luna" />
+    <record id="demo_appointment_titti_check_up" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_titti" />
         <field name="type_id" ref="demo_type_check_up" />
         <field name="combination_auto_assign" eval="False" />
         <field name="combination_id" ref="demo_combination_doctor" />
@@ -27,8 +27,8 @@
         <field name="outcome">done</field>
     </record>
 
-    <record id="demo_appointment_rocky_check_up" model="resource.booking">
-        <field name="pet_id" ref="demo_pet_rocky" />
+    <record id="demo_appointment_rex_check_up" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_rex" />
         <field name="type_id" ref="demo_type_check_up" />
         <field name="combination_auto_assign" eval="False" />
         <field name="combination_id" ref="demo_combination_doctor" />
@@ -47,8 +47,8 @@
         <field name="outcome">done</field>
     </record>
 
-    <record id="demo_appointment_bella_grooming" model="resource.booking">
-        <field name="pet_id" ref="demo_pet_bella" />
+    <record id="demo_appointment_ciro_grooming" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_ciro" />
         <field name="type_id" ref="demo_type_grooming" />
         <field name="combination_auto_assign" eval="False" />
         <field name="combination_id" ref="demo_combination_groomer" />
@@ -66,8 +66,8 @@
         <field name="outcome">done</field>
     </record>
 
-    <record id="demo_appointment_argo_check_up" model="resource.booking">
-        <field name="pet_id" ref="demo_pet_argo" />
+    <record id="demo_appointment_otto_check_up" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_otto" />
         <field name="type_id" ref="demo_type_check_up" />
         <field name="combination_auto_assign" eval="False" />
         <field name="combination_id" ref="demo_combination_doctor" />
@@ -105,8 +105,8 @@
         <field name="outcome">done</field>
     </record>
 
-    <record id="demo_appointment_rocky_grooming" model="resource.booking">
-        <field name="pet_id" ref="demo_pet_rocky" />
+    <record id="demo_appointment_rex_grooming" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_rex" />
         <field name="type_id" ref="demo_type_grooming" />
         <field name="combination_auto_assign" eval="False" />
         <field name="combination_id" ref="demo_combination_groomer" />
@@ -131,8 +131,8 @@
         />
     </record>
 
-    <record id="demo_appointment_luna_grooming" model="resource.booking">
-        <field name="pet_id" ref="demo_pet_luna" />
+    <record id="demo_appointment_titti_grooming" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_titti" />
         <field name="type_id" ref="demo_type_grooming" />
         <field name="combination_auto_assign" eval="False" />
         <field name="combination_id" ref="demo_combination_groomer" />
@@ -143,8 +143,8 @@
         />
     </record>
 
-    <record id="demo_appointment_kira_vaccination" model="resource.booking">
-        <field name="pet_id" ref="demo_pet_kira" />
+    <record id="demo_appointment_lilla_vaccination" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_lilla" />
         <field name="type_id" ref="demo_type_vaccination" />
         <field name="combination_auto_assign" eval="False" />
         <field name="combination_id" ref="demo_combination_doctor" />
@@ -155,8 +155,8 @@
         />
     </record>
 
-    <record id="demo_appointment_rocky_surgery" model="resource.booking">
-        <field name="pet_id" ref="demo_pet_rocky" />
+    <record id="demo_appointment_rex_surgery" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_rex" />
         <field name="type_id" ref="demo_type_surgery" />
         <field name="combination_auto_assign" eval="False" />
         <field name="combination_id" ref="demo_combination_doctor" />
@@ -167,8 +167,8 @@
         />
     </record>
 
-    <record id="demo_appointment_bella_check_up" model="resource.booking">
-        <field name="pet_id" ref="demo_pet_bella" />
+    <record id="demo_appointment_ciro_check_up" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_ciro" />
         <field name="type_id" ref="demo_type_check_up" />
         <field name="combination_auto_assign" eval="False" />
         <field name="combination_id" ref="demo_combination_doctor" />
@@ -179,8 +179,8 @@
         />
     </record>
 
-    <record id="demo_appointment_argo_grooming" model="resource.booking">
-        <field name="pet_id" ref="demo_pet_argo" />
+    <record id="demo_appointment_otto_grooming" model="resource.booking">
+        <field name="pet_id" ref="demo_pet_otto" />
         <field name="type_id" ref="demo_type_grooming" />
         <field name="combination_auto_assign" eval="False" />
         <field name="combination_id" ref="demo_combination_groomer" />
