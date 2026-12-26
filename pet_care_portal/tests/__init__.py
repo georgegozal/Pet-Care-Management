@@ -14,4 +14,5 @@ from . import (
     test_online_limits,
     test_pet_access,
     test_pets,
+    test_staff_views,
 )

@@ -5,6 +5,14 @@
         <field name="model">resource.booking</field>
         <field name="inherit_id" ref="pet_care_management.resource_booking_view_form" />
         <field name="arch" type="xml">
+            <!-- They need fields that are closed to owners. Owners never open this
+                 form, but without this Odoo warns about it. -->
+            <header position="attributes">
+                <attribute name="groups">base.group_user</attribute>
+            </header>
+            <field name="service_ids" position="attributes">
+                <attribute name="groups">base.group_user</attribute>
+            </field>
             <field name="type_id" position="after">
                 <field name="is_online" invisible="not is_online" />
                 <field name="owner_note" invisible="not owner_note" />
