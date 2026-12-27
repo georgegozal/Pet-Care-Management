@@ -21,6 +21,11 @@ msgid "Add an appointment type"
 msgstr "Aggiungi un tipo di appuntamento"
 
 #. module: pet_care_management
+#: model:animal.breed,name:animal.cocker
+msgid "American Cocker Spaniel"
+msgstr "Cocker Spaniel americano"
+
+#. module: pet_care_management
 #: model:ir.model,name:resource_booking.model_resource_booking
 #: model:ir.model,name:sale_resource_booking.model_resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_calendar_event__resource_booking_ids
@@ -154,6 +159,11 @@ msgstr "Durata predefinita di un appuntamento."
 #: model:ir.model.fields,field_description:sale_resource_booking.field_product_template__resource_booking_type_combination_rel_id
 msgid "Doctor or Groomer"
 msgstr "Veterinario o toelettatore"
+
+#. module: pet_care_management
+#: model:animal.breed,name:animal.german_shepard
+msgid "German Shepherd"
+msgstr "Pastore tedesco"
 
 #. module: pet_care_management
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__modifications_deadline

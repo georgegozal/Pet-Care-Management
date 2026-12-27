@@ -4,6 +4,7 @@ from . import (
     test_appointment_reports,
     test_appointments,
     test_billing,
+    test_default_data,
     test_demo,
     test_health,
     test_italian,

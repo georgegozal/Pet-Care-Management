@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- An update of the module does not reset these, see animal_data.xml. -->
+<odoo noupdate="1">
+    <record id="vaccination_type_rabies" model="pet.vaccination.type">
+        <field name="name">Rabies</field>
+    </record>
+    <record id="vaccination_type_distemper" model="pet.vaccination.type">
+        <field name="name">Distemper, Hepatitis and Parvovirus</field>
+    </record>
+    <record id="vaccination_type_leptospirosis" model="pet.vaccination.type">
+        <field name="name">Leptospirosis</field>
+    </record>
+    <record id="vaccination_type_leishmaniasis" model="pet.vaccination.type">
+        <field name="name">Leishmaniasis</field>
+    </record>
+    <record id="vaccination_type_kennel_cough" model="pet.vaccination.type">
+        <field name="name">Kennel Cough</field>
+    </record>
+    <record id="vaccination_type_cat_flu" model="pet.vaccination.type">
+        <field name="name">Cat Flu and Panleukopenia</field>
+    </record>
+    <record id="vaccination_type_feline_leukemia" model="pet.vaccination.type">
+        <field name="name">Feline Leukemia</field>
+    </record>
+    <record id="vaccination_type_myxomatosis" model="pet.vaccination.type">
+        <field name="name">Myxomatosis</field>
+    </record>
+    <record id="vaccination_type_rabbit_hemorrhagic" model="pet.vaccination.type">
+        <field name="name">Rabbit Hemorrhagic Disease</field>
+    </record>
+</odoo>

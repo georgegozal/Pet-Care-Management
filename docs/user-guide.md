@@ -37,7 +37,7 @@ With the module **Pet Care Management - Owner Portal**, owners can have an accou
 | [2. Accounting data](#2-accounting-data) | Administrator | Invoices |
 | [3. Users and roles](#3-users-and-roles) | Administrator | Everything |
 | [4. Emails](#4-emails) | Administrator | Reminders |
-| [5. Species, breeds and vaccination types](#5-species-breeds-and-vaccination-types) | Manager | Pets |
+| [5. Species, breeds, colors and vaccination types](#5-species-breeds-colors-and-vaccination-types) | Manager | Pets |
 | [6. Working hours and staff](#6-working-hours-and-staff) | Administrator, manager | Appointments |
 | [7. Appointment types](#7-appointment-types) | Manager | Appointments |
 | [8. Services and prices](#8-services-and-prices) | Manager | Invoices |
@@ -91,13 +91,16 @@ Owners get an email before an appointment and before a vaccination is due.
 3. Go to **Settings > Pets**. **Vaccination Reminders** is the number of days before the due date. The default is 14.
 4. Save.
 
-## 5. Species, breeds and vaccination types
+## 5. Species, breeds, colors and vaccination types
 
-All in **Pets > Configuration**:
+The common ones are there. Add others in **Pets > Configuration**:
 
-1. **Species**: birds, cats and dogs are there. Add others that you handle.
-2. **Breeds**: only dogs have some. Add the ones you need, and one called "Mixed" or "Unknown" for each species. A pet cannot be registered without a breed.
-3. **Vaccination Types**: none are there. Add those you give, such as "Rabies".
+1. **Species**: add others that you handle.
+2. **Breeds**: a pet cannot be registered without one. Add "Mixed or Unknown" to each species that you add. The others have it already.
+3. **Colors**: every pet can have any color.
+4. **Vaccination Types**: have a doctor check the list.
+
+You can rename them all. Archive the ones you do not use: select them in the list and choose **Actions > Archive**. Do not delete them, because an update of the module creates them again. The **Archived** filter shows them.
 
 ## 6. Working hours and staff
 
@@ -495,7 +498,7 @@ Go to **Invoicing > Customers > Invoices** and create an invoice for the private
 | A doctor does not see their appointments | Their user is not on their resource | Set **User** in **Appointments > Configuration > Resources** |
 | All appointments are an hour or more off | Wrong timezone | Check it on the working schedules and on the user |
 | **Done** and **No-show** are missing | The appointment has not started yet, or has an outcome already | Wait, or change **Visit Outcome** |
-| A pet cannot be saved | The breed is missing | Add an "Unknown" breed for the species |
+| A pet cannot be saved | The breed is missing | Choose "Mixed or Unknown". For a species that you added yourself, add that breed first |
 | Health details cannot be changed | Only doctors can | Give the user the **Doctor** role too |
 | The owner got no email | No email address, no outgoing server, or booked less than a day ahead | Check the contact and [step 4](#4-emails) |
 

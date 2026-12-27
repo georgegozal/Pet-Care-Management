@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_animal_species_form" model="ir.ui.view">
+        <field name="name">animal.species.form.pet</field>
+        <field name="model">animal.species</field>
+        <field name="inherit_id" ref="animal.view_animal_species_form" />
+        <field name="arch" type="xml">
+            <sheet position="inside">
+                <field name="active" invisible="1" />
+                <widget
+                    name="web_ribbon"
+                    title="Archived"
+                    bg_color="text-bg-danger"
+                    invisible="active"
+                />
+            </sheet>
+        </field>
+    </record>
+    <record id="view_animal_species_search" model="ir.ui.view">
+        <field name="name">animal.species.search</field>
+        <field name="model">animal.species</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <filter
+                    name="inactive"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="view_animal_breed_form" model="ir.ui.view">
+        <field name="name">animal.breed.form.pet</field>
+        <field name="model">animal.breed</field>
+        <field name="inherit_id" ref="animal.view_animal_breed_form" />
+        <field name="arch" type="xml">
+            <sheet position="inside">
+                <field name="active" invisible="1" />
+                <widget
+                    name="web_ribbon"
+                    title="Archived"
+                    bg_color="text-bg-danger"
+                    invisible="active"
+                />
+            </sheet>
+        </field>
+    </record>
+    <record id="view_animal_breed_search" model="ir.ui.view">
+        <field name="name">animal.breed.search</field>
+        <field name="model">animal.breed</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="species_id" />
+                <filter
+                    name="inactive"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+                <filter
+                    name="group_species"
+                    string="Species"
+                    context="{'group_by': 'species_id'}"
+                />
+            </search>
+        </field>
+    </record>
+
+    <!-- Colors do not depend on a breed here -->
+    <record id="view_animal_color_list" model="ir.ui.view">
+        <field name="name">animal.color.list.pet</field>
+        <field name="model">animal.color</field>
+        <field name="inherit_id" ref="animal.view_animal_color_tree" />
+        <field name="arch" type="xml">
+            <field name="breed_id" position="replace" />
+            <field name="species_id" position="replace" />
+        </field>
+    </record>
+    <record id="view_animal_color_form" model="ir.ui.view">
+        <field name="name">animal.color.form.pet</field>
+        <field name="model">animal.color</field>
+        <field name="inherit_id" ref="animal.view_animal_color_form" />
+        <field name="arch" type="xml">
+            <field name="breed_id" position="replace" />
+            <field name="species_id" position="replace" />
+            <sheet position="inside">
+                <field name="active" invisible="1" />
+                <widget
+                    name="web_ribbon"
+                    title="Archived"
+                    bg_color="text-bg-danger"
+                    invisible="active"
+                />
+            </sheet>
+        </field>
+    </record>
+    <record id="view_animal_color_search" model="ir.ui.view">
+        <field name="name">animal.color.search</field>
+        <field name="model">animal.color</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <filter
+                    name="inactive"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+            </search>
+        </field>
+    </record>
+</odoo>

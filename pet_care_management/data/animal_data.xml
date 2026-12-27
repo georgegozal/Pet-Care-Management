@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- To start from. Managers rename and archive these: an update of the module does
+     not reset them. It does create the ones that were deleted again. -->
+<odoo noupdate="1">
+    <!-- Names of the OCA module that are wrong or unclear -->
+    <record id="animal.german_shepard" model="animal.breed">
+        <field name="name">German Shepherd</field>
+    </record>
+    <record id="animal.cocker" model="animal.breed">
+        <field name="name">American Cocker Spaniel</field>
+    </record>
+
+    <record id="species_rabbit" model="animal.species">
+        <field name="name">Rabbit</field>
+    </record>
+    <record id="species_guinea_pig" model="animal.species">
+        <field name="name">Guinea Pig</field>
+    </record>
+    <record id="species_hamster" model="animal.species">
+        <field name="name">Hamster</field>
+    </record>
+    <record id="species_ferret" model="animal.species">
+        <field name="name">Ferret</field>
+    </record>
+    <record id="species_turtle" model="animal.species">
+        <field name="name">Turtle</field>
+    </record>
+
+    <!-- Every pet needs a breed -->
+    <record id="breed_bird_unknown" model="animal.breed">
+        <field name="name">Mixed or Unknown</field>
+        <field name="species_id" ref="animal.bird" />
+    </record>
+    <record id="breed_cat_unknown" model="animal.breed">
+        <field name="name">Mixed or Unknown</field>
+        <field name="species_id" ref="animal.cat" />
+    </record>
+    <record id="breed_dog_unknown" model="animal.breed">
+        <field name="name">Mixed or Unknown</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_rabbit_unknown" model="animal.breed">
+        <field name="name">Mixed or Unknown</field>
+        <field name="species_id" ref="species_rabbit" />
+    </record>
+    <record id="breed_guinea_pig_unknown" model="animal.breed">
+        <field name="name">Mixed or Unknown</field>
+        <field name="species_id" ref="species_guinea_pig" />
+    </record>
+    <record id="breed_hamster_unknown" model="animal.breed">
+        <field name="name">Mixed or Unknown</field>
+        <field name="species_id" ref="species_hamster" />
+    </record>
+    <record id="breed_ferret_unknown" model="animal.breed">
+        <field name="name">Mixed or Unknown</field>
+        <field name="species_id" ref="species_ferret" />
+    </record>
+    <record id="breed_turtle_unknown" model="animal.breed">
+        <field name="name">Mixed or Unknown</field>
+        <field name="species_id" ref="species_turtle" />
+    </record>
+
+    <record id="breed_toy_poodle" model="animal.breed">
+        <field name="name">Toy Poodle</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_miniature_poodle" model="animal.breed">
+        <field name="name">Miniature Poodle</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_medium_poodle" model="animal.breed">
+        <field name="name">Medium Poodle</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_standard_poodle" model="animal.breed">
+        <field name="name">Standard Poodle</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_maltese" model="animal.breed">
+        <field name="name">Maltese</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_bichon_frise" model="animal.breed">
+        <field name="name">Bichon Frise</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_cavalier_king_charles_spaniel" model="animal.breed">
+        <field name="name">Cavalier King Charles Spaniel</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_west_highland_white_terrier" model="animal.breed">
+        <field name="name">West Highland White Terrier</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_miniature_pinscher" model="animal.breed">
+        <field name="name">Miniature Pinscher</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_shiba_inu" model="animal.breed">
+        <field name="name">Shiba Inu</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_border_collie" model="animal.breed">
+        <field name="name">Border Collie</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_australian_shepherd" model="animal.breed">
+        <field name="name">Australian Shepherd</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_shetland_sheepdog" model="animal.breed">
+        <field name="name">Shetland Sheepdog</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_belgian_malinois" model="animal.breed">
+        <field name="name">Belgian Malinois</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_english_setter" model="animal.breed">
+        <field name="name">English Setter</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_english_springer_spaniel" model="animal.breed">
+        <field name="name">English Springer Spaniel</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_german_shorthaired_pointer" model="animal.breed">
+        <field name="name">German Shorthaired Pointer</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_hungarian_vizsla" model="animal.breed">
+        <field name="name">Hungarian Vizsla</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_weimaraner" model="animal.breed">
+        <field name="name">Weimaraner</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_lagotto_romagnolo" model="animal.breed">
+        <field name="name">Lagotto Romagnolo</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_basset_hound" model="animal.breed">
+        <field name="name">Basset Hound</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_whippet" model="animal.breed">
+        <field name="name">Whippet</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_greyhound" model="animal.breed">
+        <field name="name">Greyhound</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_rhodesian_ridgeback" model="animal.breed">
+        <field name="name">Rhodesian Ridgeback</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_bernese_mountain_dog" model="animal.breed">
+        <field name="name">Bernese Mountain Dog</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_saint_bernard" model="animal.breed">
+        <field name="name">Saint Bernard</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_newfoundland" model="animal.breed">
+        <field name="name">Newfoundland</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_samoyed" model="animal.breed">
+        <field name="name">Samoyed</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_akita" model="animal.breed">
+        <field name="name">Akita</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_cane_corso" model="animal.breed">
+        <field name="name">Cane Corso</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_staffordshire_bull_terrier" model="animal.breed">
+        <field name="name">Staffordshire Bull Terrier</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+    <record id="breed_american_staffordshire_terrier" model="animal.breed">
+        <field name="name">American Staffordshire Terrier</field>
+        <field name="species_id" ref="animal.dog" />
+    </record>
+
+    <record id="breed_european_shorthair" model="animal.breed">
+        <field name="name">European Shorthair</field>
+        <field name="species_id" ref="animal.cat" />
+    </record>
+    <record id="breed_siamese" model="animal.breed">
+        <field name="name">Siamese</field>
+        <field name="species_id" ref="animal.cat" />
+    </record>
+    <record id="breed_persian" model="animal.breed">
+        <field name="name">Persian</field>
+        <field name="species_id" ref="animal.cat" />
+    </record>
+    <record id="breed_maine_coon" model="animal.breed">
+        <field name="name">Maine Coon</field>
+        <field name="species_id" ref="animal.cat" />
+    </record>
+    <record id="breed_british_shorthair" model="animal.breed">
+        <field name="name">British Shorthair</field>
+        <field name="species_id" ref="animal.cat" />
+    </record>
+    <record id="breed_ragdoll" model="animal.breed">
+        <field name="name">Ragdoll</field>
+        <field name="species_id" ref="animal.cat" />
+    </record>
+    <record id="breed_bengal" model="animal.breed">
+        <field name="name">Bengal</field>
+        <field name="species_id" ref="animal.cat" />
+    </record>
+    <record id="breed_sphynx" model="animal.breed">
+        <field name="name">Sphynx</field>
+        <field name="species_id" ref="animal.cat" />
+    </record>
+    <record id="breed_norwegian_forest_cat" model="animal.breed">
+        <field name="name">Norwegian Forest Cat</field>
+        <field name="species_id" ref="animal.cat" />
+    </record>
+    <record id="breed_scottish_fold" model="animal.breed">
+        <field name="name">Scottish Fold</field>
+        <field name="species_id" ref="animal.cat" />
+    </record>
+
+    <record id="breed_canary" model="animal.breed">
+        <field name="name">Canary</field>
+        <field name="species_id" ref="animal.bird" />
+    </record>
+    <record id="breed_budgerigar" model="animal.breed">
+        <field name="name">Budgerigar</field>
+        <field name="species_id" ref="animal.bird" />
+    </record>
+    <record id="breed_cockatiel" model="animal.breed">
+        <field name="name">Cockatiel</field>
+        <field name="species_id" ref="animal.bird" />
+    </record>
+    <record id="breed_lovebird" model="animal.breed">
+        <field name="name">Lovebird</field>
+        <field name="species_id" ref="animal.bird" />
+    </record>
+    <record id="breed_african_grey_parrot" model="animal.breed">
+        <field name="name">African Grey Parrot</field>
+        <field name="species_id" ref="animal.bird" />
+    </record>
+
+    <record id="breed_dwarf_rabbit" model="animal.breed">
+        <field name="name">Dwarf Rabbit</field>
+        <field name="species_id" ref="species_rabbit" />
+    </record>
+    <record id="breed_lop_rabbit" model="animal.breed">
+        <field name="name">Lop Rabbit</field>
+        <field name="species_id" ref="species_rabbit" />
+    </record>
+    <record id="breed_lionhead" model="animal.breed">
+        <field name="name">Lionhead</field>
+        <field name="species_id" ref="species_rabbit" />
+    </record>
+
+    <record id="color_black" model="animal.color">
+        <field name="name">Black</field>
+    </record>
+    <record id="color_white" model="animal.color">
+        <field name="name">White</field>
+    </record>
+    <record id="color_brown" model="animal.color">
+        <field name="name">Brown</field>
+    </record>
+    <record id="color_grey" model="animal.color">
+        <field name="name">Grey</field>
+    </record>
+    <record id="color_red" model="animal.color">
+        <field name="name">Red</field>
+    </record>
+    <record id="color_cream" model="animal.color">
+        <field name="name">Cream</field>
+    </record>
+    <record id="color_fawn" model="animal.color">
+        <field name="name">Fawn</field>
+    </record>
+    <record id="color_yellow" model="animal.color">
+        <field name="name">Yellow</field>
+    </record>
+    <record id="color_green" model="animal.color">
+        <field name="name">Green</field>
+    </record>
+    <record id="color_black_and_white" model="animal.color">
+        <field name="name">Black and White</field>
+    </record>
+    <record id="color_black_and_tan" model="animal.color">
+        <field name="name">Black and Tan</field>
+    </record>
+    <record id="color_tricolor" model="animal.color">
+        <field name="name">Tricolor</field>
+    </record>
+    <record id="color_brindle" model="animal.color">
+        <field name="name">Brindle</field>
+    </record>
+    <record id="color_tabby" model="animal.color">
+        <field name="name">Tabby</field>
+    </record>
+</odoo>

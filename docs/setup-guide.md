@@ -151,7 +151,7 @@ Each role brings the standard Odoo and OCA access it needs. A user can have more
 | Doctor | Registering, editing and archiving pets, their health details, and appointments with the services performed |
 | Groomer | Viewing pets, and appointments with the services performed |
 | Receptionist | Registering, editing and archiving pets, appointments, contacts, sales orders, invoices and payments |
-| Manager | Everything a receptionist has, deleting pets, reading medical notes, and the configuration of species, breeds and vaccination types, appointment types, sales and invoicing |
+| Manager | Everything a receptionist has, deleting pets, reading medical notes, and the configuration of species, breeds, colors and vaccination types, appointment types, sales and invoicing |
 
 **Do this first.** By default, Odoo makes every new user an administrator of Sales and Invoicing, and a role does not take that away. A doctor created this way could issue invoices.
 
@@ -193,16 +193,18 @@ Appointments made by staff are confirmed straight away. The **Modifications Dead
 
 Owners get an email reminder one day before the appointment. New types have it under **Default reminders** as **Email - 1 Days**. Add it yourself to types that existed before, and change or remove it there. The doctor or groomer gets the same email. Nothing is sent to owners without an email address, or for appointments booked less than a day ahead. The emails need the outgoing mail server from step 13.
 
-## 12. Add species, breeds and vaccination types
+## 12. Check species, breeds, colors and vaccination types
 
-Every pet needs a species and a breed, and only managers can add them. The module comes with birds, cats and dogs, but breeds only for dogs.
+Every pet needs a species and a breed, and every vaccination needs a type. The module comes with common ones, and with colors. Only managers can change them, in **Pets > Configuration**:
 
-1. As a manager, go to **Pets > Configuration > Species** and add any other species you handle.
-2. Go to **Pets > Configuration > Breeds** and add the breeds that are missing. Add one such as "Mixed" or "Unknown" for each species, so that receptionists can register pets whose breed is not known.
+1. **Species**: add any other species you handle.
+2. **Breeds**: add the ones that are missing. Each species of the module has "Mixed or Unknown", for pets whose breed is not known. Add one like it to each species that you add.
+3. **Colors**: add the ones that are missing. Every pet can have any color.
+4. **Vaccination Types**: have a doctor check the list, and add the ones that are missing.
 
-Every vaccination needs a type. Only managers can add them, and the module comes with none.
+You can rename all of them: an update of the module keeps your names. **Archive the ones you do not use, instead of deleting them.** To do so, select them in the list and choose **Actions > Archive**. They are not offered any more, but pets and vaccinations that have them keep them. An update creates again what you delete. The **Archived** filter shows them, to bring them back with **Actions > Unarchive**.
 
-As a manager, go to **Pets > Configuration > Vaccination Types** and add the ones you give, such as "Rabies".
+Owners still get reminders for vaccinations of an archived type.
 
 The next due date is suggested as one year after the vaccination. Doctors change it on the vaccination when a vaccine lasts longer or shorter.
 

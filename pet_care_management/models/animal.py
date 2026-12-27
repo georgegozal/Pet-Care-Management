@@ -82,6 +82,12 @@ class Animal(models.Model):
             else:
                 pet.age = _("1 day") if age.days == 1 else _("%s days", age.days)
 
+    def onchange_breed(self):
+        """Keep the color: here it does not depend on the breed.
+
+        Without the decorator of the OCA method, Odoo does not call this.
+        """
+
     @api.constrains("gender")
     def _check_gender_is_not_neutered(self):
         # The OCA module offers "Neutered" as a sex, which would lose the sex.

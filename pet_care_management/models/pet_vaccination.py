@@ -9,6 +9,7 @@ class PetVaccinationType(models.Model):
     _order = "name"
 
     name = fields.Char(required=True, translate=True)
+    active = fields.Boolean(default=True)
 
 
 class PetVaccination(models.Model):

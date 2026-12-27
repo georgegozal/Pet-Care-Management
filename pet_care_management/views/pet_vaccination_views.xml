@@ -10,6 +10,20 @@
         </field>
     </record>
 
+    <record id="view_pet_vaccination_type_search" model="ir.ui.view">
+        <field name="name">pet.vaccination.type.search</field>
+        <field name="model">pet.vaccination.type</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <filter
+                    name="inactive"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+            </search>
+        </field>
+    </record>
     <record id="action_pet_vaccination_type" model="ir.actions.act_window">
         <field name="name">Vaccination Types</field>
         <field name="res_model">pet.vaccination.type</field>

@@ -103,6 +103,11 @@ class TestVaccinationReminders(PetCareCase):
         self.pet.action_unarchive()
         self.assertEqual(len(self._run_job("2026-06-10")), 1)
 
+    def test_vaccinations_of_an_archived_type_still_get_an_email(self):
+        self._vaccinate()
+        self.rabies.action_archive()
+        self.assertEqual(len(self._run_job("2026-06-10")), 1)
+
     def test_owners_without_an_email_address_get_no_email(self):
         self._vaccinate()
         for email in (False, "", "unknown"):

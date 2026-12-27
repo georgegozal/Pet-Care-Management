@@ -1,5 +1,6 @@
 from . import (
     animal,
+    animal_configuration,
     calendar_event,
     mail_activity,
     pet_appointment_service,

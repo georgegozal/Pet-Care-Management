@@ -28,6 +28,9 @@
             <field name="species_id" position="before">
                 <field name="owner_id" />
             </field>
+            <field name="color_id" position="attributes">
+                <attribute name="domain">[]</attribute>
+            </field>
             <field name="ref" position="after">
                 <field
                     name="gender"

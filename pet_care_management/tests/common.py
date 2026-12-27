@@ -50,7 +50,10 @@ def untranslated(env, module):
                 ours[row["src"]] = row["value"]
 
     def is_ours(source, value):
-        return value and (not ours.get(source) or value == ours[source])
+        if not ours.get(source):
+            return bool(value)
+        # Odoo gives no value for a name that is the same in Italian.
+        return (value or source) == ours[source]
 
     return {
         (source, value)
