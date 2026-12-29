@@ -45,6 +45,12 @@ More modules build on this app. They are not in this repository, and neither is 
   <img src="docs/images/pro-grooming-photos.png" alt="The owner's page of a grooming appointment, with the before and after photos" width="400">
 </p>
 
+- **WhatsApp**: appointment reminders on WhatsApp for owners who agreed to it, and by email for everyone else or if WhatsApp fails. Staff read and answer owners' messages inside Odoo, also in a small window on top of the page they are working on. An owner who replies STOP gets no more reminders there. In English and Italian. Still being tested with Meta, not yet used with real owners
+
+<p align="center">
+  <img src="docs/images/pro-whatsapp-window.png" alt="A WhatsApp chat with an owner in a small window, on top of the appointment of their cat" width="400">
+</p>
+
 ## Roles
 
 - **Doctor**: treats pets
